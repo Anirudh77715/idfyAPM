@@ -1,0 +1,163 @@
+{
+  "dataset": "Javeriya, S. B. and Makandar, A. (2024). Custom-Generated Synthetic Aadhar Card Dataset for Robust Identity Authentication Research. Mendeley Data, V1. doi:10.17632/wk6n8fhx3c.1 (CC BY 4.0)",
+  "archive_sha256": "72db4a9c9938e2fdf83c84c7eb6682b61eec9e86d7f5f8af43c975bba47d4deb",
+  "images": 1000,
+  "model_sha256": "cfded6e3b2217dfa2e55b8602b5f051294eb609949c78eb2add5e3e5e50ab9f2",
+  "frozen_config": "outputs/final_run/frozen_config.json",
+  "candidate": [
+    0.88,
+    0.8,
+    0.66,
+    0.7,
+    0.2
+  ],
+  "deep_enabled": true,
+  "controller": "none (unpaced)",
+  "conditions": {
+    "identity_check": {
+      "images": 1000,
+      "cards": 105,
+      "accepted_correct": 0,
+      "reviews": 1000,
+      "accepted_wrong": 0,
+      "accepted_wrong_as_non_critical": 0,
+      "auto_accept_correct_rate": 0.0,
+      "auto_accept_correct_lower95": 0.0,
+      "wrong_accept_rate": 0.0,
+      "wrong_accept_upper95": 0.002991249545095295,
+      "cards_with_any_wrong_accept": 0,
+      "card_level_wrong_upper95": 0.028127624003676396,
+      "review_reasons": {
+        "unverified_mock_evidence": 976,
+        "critical_conflict": 24
+      },
+      "routes": {
+        "review": 1000
+      },
+      "last_stage": {
+        "mock": 976,
+        "deep": 24
+      },
+      "wrong_predictions": {},
+      "candidate_classes": {
+        "Proof of Identity": 1000
+      },
+      "critical_alerts": {
+        "Proof of Identity": 1000,
+        "Legal Contract": 992
+      },
+      "cpu_seconds_per_image": 0.15893178469994018,
+      "inr_per_1000_images_prototype": 1.4127269751105793
+    },
+    "residence_check": {
+      "images": 1000,
+      "cards": 105,
+      "accepted_correct": 0,
+      "reviews": 1000,
+      "accepted_wrong": 0,
+      "accepted_wrong_as_non_critical": 0,
+      "auto_accept_correct_rate": 0.0,
+      "auto_accept_correct_lower95": 0.0,
+      "wrong_accept_rate": 0.0,
+      "wrong_accept_upper95": 0.002991249545095295,
+      "cards_with_any_wrong_accept": 0,
+      "card_level_wrong_upper95": 0.028127624003676396,
+      "review_reasons": {
+        "unverified_mock_evidence": 976,
+        "critical_conflict": 24
+      },
+      "routes": {
+        "review": 1000
+      },
+      "last_stage": {
+        "mock": 976,
+        "deep": 24
+      },
+      "wrong_predictions": {},
+      "candidate_classes": {
+        "Proof of Address": 1000
+      },
+      "critical_alerts": {
+        "Proof of Address": 1000,
+        "Legal Contract": 996
+      },
+      "cpu_seconds_per_image": 0.15694867439984592,
+      "inr_per_1000_images_prototype": 1.3950993279986303
+    },
+    "general": {
+      "images": 1000,
+      "cards": 105,
+      "accepted_correct": 0,
+      "reviews": 1000,
+      "accepted_wrong": 0,
+      "accepted_wrong_as_non_critical": 0,
+      "auto_accept_correct_rate": 0.0,
+      "auto_accept_correct_lower95": 0.0,
+      "wrong_accept_rate": 0.0,
+      "wrong_accept_upper95": 0.002991249545095295,
+      "cards_with_any_wrong_accept": 0,
+      "card_level_wrong_upper95": 0.028127624003676396,
+      "review_reasons": {
+        "critical_conflict": 626,
+        "unverified_mock_evidence": 374
+      },
+      "routes": {
+        "review": 1000
+      },
+      "last_stage": {
+        "fast": 583,
+        "mock": 374,
+        "deep": 43
+      },
+      "wrong_predictions": {},
+      "candidate_classes": {
+        "Credit Card Statement": 827,
+        "Audited Financial Statements": 76,
+        "Credit Card Application": 63,
+        "Salary Slip": 28,
+        "Class 10 Marksheet": 5,
+        "ITR": 1
+      },
+      "critical_alerts": {
+        "Legal Contract": 1000,
+        "Audited Financial Statements": 962
+      },
+      "cpu_seconds_per_image": 0.15701153019991035,
+      "inr_per_1000_images_prototype": 1.3956580462214252
+    }
+  },
+  "label_presence": {
+    "DOB": {
+      "front": 0.958,
+      "back": 0.04
+    },
+    "Government of India": {
+      "front": 0.094,
+      "back": 0.008
+    },
+    "Unique Identification Authority": {
+      "front": 0.0,
+      "back": 0.0
+    },
+    "uidai.gov.in": {
+      "front": 0.0,
+      "back": 0.0
+    },
+    "Address": {
+      "front": 0.04,
+      "back": 0.96
+    },
+    "Male/Female": {
+      "front": 0.582,
+      "back": 0.024
+    },
+    "Aadhaar (Latin script)": {
+      "front": 0.0,
+      "back": 0.0
+    },
+    "date of birth": {
+      "front": 0.0,
+      "back": 0.0
+    }
+  }
+}

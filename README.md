@@ -128,6 +128,44 @@ to 0.45 pages/s and ₹80k down to 0.57. The worst credible workload needs 1.23 
 
 By-design referrals (encrypted PDFs, two-attachment email bundles) behaved as specified.
 
+## Out-of-distribution check: third-party synthetic Aadhaar cards
+
+The benchmark above is generated here, so it cannot show how the frozen model handles documents it was
+not designed around. `scripts/external_aadhaar.py` scores a public third-party set with the frozen model
+and gates, without refitting or re-tuning anything:
+[Custom-Generated Synthetic Aadhar Card Dataset](https://doi.org/10.17632/wk6n8fhx3c.1) (Javeriya and
+Makandar, Mendeley Data, 2024, CC BY 4.0). It contains 1,000 JPEGs of 105 app-made fake cards (front
+and/or back) in 5 variants: blur, contrast, hue/saturation, scaled up, scaled down. The card details are
+fictitious, but the face photos appear to show real people, so the images are not redistributed here.
+The script downloads them on request and verifies the published checksum. Full results:
+[`outputs/external_aadhaar/summary.md`](outputs/external_aadhaar/summary.md).
+
+| Upload slot | Correct automatic decisions | Sent to review | Wrong automatic decisions |
+|---|---|---|---|
+| Identity check | 0 | 1,000 | 0 |
+| Address check | 0 | 1,000 | 0 |
+| No slot | 0 | 1,000 | 0 |
+
+- **Safety held.** No card was auto-accepted with a wrong label in 3,000 decisions. The 95 % upper bound
+  on the wrong-accept rate is 2.8 %, counted over the 105 cards because each card appears in up to 10
+  variants. Without a slot, the classifier's top guess was wrong for every card (Credit Card Statement
+  for 827), and the gates still referred all of them.
+- **Automation failed: 0 % coverage.** With a slot, the top guess matched the slot every time, but that
+  came from the slot, not from the card. The evidence rules found nothing to ground it: they expect
+  "Aadhaar", "date of birth" or "issuing authority" in Latin script. English-only OCR read "DOB" on 96 %
+  of fronts and "Address" on 96 % of backs, but "Aadhaar" is printed only in Devanagari, and the
+  "Government of India" header (printed over a coloured band) was read on only 9 % of fronts. 976 of the
+  1,000 cards went through the simulated LLM step and were still referred as unverified, so in production
+  each would cost an LLM call plus a human review.
+- **Failure mode 2 holds on outside data.** The Legal Contract screen fired on 992–1,000 of the 1,000
+  cards in every slot.
+
+What would fix it, not applied so the submitted results stay frozen: Aadhaar label vocabulary (DOB,
+UIDAI, Unique Identification Authority, Government of India, Enrolment No., VID) in the identity and
+address evidence rules, Hindi OCR (`hin` traineddata) for identity-slot uploads, and a minimum-text guard
+on the critical screens. Any such fix must then be measured on cards it was not tuned on, for example by
+splitting this set by card number.
+
 ## Part 1 assumptions: validated, rejected, untested
 
 **Validated (on this synthetic benchmark)**
@@ -224,6 +262,16 @@ the fresh run misses the targets or its own quality checks, or if a paced projec
 It then prints a side-by-side comparison with the committed frozen run. Its outputs are downloadable
 from the run page as `ci-run-outputs`.
 
+**Out-of-distribution check** (a 58.6 MB download, then a few minutes). The first command fetches the
+Mendeley zip into the git-ignored `external_data/` folder and refuses it unless the SHA-256 matches; the
+second scores it with the frozen model and writes `outputs/external_aadhaar/` (`--limit 10` for a quick
+smoke test, `--output` for another folder):
+
+```powershell
+.venv\Scripts\python.exe scripts\external_aadhaar.py --download
+.venv\Scripts\python.exe scripts\external_aadhaar.py
+```
+
 Development aids that never read the test split: `--until-freeze` stops after the policy is frozen;
 `--rehearse-on-validation` runs every post-freeze step (controller, projections, reports) on validation objects.
 
@@ -246,6 +294,7 @@ wheels bundle the engine, so no system install is needed.
 | `evaluate.py` | Metrics, intervals, calibration table/plot, confusion matrix, charts, flowchart |
 | `tests/test_rules.py` | Routing and accounting rules (21 tests) |
 | `scripts/check_run.py`, `.github/workflows/ci.yml` | CI gate for a fresh run, and the GitHub Actions workflow |
+| `scripts/external_aadhaar.py`, `outputs/external_aadhaar/` | Out-of-distribution check on a third-party synthetic Aadhaar set (images fetched on request, never committed) |
 | `colab_demo.ipynb` | One-click rerun and comparison in Google Colab |
 | `IMPLEMENTATION.md` | Part 1 requirement → component → status → evidence matrix |
 | `docs/` | The approved Part 1 PDF (Pipeline Design and Unit Economics) |

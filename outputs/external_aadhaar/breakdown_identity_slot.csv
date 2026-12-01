@@ -1,0 +1,11 @@
+side,transform,ok,review,wrong
+back,blurred,0,100,0
+back,contrast_adjusted,0,100,0
+back,hue_sat_adjusted,0,100,0
+back,scaled_down,0,100,0
+back,scaled_up,0,100,0
+front,blurred,0,100,0
+front,contrast_adjusted,0,100,0
+front,hue_sat_adjusted,0,100,0
+front,scaled_down,0,100,0
+front,scaled_up,0,100,0

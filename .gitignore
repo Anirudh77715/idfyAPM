@@ -4,3 +4,6 @@ __pycache__/
 outputs/*/dataset/
 # Local copy of the company take-home brief; not published.
 docs/assignment.md
+# Third-party images (Mendeley synthetic Aadhaar set): fetched by scripts/external_aadhaar.py --download,
+# never committed because the face photos appear to be of real people.
+external_data/
