@@ -1,5 +1,7 @@
 # Part 2 — Working prototype: classifying 5M bank documents on a ₹1,00,000 budget
 
+[![CI](https://github.com/Anirudh77715/idfyAPM/actions/workflows/ci.yml/badge.svg)](https://github.com/Anirudh77715/idfyAPM/actions/workflows/ci.yml)
+
 A reproducible prototype of the staged pipeline from *Part 1 — Pipeline Design and Unit Economics*
 ([docs/](docs/)). It generates a labelled, privacy-safe document sample, runs the cheapest-sufficient
 routing policy on real files (native parsing, OCR on rendered pixels, local classifier, critical-class
@@ -210,6 +212,12 @@ Tests (21, about 1 s):
 .venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
+**Continuous check.** On every push, GitHub Actions runs the unit tests on Linux, macOS and Windows,
+then runs the full pipeline on Linux into a fresh folder. `scripts/check_run.py` fails that job if
+the fresh run misses the targets or its own quality checks, or if a paced projection exceeds ₹99,000.
+It then prints a side-by-side comparison with the committed frozen run. Its outputs are downloadable
+from the run page as `ci-run-outputs`.
+
 Development aids that never read the test split: `--until-freeze` stops after the policy is frozen;
 `--rehearse-on-validation` runs every post-freeze step (controller, projections, reports) on validation objects.
 
@@ -231,6 +239,7 @@ wheels bundle the engine, so no system install is needed.
 | `benchmark.py` | Measured production-size throughput (A4 OCR at 200/300 dpi, native PDF parse, scoring, multi-worker speedup) |
 | `evaluate.py` | Metrics, intervals, calibration table/plot, confusion matrix, charts, flowchart |
 | `tests/test_rules.py` | Routing and accounting rules (21 tests) |
+| `scripts/check_run.py`, `.github/workflows/ci.yml` | CI gate for a fresh run, and the GitHub Actions workflow |
 | `IMPLEMENTATION.md` | Part 1 requirement → component → status → evidence matrix |
 | `docs/` | The approved Part 1 PDF (Pipeline Design and Unit Economics) |
 | `outputs/final_run/` | The frozen, measured run (see **Output files**) |
