@@ -1,6 +1,7 @@
 # Part 2 — Working prototype: classifying 5M bank documents on a ₹1,00,000 budget
 
 [![CI](https://github.com/Anirudh77715/idfyAPM/actions/workflows/ci.yml/badge.svg)](https://github.com/Anirudh77715/idfyAPM/actions/workflows/ci.yml)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Anirudh77715/idfyAPM/blob/main/colab_demo.ipynb)
 
 A reproducible prototype of the staged pipeline from *Part 1 — Pipeline Design and Unit Economics*
 ([docs/](docs/)). It generates a labelled, privacy-safe document sample, runs the cheapest-sufficient
@@ -190,7 +191,12 @@ so a rerun's rupee figures, and under stress its referral counts, can move.
 
 ## Reproduce
 
-Python 3.12 (Windows commands shown; on macOS/Linux use `.venv/bin/python`):
+**In the browser, no install:** [open `colab_demo.ipynb` in Google Colab](https://colab.research.google.com/github/Anirudh77715/idfyAPM/blob/main/colab_demo.ipynb)
+and choose *Runtime → Run all*. It clones the repo, installs the pinned packages, runs the tests,
+reruns the full pipeline on Colab's free CPU and compares the result with the frozen run (about
+10–15 minutes).
+
+**Locally:** Python 3.12 (Windows commands shown; on macOS/Linux use `.venv/bin/python`):
 
 ```powershell
 python -m venv .venv
@@ -240,6 +246,7 @@ wheels bundle the engine, so no system install is needed.
 | `evaluate.py` | Metrics, intervals, calibration table/plot, confusion matrix, charts, flowchart |
 | `tests/test_rules.py` | Routing and accounting rules (21 tests) |
 | `scripts/check_run.py`, `.github/workflows/ci.yml` | CI gate for a fresh run, and the GitHub Actions workflow |
+| `colab_demo.ipynb` | One-click rerun and comparison in Google Colab |
 | `IMPLEMENTATION.md` | Part 1 requirement → component → status → evidence matrix |
 | `docs/` | The approved Part 1 PDF (Pipeline Design and Unit Economics) |
 | `outputs/final_run/` | The frozen, measured run (see **Output files**) |
