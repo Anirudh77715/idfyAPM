@@ -1,0 +1,16 @@
+true_class,Bank Statement,Legal Contract,Proof of Identity,Proof of Address,Loan Application Form,Salary Slip,ITR,Property & Collateral Documents,Credit Card Application,Credit Card Statement,Class 10 Marksheet,Class 12 Marksheet,Company Constitution & Board Resolution,GST Registration / GST Return,Audited Financial Statements,REVIEW
+Bank Statement,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Legal Contract,0,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Proof of Identity,0,0,22,0,0,0,0,0,0,0,0,0,0,0,0,2
+Proof of Address,0,0,0,22,0,0,0,0,0,0,0,0,0,0,0,2
+Loan Application Form,0,0,0,0,24,0,0,0,0,0,0,0,0,0,0,0
+Salary Slip,0,0,0,0,0,23,0,0,0,0,0,0,0,0,0,1
+ITR,0,0,0,0,0,0,24,0,0,0,0,0,0,0,0,0
+Property & Collateral Documents,0,0,0,0,0,0,0,23,0,0,0,0,0,0,0,1
+Credit Card Application,0,0,0,0,0,0,0,0,22,0,0,0,0,0,0,2
+Credit Card Statement,0,0,0,0,0,0,0,0,0,22,0,0,0,0,0,2
+Class 10 Marksheet,0,0,0,0,0,0,0,0,0,0,23,0,0,0,0,1
+Class 12 Marksheet,0,0,0,0,0,0,0,0,0,0,0,24,0,0,0,0
+Company Constitution & Board Resolution,0,0,0,0,0,0,0,0,0,0,0,0,22,0,0,2
+GST Registration / GST Return,0,0,0,0,0,0,0,0,0,0,0,0,0,21,0,3
+Audited Financial Statements,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,1

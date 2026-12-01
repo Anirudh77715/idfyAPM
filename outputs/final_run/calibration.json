@@ -1,0 +1,73 @@
+{
+  "validation": {
+    "ece": 0.01346568768329584,
+    "multiclass_brier": 0.06579740325167643,
+    "n": 360,
+    "population": "validation records, local classifier before policy gates"
+  },
+  "fit": {
+    "calibration_examples": 240,
+    "development_examples": 480,
+    "temperature": 0.8163527089611212,
+    "method": "Multiclass temperature NLL; independent OVR logistic heads plus per-head Platt mapping.",
+    "critical_screens": {
+      "Legal Contract": {
+        "threshold": 0.025,
+        "sensitivity": 1.0,
+        "one_sided_95_lower": 0.8292502770175191,
+        "false_positives": 18,
+        "positives": 16,
+        "certified_at_098": false
+      },
+      "Proof of Identity": {
+        "threshold": 0.35,
+        "sensitivity": 1.0,
+        "one_sided_95_lower": 0.8292502770175191,
+        "false_positives": 0,
+        "positives": 16,
+        "certified_at_098": false
+      },
+      "Proof of Address": {
+        "threshold": 0.2,
+        "sensitivity": 1.0,
+        "one_sided_95_lower": 0.8292502770175191,
+        "false_positives": 1,
+        "positives": 16,
+        "certified_at_098": false
+      },
+      "Property & Collateral Documents": {
+        "threshold": 0.9,
+        "sensitivity": 1.0,
+        "one_sided_95_lower": 0.8292502770175191,
+        "false_positives": 0,
+        "positives": 16,
+        "certified_at_098": false
+      },
+      "Company Constitution & Board Resolution": {
+        "threshold": 0.9,
+        "sensitivity": 1.0,
+        "one_sided_95_lower": 0.8292502770175191,
+        "false_positives": 0,
+        "positives": 16,
+        "certified_at_098": false
+      },
+      "Audited Financial Statements": {
+        "threshold": 0.05,
+        "sensitivity": 1.0,
+        "one_sided_95_lower": 0.8292502770175191,
+        "false_positives": 15,
+        "positives": 16,
+        "certified_at_098": false
+      }
+    },
+    "cutoff_selection": "Highest fixed grid cutoff with 95% one-sided lower sensitivity >= .98; otherwise provisional empirical sensitivity >= .98. Cal families only.",
+    "mock_calibration": {
+      "parameters": {
+        "p": 0.9977064220183486
+      },
+      "verified_calibration_examples": 217,
+      "correct_verified": 217,
+      "method": "Platt on verified mock outputs over calibration set; Jeffreys-smoothed constant if a single outcome. Conditional accuracy on selected escalation traffic may differ."
+    }
+  }
+}

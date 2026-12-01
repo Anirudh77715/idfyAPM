@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# Generated documents are reproducible from the seed (manifest.csv keeps their checksums).
+outputs/*/dataset/
+# Local copy of the company take-home brief; not published.
+docs/assignment.md

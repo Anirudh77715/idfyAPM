@@ -1,0 +1,260 @@
+{
+  "config": {
+    "seed": 41729,
+    "objects": 5000000,
+    "cap": 99000,
+    "rates": {
+      "cpu": 32,
+      "t4": 80,
+      "a100": 320,
+      "input_m": 22,
+      "output_m": 88,
+      "get_k": 0.033
+    },
+    "candidates": [
+      [
+        0.62,
+        0.65,
+        0.58,
+        0.55,
+        0.15
+      ],
+      [
+        0.78,
+        0.75,
+        0.6,
+        0.65,
+        0.2
+      ],
+      [
+        0.88,
+        0.8,
+        0.66,
+        0.7,
+        0.2
+      ],
+      [
+        0.93,
+        0.85,
+        0.7,
+        0.78,
+        0.25
+      ],
+      [
+        0.97,
+        0.9,
+        0.75,
+        0.85,
+        0.3
+      ]
+    ],
+    "max_fast_pages": 3,
+    "max_deep_pages": 2,
+    "production_scaling": {
+      "fast": 8.989077994551646,
+      "deep": 3.610557632452472,
+      "native": 21.12755150631718,
+      "decision": 8.277854029096382
+    },
+    "mode_multipliers": {
+      "extra": [
+        1.0000674648961978,
+        1.0,
+        1.0,
+        2.5794392523364484
+      ],
+      "normal": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "lean": [
+        0.9999968449253489,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "scenario_overrides": {
+      "scan_heavy": [
+        0.1,
+        0.38,
+        1.1896948152477973,
+        1.0
+      ],
+      "slow": [
+        0.2,
+        0.24,
+        3.090332285780198,
+        1.0
+      ],
+      "worst_unpaced": [
+        0.05,
+        0.38,
+        1.1896948152477973,
+        1.6
+      ],
+      "paced_worst": [
+        0.05,
+        0.38,
+        1.1896948152477973,
+        1.6
+      ]
+    }
+  },
+  "selected": {
+    "index": 2,
+    "candidate": [
+      0.88,
+      0.8,
+      0.66,
+      0.7,
+      0.2
+    ],
+    "deep_enabled": true,
+    "restored": 23,
+    "harmed": 0,
+    "passes": true,
+    "fast_pages": 286,
+    "deep_pages": 31,
+    "mock_tokens": 172,
+    "min_critical_recall": 0.9583333333333334,
+    "macro_f1": 0.9900092506938021,
+    "coverage": 0.9805555555555555,
+    "cost": 0.27034890577792325,
+    "mock_api_what_if": 0.004708
+  },
+  "modes": [
+    {
+      "mode": "lean",
+      "ordinary": 0.8200000000000001,
+      "critical": 0.8,
+      "final": 0.66,
+      "quality": 0.7,
+      "escalate": 0.2,
+      "coverage": 0.9805555555555555,
+      "macro_f1": 0.9900092506938021,
+      "min_critical_recall": 0.9583333333333334,
+      "reviews": 7,
+      "fast_admissions": 144,
+      "deep_admissions": 21,
+      "llm_admissions": 1,
+      "forecast_multipliers_basic_fast_deep_llm": [
+        0.9999968449253489,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "mode": "normal",
+      "ordinary": 0.88,
+      "critical": 0.8,
+      "final": 0.66,
+      "quality": 0.7,
+      "escalate": 0.2,
+      "coverage": 0.9805555555555555,
+      "macro_f1": 0.9900092506938021,
+      "min_critical_recall": 0.9583333333333334,
+      "reviews": 7,
+      "fast_admissions": 144,
+      "deep_admissions": 21,
+      "llm_admissions": 1,
+      "forecast_multipliers_basic_fast_deep_llm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "mode": "extra",
+      "ordinary": 0.925,
+      "critical": 0.8,
+      "final": 0.66,
+      "quality": 0.7,
+      "escalate": 0.2,
+      "coverage": 0.9805555555555555,
+      "macro_f1": 0.9900092506938021,
+      "min_critical_recall": 0.9583333333333334,
+      "reviews": 7,
+      "fast_admissions": 144,
+      "deep_admissions": 21,
+      "llm_admissions": 2,
+      "forecast_multipliers_basic_fast_deep_llm": [
+        1.0000674648961978,
+        1.0,
+        1.0,
+        2.5794392523364484
+      ]
+    }
+  ],
+  "calibration": {
+    "ece": 0.01346568768329584,
+    "multiclass_brier": 0.06579740325167643,
+    "n": 360,
+    "population": "validation records, local classifier before policy gates"
+  },
+  "model_sha256": "cfded6e3b2217dfa2e55b8602b5f051294eb609949c78eb2add5e3e5e50ab9f2",
+  "throughput_benchmark": {
+    "host": {
+      "logical_cpus": 16
+    },
+    "prototype_seconds": {
+      "fast_page_median": 0.0728530999999748,
+      "deep_page_median": 0.21578660000022865,
+      "native_pdf_median": 0.004963000000316242,
+      "fast_pages_sampled": 744,
+      "deep_pages_sampled": 33
+    },
+    "production_size_seconds": {
+      "fast_page_a4_200dpi": 2.0238036000000648,
+      "deep_page_a4_300dpi": 2.407708649999904,
+      "native_pdf_8_pages": 0.32403999999996813,
+      "score_8_page_text": 0.0926273999998557
+    },
+    "prototype_scoring_seconds_median": 0.0036208999997597857,
+    "parallel_pages_per_second": {
+      "1": 0.4845217908921083,
+      "4": 1.497333333557924,
+      "8": 2.0796069646816657
+    },
+    "parallel_speedup": {
+      "1": 1.0,
+      "4": 3.090332285780198,
+      "8": 4.292081396076458
+    },
+    "instance_credit": 3.090332285780198,
+    "size_scaling": {
+      "fast": 27.779237945959263,
+      "deep": 11.157822821237987,
+      "native": 65.29115453945603,
+      "decision": 25.58131956309224
+    },
+    "production_scaling": {
+      "fast": 8.989077994551646,
+      "deep": 3.610557632452472,
+      "native": 21.12755150631718,
+      "decision": 8.277854029096382
+    },
+    "per_instance": {
+      "fast_pages_per_hour": 5497.171874191921,
+      "deep_pages_per_hour": 4620.6571666423,
+      "fast_inr_per_page": 0.005821175093730168,
+      "deep_inr_per_page": 0.006925421827660391
+    },
+    "method": "Measured production-size throughput. Runs before the policy is frozen; reads no test object."
+  },
+  "frozen_utc": "2026-12-01T15:42:24.605102+00:00",
+  "fit_split": "dev",
+  "calibration_split": "cal",
+  "selection_split": "val",
+  "allowed_features": [
+    "visible page text",
+    "upload_context",
+    "format",
+    "page structure"
+  ],
+  "selection": "point-target feasibility, critical recall up to target, macro F1, coverage, then fewest OCR pages (deep x2), fewest simulated LLM tokens, stricter candidate"
+}

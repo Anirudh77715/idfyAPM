@@ -1,0 +1,14 @@
+seed: 41729
+objects: 5000000
+cap: 99000
+rates: {cpu: 32, t4: 80, a100: 320, input_m: 22, output_m: 88, get_k: 0.033}
+# Each row is a complete validation candidate. Order is declared before the audit.
+# ordinary, critical, final/mock, minimum visual quality, semantic escalation floor
+candidates:
+  - [0.62, 0.65, 0.58, 0.55, 0.15]
+  - [0.78, 0.75, 0.60, 0.65, 0.20]
+  - [0.88, 0.80, 0.66, 0.70, 0.20]
+  - [0.93, 0.85, 0.70, 0.78, 0.25]
+  - [0.97, 0.90, 0.75, 0.85, 0.30]
+max_fast_pages: 3
+max_deep_pages: 2

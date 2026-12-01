@@ -1,0 +1,1081 @@
+{
+  "audited_split": "test",
+  "dataset": {
+    "originals": 1440,
+    "unique": 1260,
+    "duplicate_rate": 0.125,
+    "inventory": {
+      "original_objects": 1440,
+      "unique_contents": 1260,
+      "duplicate_rate": 0.125,
+      "content_reads_avoided": 180,
+      "largest_group": 2
+    },
+    "test_originals": 360,
+    "test_unique": 315,
+    "different_final_roles_groups": 6,
+    "gets_avoided": 45,
+    "duplicate_native_reuses": 45,
+    "extraction_seconds_avoided": 4.294975100000556,
+    "format_counts": {
+      "pdf": 519,
+      "eml": 152,
+      "docx": 144,
+      "png": 104,
+      "tiff": 103,
+      "txt": 102,
+      "jpg": 101,
+      "pptx": 100,
+      "xlsx": 58,
+      "csv": 57
+    },
+    "scan_counts": {
+      "native": 922,
+      "image_only": 414,
+      "mixed": 104
+    },
+    "degradation_counts": {
+      "clean": 1086,
+      "partial_blur": 86,
+      "low_resolution": 86,
+      "noisy": 85,
+      "rotated": 85,
+      "bundle": 4,
+      "blank": 4,
+      "encrypted": 4
+    },
+    "multi_page_objects": 776,
+    "template_families": 12
+  },
+  "test": {
+    "cheap": {
+      "originals": {
+        "n": 360,
+        "accuracy": 0.6416666666666667,
+        "macro_precision": 1.0,
+        "macro_recall": 0.6416666666666667,
+        "macro_f1": 0.7677168918715745,
+        "coverage": 0.6416666666666667,
+        "reviews": 129,
+        "review_pct": 35.833333333333336,
+        "accepted_accuracy": 1.0,
+        "min_critical_recall": 0.4583333333333333,
+        "seconds": 2.495496199999252,
+        "cost": 0.0325771884444378,
+        "cost_per_document": 9.049219012343833e-05,
+        "mock_api_what_if": 0.0,
+        "critical_recall": {
+          "Legal Contract": 0.875,
+          "Proof of Identity": 0.5416666666666666,
+          "Proof of Address": 0.4583333333333333,
+          "Property & Collateral Documents": 0.5,
+          "Company Constitution & Board Resolution": 0.5,
+          "Audited Financial Statements": 0.7916666666666666
+        }
+      },
+      "unique_representatives": {
+        "n": 315,
+        "accuracy": 0.6412698412698413,
+        "macro_precision": 1.0,
+        "macro_recall": 0.6408080808080807,
+        "macro_f1": 0.7670043278751268,
+        "coverage": 0.6412698412698413,
+        "reviews": 113,
+        "review_pct": 35.87301587301587,
+        "accepted_accuracy": 1.0,
+        "min_critical_recall": 0.4,
+        "seconds": 2.3554082999976345,
+        "cost": 0.03133196266664564,
+        "cost_per_document": 9.94665481480814e-05,
+        "mock_api_what_if": 0.0,
+        "critical_recall": {
+          "Legal Contract": 0.8571428571428571,
+          "Proof of Identity": 0.5454545454545454,
+          "Proof of Address": 0.4,
+          "Property & Collateral Documents": 0.47619047619047616,
+          "Company Constitution & Board Resolution": 0.42857142857142855,
+          "Audited Financial Statements": 0.8095238095238095
+        }
+      }
+    },
+    "final": {
+      "originals": {
+        "n": 360,
+        "accuracy": 0.9861111111111112,
+        "macro_precision": 1.0,
+        "macro_recall": 0.9861111111111112,
+        "macro_f1": 0.9929078014184397,
+        "coverage": 0.9861111111111112,
+        "reviews": 5,
+        "review_pct": 1.3888888888888888,
+        "accepted_accuracy": 1.0,
+        "min_critical_recall": 0.9583333333333334,
+        "seconds": 28.663277000000107,
+        "cost": 0.2651796844444454,
+        "cost_per_document": 0.0007366102345679039,
+        "mock_api_what_if": 0.0,
+        "critical_recall": {
+          "Legal Contract": 1.0,
+          "Proof of Identity": 0.9583333333333334,
+          "Proof of Address": 0.9583333333333334,
+          "Property & Collateral Documents": 1.0,
+          "Company Constitution & Board Resolution": 1.0,
+          "Audited Financial Statements": 1.0
+        }
+      },
+      "unique_representatives": {
+        "n": 315,
+        "accuracy": 0.9841269841269841,
+        "macro_precision": 1.0,
+        "macro_recall": 0.9841125541125542,
+        "macro_f1": 0.9918621619132113,
+        "coverage": 0.9841269841269841,
+        "reviews": 5,
+        "review_pct": 1.5873015873015872,
+        "accepted_accuracy": 1.0,
+        "min_critical_recall": 0.95,
+        "seconds": 28.442459599998983,
+        "cost": 0.26321686311110204,
+        "cost_per_document": 0.0008356090892415938,
+        "mock_api_what_if": 0.0,
+        "critical_recall": {
+          "Legal Contract": 1.0,
+          "Proof of Identity": 0.9545454545454546,
+          "Proof of Address": 0.95,
+          "Property & Collateral Documents": 1.0,
+          "Company Constitution & Board Resolution": 1.0,
+          "Audited Financial Statements": 1.0
+        }
+      }
+    },
+    "under": {
+      "originals": {
+        "n": 360,
+        "accuracy": 0.9861111111111112,
+        "macro_precision": 1.0,
+        "macro_recall": 0.9861111111111112,
+        "macro_f1": 0.9929078014184397,
+        "coverage": 0.9861111111111112,
+        "reviews": 5,
+        "review_pct": 1.3888888888888888,
+        "accepted_accuracy": 1.0,
+        "min_critical_recall": 0.9583333333333334,
+        "seconds": 28.346662099997957,
+        "cost": 0.2623653297777596,
+        "cost_per_document": 0.000728792582715999,
+        "mock_api_what_if": 0.0,
+        "critical_recall": {
+          "Legal Contract": 1.0,
+          "Proof of Identity": 0.9583333333333334,
+          "Proof of Address": 0.9583333333333334,
+          "Property & Collateral Documents": 1.0,
+          "Company Constitution & Board Resolution": 1.0,
+          "Audited Financial Statements": 1.0
+        }
+      },
+      "unique_representatives": {
+        "n": 315,
+        "accuracy": 0.9841269841269841,
+        "macro_precision": 1.0,
+        "macro_recall": 0.9841125541125542,
+        "macro_f1": 0.9918621619132113,
+        "coverage": 0.9841269841269841,
+        "reviews": 5,
+        "review_pct": 1.5873015873015872,
+        "accepted_accuracy": 1.0,
+        "min_critical_recall": 0.95,
+        "seconds": 28.143097199995736,
+        "cost": 0.2605558639999621,
+        "cost_per_document": 0.0008271614730157527,
+        "mock_api_what_if": 0.0,
+        "critical_recall": {
+          "Legal Contract": 1.0,
+          "Proof of Identity": 0.9545454545454546,
+          "Proof of Address": 0.95,
+          "Property & Collateral Documents": 1.0,
+          "Company Constitution & Board Resolution": 1.0,
+          "Audited Financial Statements": 1.0
+        }
+      }
+    },
+    "scan_heavy": {
+      "originals": {
+        "n": 360,
+        "accuracy": 0.9861111111111112,
+        "macro_precision": 1.0,
+        "macro_recall": 0.9861111111111112,
+        "macro_f1": 0.9929078014184397,
+        "coverage": 0.9861111111111112,
+        "reviews": 5,
+        "review_pct": 1.3888888888888888,
+        "accepted_accuracy": 1.0,
+        "min_critical_recall": 0.9583333333333334,
+        "seconds": 28.327364699997815,
+        "cost": 0.26219379733331394,
+        "cost_per_document": 0.0007283161037036498,
+        "mock_api_what_if": 0.0,
+        "critical_recall": {
+          "Legal Contract": 1.0,
+          "Proof of Identity": 0.9583333333333334,
+          "Proof of Address": 0.9583333333333334,
+          "Property & Collateral Documents": 1.0,
+          "Company Constitution & Board Resolution": 1.0,
+          "Audited Financial Statements": 1.0
+        }
+      },
+      "unique_representatives": {
+        "n": 315,
+        "accuracy": 0.9841269841269841,
+        "macro_precision": 1.0,
+        "macro_recall": 0.9841125541125542,
+        "macro_f1": 0.9918621619132113,
+        "coverage": 0.9841269841269841,
+        "reviews": 5,
+        "review_pct": 1.5873015873015872,
+        "accepted_accuracy": 1.0,
+        "min_critical_recall": 0.95,
+        "seconds": 28.12769699999717,
+        "cost": 0.2604189733333082,
+        "cost_per_document": 0.0008267268994708197,
+        "mock_api_what_if": 0.0,
+        "critical_recall": {
+          "Legal Contract": 1.0,
+          "Proof of Identity": 0.9545454545454546,
+          "Proof of Address": 0.95,
+          "Property & Collateral Documents": 1.0,
+          "Company Constitution & Board Resolution": 1.0,
+          "Audited Financial Statements": 1.0
+        }
+      }
+    },
+    "slow": {
+      "originals": {
+        "n": 360,
+        "accuracy": 0.925,
+        "macro_precision": 1.0,
+        "macro_recall": 0.9249999999999999,
+        "macro_f1": 0.9603034975097882,
+        "coverage": 0.925,
+        "reviews": 27,
+        "review_pct": 7.5,
+        "accepted_accuracy": 1.0,
+        "min_critical_recall": 0.8333333333333334,
+        "seconds": 25.542562299996007,
+        "cost": 0.23743999822218673,
+        "cost_per_document": 0.0006595555506171853,
+        "mock_api_what_if": 0.0,
+        "critical_recall": {
+          "Legal Contract": 0.9583333333333334,
+          "Proof of Identity": 0.8333333333333334,
+          "Proof of Address": 0.875,
+          "Property & Collateral Documents": 0.875,
+          "Company Constitution & Board Resolution": 0.9583333333333334,
+          "Audited Financial Statements": 1.0
+        }
+      },
+      "unique_representatives": {
+        "n": 315,
+        "accuracy": 0.9142857142857143,
+        "macro_precision": 1.0,
+        "macro_recall": 0.9143867243867245,
+        "macro_f1": 0.9543187643059272,
+        "coverage": 0.9142857142857143,
+        "reviews": 27,
+        "review_pct": 8.571428571428571,
+        "accepted_accuracy": 1.0,
+        "min_critical_recall": 0.8181818181818182,
+        "seconds": 25.130335699995612,
+        "cost": 0.2337757617777388,
+        "cost_per_document": 0.0007421452754848851,
+        "mock_api_what_if": 0.0,
+        "critical_recall": {
+          "Legal Contract": 0.9523809523809523,
+          "Proof of Identity": 0.8181818181818182,
+          "Proof of Address": 0.85,
+          "Property & Collateral Documents": 0.8571428571428571,
+          "Company Constitution & Board Resolution": 0.9523809523809523,
+          "Audited Financial Statements": 1.0
+        }
+      }
+    },
+    "paced_worst": {
+      "originals": {
+        "n": 360,
+        "accuracy": 0.9527777777777777,
+        "macro_precision": 1.0,
+        "macro_recall": 0.9527777777777777,
+        "macro_f1": 0.9753890430671192,
+        "coverage": 0.9527777777777777,
+        "reviews": 17,
+        "review_pct": 4.722222222222222,
+        "accepted_accuracy": 1.0,
+        "min_critical_recall": 0.9166666666666666,
+        "seconds": 24.54513679999218,
+        "cost": 0.22857399377770826,
+        "cost_per_document": 0.0006349277604936341,
+        "mock_api_what_if": 0.0,
+        "critical_recall": {
+          "Legal Contract": 1.0,
+          "Proof of Identity": 0.9166666666666666,
+          "Proof of Address": 0.9166666666666666,
+          "Property & Collateral Documents": 0.9583333333333334,
+          "Company Constitution & Board Resolution": 0.9166666666666666,
+          "Audited Financial Statements": 0.9583333333333334
+        }
+      },
+      "unique_representatives": {
+        "n": 315,
+        "accuracy": 0.946031746031746,
+        "macro_precision": 1.0,
+        "macro_recall": 0.9460028860028861,
+        "macro_f1": 0.9716843547267168,
+        "coverage": 0.946031746031746,
+        "reviews": 17,
+        "review_pct": 5.396825396825397,
+        "accepted_accuracy": 1.0,
+        "min_critical_recall": 0.9,
+        "seconds": 24.33501599999363,
+        "cost": 0.2267062533332767,
+        "cost_per_document": 0.0007197023915342118,
+        "mock_api_what_if": 0.0,
+        "critical_recall": {
+          "Legal Contract": 1.0,
+          "Proof of Identity": 0.9090909090909091,
+          "Proof of Address": 0.9,
+          "Property & Collateral Documents": 0.9523809523809523,
+          "Company Constitution & Board Resolution": 0.9047619047619048,
+          "Audited Financial Statements": 0.9523809523809523
+        }
+      }
+    },
+    "unpaced": {
+      "originals": {
+        "n": 360,
+        "accuracy": 0.9861111111111112,
+        "macro_precision": 1.0,
+        "macro_recall": 0.9861111111111112,
+        "macro_f1": 0.9929078014184397,
+        "coverage": 0.9861111111111112,
+        "reviews": 5,
+        "review_pct": 1.3888888888888888,
+        "accepted_accuracy": 1.0,
+        "min_critical_recall": 0.9583333333333334,
+        "seconds": 28.507607599992753,
+        "cost": 0.26379595644438003,
+        "cost_per_document": 0.0007327665456788334,
+        "mock_api_what_if": 0.0,
+        "critical_recall": {
+          "Legal Contract": 1.0,
+          "Proof of Identity": 0.9583333333333334,
+          "Proof of Address": 0.9583333333333334,
+          "Property & Collateral Documents": 1.0,
+          "Company Constitution & Board Resolution": 1.0,
+          "Audited Financial Statements": 1.0
+        }
+      },
+      "unique_representatives": {
+        "n": 315,
+        "accuracy": 0.9841269841269841,
+        "macro_precision": 1.0,
+        "macro_recall": 0.9841125541125542,
+        "macro_f1": 0.9918621619132113,
+        "coverage": 0.9841269841269841,
+        "reviews": 5,
+        "review_pct": 1.5873015873015872,
+        "accepted_accuracy": 1.0,
+        "min_critical_recall": 0.95,
+        "seconds": 28.290985799993905,
+        "cost": 0.26187042933327914,
+        "cost_per_document": 0.0008313346962961243,
+        "mock_api_what_if": 0.0,
+        "critical_recall": {
+          "Legal Contract": 1.0,
+          "Proof of Identity": 0.9545454545454546,
+          "Proof of Address": 0.95,
+          "Property & Collateral Documents": 1.0,
+          "Company Constitution & Board Resolution": 1.0,
+          "Audited Financial Statements": 1.0
+        }
+      }
+    }
+  },
+  "calibration": {
+    "ece": 0.01346568768329584,
+    "multiclass_brier": 0.06579740325167643,
+    "n": 360,
+    "population": "validation records, local classifier before policy gates"
+  },
+  "frozen_sha256": "fde04c5e77fadd8b8084d0274e4b003af805a4e7dbbceda1d5945795cc5bde22",
+  "critical": [
+    "Legal Contract",
+    "Proof of Identity",
+    "Proof of Address",
+    "Property & Collateral Documents",
+    "Company Constitution & Board Resolution",
+    "Audited Financial Statements"
+  ],
+  "selected_policy": {
+    "index": 2,
+    "candidate": [
+      0.88,
+      0.8,
+      0.66,
+      0.7,
+      0.2
+    ],
+    "deep_enabled": true,
+    "restored": 23,
+    "harmed": 0,
+    "passes": true,
+    "fast_pages": 286,
+    "deep_pages": 31,
+    "mock_tokens": 172,
+    "min_critical_recall": 0.9583333333333334,
+    "macro_f1": 0.9900092506938021,
+    "coverage": 0.9805555555555555,
+    "cost": 0.27034890577792325,
+    "mock_api_what_if": 0.004708
+  },
+  "throughput": {
+    "basis": "single-thread wall seconds on this machine; production would run several workers per 8-vCPU instance",
+    "native_unique_per_second": 262.2803402158872,
+    "decisions_per_second": 178.19377444384168,
+    "fast_ocr_pages_per_second": 13.999481027999272,
+    "fast_ocr_objects_per_second": 7.050833510452188,
+    "mean_fast_pages_per_visit": 1.9855072463768115,
+    "deep_ocr_pages_per_second": 5.9626784371953825,
+    "deep_ocr_objects_per_second": 3.5776070623172296,
+    "mean_deep_pages_per_visit": 1.6666666666666667,
+    "part1_assumed": {
+      "cpu_native_docs_per_s": 3.5,
+      "cpu_context_per_s": 80,
+      "t4_fast_docs_per_s": 1.35,
+      "t4_fast_pages_per_s": 1.62,
+      "t4_deep_docs_per_s": 0.45,
+      "break_even_fast_docs_per_s": 1.3
+    }
+  },
+  "production_benchmark": {
+    "host": {
+      "logical_cpus": 16
+    },
+    "prototype_seconds": {
+      "fast_page_median": 0.0728530999999748,
+      "deep_page_median": 0.21578660000022865,
+      "native_pdf_median": 0.004963000000316242,
+      "fast_pages_sampled": 744,
+      "deep_pages_sampled": 33
+    },
+    "production_size_seconds": {
+      "fast_page_a4_200dpi": 2.0238036000000648,
+      "deep_page_a4_300dpi": 2.407708649999904,
+      "native_pdf_8_pages": 0.32403999999996813,
+      "score_8_page_text": 0.0926273999998557
+    },
+    "prototype_scoring_seconds_median": 0.0036208999997597857,
+    "parallel_pages_per_second": {
+      "1": 0.4845217908921083,
+      "4": 1.497333333557924,
+      "8": 2.0796069646816657
+    },
+    "parallel_speedup": {
+      "1": 1.0,
+      "4": 3.090332285780198,
+      "8": 4.292081396076458
+    },
+    "instance_credit": 3.090332285780198,
+    "size_scaling": {
+      "fast": 27.779237945959263,
+      "deep": 11.157822821237987,
+      "native": 65.29115453945603,
+      "decision": 25.58131956309224
+    },
+    "production_scaling": {
+      "fast": 8.989077994551646,
+      "deep": 3.610557632452472,
+      "native": 21.12755150631718,
+      "decision": 8.277854029096382
+    },
+    "per_instance": {
+      "fast_pages_per_hour": 5497.171874191921,
+      "deep_pages_per_hour": 4620.6571666423,
+      "fast_inr_per_page": 0.005821175093730168,
+      "deep_inr_per_page": 0.006925421827660391
+    },
+    "method": "Measured production-size throughput. Runs before the policy is frozen; reads no test object."
+  },
+  "break_even": {
+    "scan_heavy_unpaced": {
+      "pages_per_second_for_80000": 0.927838506626549,
+      "pages_per_second_for_99000": 0.7267117562159038,
+      "measured_pages_per_second": 1.5269921872755337
+    },
+    "low_duplicate": {
+      "pages_per_second_for_80000": 0.685733695836719,
+      "pages_per_second_for_99000": 0.538158138179333,
+      "measured_pages_per_second": 1.5269921872755337
+    },
+    "slower_throughput_unpaced": {
+      "pages_per_second_for_80000": 2.067505262913094,
+      "pages_per_second_for_99000": 1.569019782910235,
+      "measured_pages_per_second": 1.5269921872755337
+    },
+    "higher_escalation": {
+      "pages_per_second_for_80000": 0.9168204505560402,
+      "pages_per_second_for_99000": 0.720707597334301,
+      "measured_pages_per_second": 1.5269921872755337
+    },
+    "worst_unpaced": {
+      "pages_per_second_for_80000": 1.5715667007434886,
+      "pages_per_second_for_99000": 1.2301251957458292,
+      "measured_pages_per_second": 1.5269921872755337
+    }
+  },
+  "controller_effects": [
+    {
+      "run": "baseline",
+      "modes": "{\"extra\": 353, \"normal\": 7}",
+      "mean_ordinary_threshold": 0.9241250000000002,
+      "fast_ocr_admissions": 138,
+      "deep_admissions": 21,
+      "llm_admissions": 0,
+      "budget_refusals": 0,
+      "lease_timeouts": 0,
+      "reviews": 5,
+      "coverage": 0.9861111111111112,
+      "macro_f1": 0.9929078014184397,
+      "min_critical_recall": 0.9583333333333334,
+      "settled_plus_fixed": 36552.27158698175,
+      "max_authorized": 67233.07431179233
+    },
+    {
+      "run": "under",
+      "modes": "{\"extra\": 353, \"normal\": 7}",
+      "mean_ordinary_threshold": 0.9241250000000002,
+      "fast_ocr_admissions": 138,
+      "deep_admissions": 21,
+      "llm_admissions": 0,
+      "budget_refusals": 0,
+      "lease_timeouts": 0,
+      "reviews": 5,
+      "coverage": 0.9861111111111112,
+      "macro_f1": 0.9929078014184397,
+      "min_critical_recall": 0.9583333333333334,
+      "settled_plus_fixed": 23419.393249650035,
+      "max_authorized": 44784.75775606942
+    },
+    {
+      "run": "scan_heavy",
+      "modes": "{\"extra\": 336, \"normal\": 14, \"lean\": 10}",
+      "mean_ordinary_threshold": 0.9203333333333334,
+      "fast_ocr_admissions": 138,
+      "deep_admissions": 21,
+      "llm_admissions": 0,
+      "budget_refusals": 0,
+      "lease_timeouts": 0,
+      "reviews": 5,
+      "coverage": 0.9861111111111112,
+      "macro_f1": 0.9929078014184397,
+      "min_critical_recall": 0.9583333333333334,
+      "settled_plus_fixed": 52822.85299682814,
+      "max_authorized": 93211.25093640282
+    },
+    {
+      "run": "slow",
+      "modes": "{\"lean\": 346, \"normal\": 11, \"extra\": 3}",
+      "mean_ordinary_threshold": 0.8227083333333334,
+      "fast_ocr_admissions": 127,
+      "deep_admissions": 16,
+      "llm_admissions": 0,
+      "budget_refusals": 21,
+      "lease_timeouts": 1,
+      "reviews": 27,
+      "coverage": 0.925,
+      "macro_f1": 0.9603034975097882,
+      "min_critical_recall": 0.8333333333333334,
+      "settled_plus_fixed": 88192.33508014813,
+      "max_authorized": 98983.2795564001
+    },
+    {
+      "run": "paced_worst",
+      "modes": "{\"lean\": 324, \"normal\": 24, \"extra\": 12}",
+      "mean_ordinary_threshold": 0.8275000000000001,
+      "fast_ocr_admissions": 138,
+      "deep_admissions": 8,
+      "llm_admissions": 0,
+      "budget_refusals": 13,
+      "lease_timeouts": 0,
+      "reviews": 17,
+      "coverage": 0.9527777777777777,
+      "macro_f1": 0.9753890430671192,
+      "min_critical_recall": 0.9166666666666666,
+      "settled_plus_fixed": 77211.61963584524,
+      "max_authorized": 98241.31314525445
+    },
+    {
+      "run": "unpaced",
+      "modes": "{\"normal\": 360}",
+      "mean_ordinary_threshold": 0.8800000000000002,
+      "fast_ocr_admissions": 138,
+      "deep_admissions": 21,
+      "llm_admissions": 0,
+      "budget_refusals": 0,
+      "lease_timeouts": 0,
+      "reviews": 5,
+      "coverage": 0.9861111111111112,
+      "macro_f1": 0.9929078014184397,
+      "min_critical_recall": 0.9583333333333334,
+      "settled_plus_fixed": null,
+      "max_authorized": null
+    }
+  ],
+  "leakage_audit": {
+    "training": {
+      "rows_checked": 720,
+      "texts_checked": 1085,
+      "violations": 0
+    },
+    "validation": {
+      "rows_checked": 360,
+      "texts_checked": 637,
+      "violations": 0
+    },
+    "test": {
+      "rows_checked": 360,
+      "texts_checked": 624,
+      "violations": 0
+    }
+  },
+  "quality_checks": {
+    "all_15_classes_in_test": {
+      "pass": true,
+      "detail": "15 classes in test"
+    },
+    "no_split_leakage": {
+      "pass": true,
+      "detail": "max splits per group {'template_family_id': 1, 'checksum': 1, 'near_duplicate_group_id': 1}"
+    },
+    "ground_truth_absent_from_inputs": {
+      "pass": true,
+      "detail": "0 IDs/paths/template tags found in 2346 extracted texts; features = page text, upload slot, format"
+    },
+    "duplicates_reuse_extraction": {
+      "pass": true,
+      "detail": "360 decisions, 315 extractions"
+    },
+    "ocr_processes_actual_images": {
+      "pass": true,
+      "detail": "85 of 87 image-only objects produced grounded evidence from OCR text"
+    },
+    "multipage_sampling_beyond_page_1": {
+      "pass": true,
+      "detail": "104 objects had OCR on page 2+"
+    },
+    "thresholds_from_validation": {
+      "pass": true,
+      "detail": "fit=dev, calibrate=cal, select=val, audit=test"
+    },
+    "test_not_used_for_tuning": {
+      "pass": true,
+      "detail": "policy, model digest and thresholds written to frozen_config.json before the first test read; hash re-verified after test"
+    },
+    "each_critical_class_has_recall": {
+      "pass": true,
+      "detail": "{\"Legal Contract\": 1.0, \"Proof of Identity\": 0.9583, \"Proof of Address\": 0.9583, \"Property & Collateral Documents\": 1.0, \"Company Constitution & Board Resolution\": 1.0, \"Audited Financial Statements\": 1.0}"
+    },
+    "referrals_count_as_misses": {
+      "pass": true,
+      "detail": "recall = correct automatic labels / all true originals; REVIEW is never correct"
+    },
+    "route_counts_reconcile": {
+      "pass": true,
+      "detail": "{\"native\": 203, \"fast\": 129, \"deep\": 23, \"review\": 5}"
+    },
+    "projection_reconciles_to_5M": {
+      "pass": true,
+      "detail": "10 scenarios x 5,000,000"
+    },
+    "cost_arithmetic_uses_rates": {
+      "pass": true,
+      "detail": "incremental = cpu_s*32/3600 + GET*0.033/1000; simulated API = in*22/1e6 + out*88/1e6"
+    },
+    "controller_changes_behaviour": {
+      "pass": true,
+      "detail": "{\"modes\":{\"baseline\":\"{\\\"extra\\\": 353, \\\"normal\\\": 7}\",\"under\":\"{\\\"extra\\\": 353, \\\"normal\\\": 7}\",\"scan_heavy\":\"{\\\"extra\\\": 336, \\\"normal\\\": 14, \\\"lean\\\": 10}\",\"slow\":\"{\\\"lean\\\": 346, \\\"normal\\\": 11, \\\"extra\\\": 3}\",\"paced_worst\":\"{\\\"lean\\\": 324, \\\"normal\\\": 24, \\\"extra\\\": 12}\",\"unpaced\":\"{\\\"normal\\\": 360}\"},\"mean_ordinary_threshold\":{\"baseline\":0.924125,\"under\":0.924125,\"scan_heavy\":0.9203333333,\"slow\":0.8227083333,\"paced_worst\":0.8275,\"unpaced\":0.88},\"fast_ocr_admissions\":{\"baseline\":138,\"under\":138,\"scan_heavy\":138,\"slow\":127,\"paced_worst\":138,\"unpaced\":138},\"deep_admissions\":{\"baseline\":21,\"under\":21,\"scan_heavy\":21,\"slow\":16,\"paced_worst\":8,\"unpaced\":21},\"llm_admissions\":{\"baseline\":0,\"under\":0,\"scan_heavy\":0,\"slow\":0,\"paced_worst\":0,\"unpaced\":0},\"reviews\":{\"baseline\":5,\"under\":5,\"scan_heavy\":5,\"slow\":27,\"paced_worst\":17,\"unpaced\":5}}"
+    },
+    "hard_cap_respected": {
+      "pass": true,
+      "detail": "max pledged 98,983.28"
+    }
+  },
+  "cash": {
+    "actual_external_cash_inr": 0.0,
+    "note": "Nothing was billed: local machine, no cloud instance, no S3, no LLM API. Rate-card figures are equivalents."
+  },
+  "assumptions": {
+    "imported_from_part1": [
+      "Format mix of the 5M bucket (assignment inventory table).",
+      "Duplicate share 20% baseline / 10% scan-heavy / 5% low-duplicate / 35% under-budget (unobservable without the bank manifest).",
+      "PDF raster share 24% baseline / 38% scan-heavy / 14% under-budget.",
+      "Fixed costs: 64 CPU orchestration hours, 12 T4 pilot/shadow hours, 10M + 0.25M pilot LLM tokens, INR 2,000 label QA.",
+      "Checkpoint cadence 50,000 objects (100 checkpoints); controller bands INR 75k / 80k; hard cap INR 99k; lean caps 3.5L deep / 6L LLM.",
+      "Critical rescue reserve INR 3,000 withheld from ordinary admissions.",
+      "Higher-escalation stress multiplies OCR and LLM visit demand by 1.6 (assumed, not measured).",
+      "An 8-vCPU instance exposes 4 physical cores, so the parallel credit is the measured 4-worker speedup."
+    ],
+    "replaced_by_measurement": [
+      "OCR cost per page: Tesseract 5 on CPU, dense A4 page at 200 dpi (fast) and 300 dpi + contrast (deep), single-thread, divided by the measured 4-worker credit. Replaces Part 1's T4 PaddleOCR 1.35 docs/s fast and 0.45 docs/s deep.",
+      "Native parse time: prototype seconds scaled by the measured 8-page A4 PDF / prototype PDF ratio, divided by the instance credit. Replaces Part 1's 3.50 docs/s.",
+      "Local scoring time: prototype seconds scaled by the measured dense-text / prototype-text scoring ratio, divided by the instance credit. Replaces Part 1's 80/s context rate.",
+      "Route admissions and pages per visit per format stratum: measured on the held-out ledger. Replace Part 1's 18.1L fast / 3.6L deep / 6L LLM visit counts and 1.20 / 2.00 pages per visit.",
+      "Acceptance thresholds: selected on validation families. Replace Part 1's proposed 0.96 / 0.96 operating points.",
+      "Critical-screen cutoffs: chosen on calibration families by Part 1's sensitivity rule.",
+      "Controller per-mode forecast multipliers (basic, fast, deep, LLM): measured on validation relative to normal mode.",
+      "Scan-heavy CPU multiplier = measured 300 dpi / 200 dpi OCR time; slower-throughput = loss of the measured parallel credit."
+    ],
+    "simulated": [
+      "LLM adjudication is a deterministic local mock; its token counts are payload byte counts and its charges are hypothetical.",
+      "The budget controller replays the measured ledger against a 5M-object weighting; leases are single-process.",
+      "S3 GETs are counted, not executed."
+    ],
+    "untested": [
+      "T4 GPU OCR throughput (no GPU used); real-scan OCR accuracy (synthetic renders only).",
+      "Real bank document distribution, real identity/address upload-slot coverage, real duplicate share.",
+      "Human review price per referral.",
+      "Distributed lease expiry, retries and concurrent authorization."
+    ]
+  },
+  "compute_basis": "Local sequential CPU occupied wall seconds, charged as one whole 8-vCPU instance per busy second (no parallelism credit). S3 reads modeled. No API or GPU used.",
+  "mock_accuracy": "Simulated adjudicator decisions are included in final policy metrics; mock token charges are reported separately as simulated_api_cost.",
+  "execution_seconds": 300.41821070000015,
+  "environment": "Windows-11-10.0.26300-SP0",
+  "projections": [
+    {
+      "scenario": "baseline",
+      "ledger": "baseline",
+      "paced": true,
+      "originals": 5000000,
+      "unique_documents": 4000000,
+      "duplicate_share": 0.2,
+      "pdf_raster_share": 0.24,
+      "cpu_time_multiplier": 1.0,
+      "escalation_multiplier": 1.0,
+      "s3_reads": 3999999.999999999,
+      "cpu_instance_hours": 1038.0709870931794,
+      "t4_instance_hours": 12.0,
+      "a100_instance_hours": 0.0,
+      "llm_input_tokens": 10000000.0,
+      "llm_output_tokens": 250000.0,
+      "reviews": 64286,
+      "route_deep": 402116,
+      "route_fast": 2421345,
+      "route_native": 2112253,
+      "route_review": 64286,
+      "basic_inr": 5100.2899875876465,
+      "fast_ocr_inr": 23558.40486700782,
+      "deep_ocr_inr": 2643.5767323862738,
+      "llm_inr": 0.0,
+      "fixed_inr": 5250.0,
+      "total_rupees": 36552.27158698174,
+      "headroom_vs_100000": 63447.72841301826,
+      "under_hard_cap_99000": true,
+      "cost_per_original": 0.007310454317396348
+    },
+    {
+      "scenario": "under_budget",
+      "ledger": "under",
+      "paced": true,
+      "originals": 5000000,
+      "unique_documents": 3250000,
+      "duplicate_share": 0.35,
+      "pdf_raster_share": 0.14,
+      "cpu_time_multiplier": 0.8,
+      "escalation_multiplier": 1.0,
+      "s3_reads": 3249999.9999999986,
+      "cpu_instance_hours": 628.4419765515638,
+      "t4_instance_hours": 12.0,
+      "a100_instance_hours": 0.0,
+      "llm_input_tokens": 10000000.0,
+      "llm_output_tokens": 250000.0,
+      "reviews": 62843,
+      "route_deep": 350192,
+      "route_fast": 2333368,
+      "route_native": 2253597,
+      "route_review": 62843,
+      "basic_inr": 3443.2401841833985,
+      "fast_ocr_inr": 13325.73175851959,
+      "deep_ocr_inr": 1400.4213069470513,
+      "llm_inr": 0.0,
+      "fixed_inr": 5250.0,
+      "total_rupees": 23419.393249650042,
+      "headroom_vs_100000": 76580.60675034995,
+      "under_hard_cap_99000": true,
+      "cost_per_original": 0.004683878649930008
+    },
+    {
+      "scenario": "scan_heavy_unpaced",
+      "ledger": "unpaced",
+      "paced": false,
+      "originals": 5000000,
+      "unique_documents": 4500000,
+      "duplicate_share": 0.1,
+      "pdf_raster_share": 0.38,
+      "cpu_time_multiplier": 1.1896948152477973,
+      "escalation_multiplier": 1.0,
+      "s3_reads": 4500000.000000001,
+      "cpu_instance_hours": 1553.5192294786095,
+      "t4_instance_hours": 12.0,
+      "a100_instance_hours": 0.0,
+      "llm_input_tokens": 10000000.0,
+      "llm_output_tokens": 250000.0,
+      "reviews": 66305,
+      "route_deep": 474807,
+      "route_fast": 2544522,
+      "route_native": 1914366,
+      "route_review": 66305,
+      "basic_inr": 6099.145054494088,
+      "fast_ocr_inr": 37259.36193589207,
+      "deep_ocr_inr": 4454.608352929345,
+      "llm_inr": 0.0,
+      "fixed_inr": 5250.0,
+      "total_rupees": 53063.115343315505,
+      "headroom_vs_100000": 46936.884656684495,
+      "under_hard_cap_99000": true,
+      "cost_per_original": 0.010612623068663101
+    },
+    {
+      "scenario": "scan_heavy_paced",
+      "ledger": "scan_heavy",
+      "paced": true,
+      "originals": 5000000,
+      "unique_documents": 4500000,
+      "duplicate_share": 0.1,
+      "pdf_raster_share": 0.38,
+      "cpu_time_multiplier": 1.1896948152477973,
+      "escalation_multiplier": 1.0,
+      "s3_reads": 4500000.000000001,
+      "cpu_instance_hours": 1546.0110311508802,
+      "t4_instance_hours": 12.0,
+      "a100_instance_hours": 0.0,
+      "llm_input_tokens": 10000000.0,
+      "llm_output_tokens": 250000.0,
+      "reviews": 66305,
+      "route_deep": 474807,
+      "route_fast": 2544522,
+      "route_native": 1914366,
+      "route_review": 66305,
+      "basic_inr": 5858.882708006754,
+      "fast_ocr_inr": 37259.36193589207,
+      "deep_ocr_inr": 4454.608352929345,
+      "llm_inr": 0.0,
+      "fixed_inr": 5250.0,
+      "total_rupees": 52822.852996828165,
+      "headroom_vs_100000": 47177.147003171835,
+      "under_hard_cap_99000": true,
+      "cost_per_original": 0.010564570599365632
+    },
+    {
+      "scenario": "low_duplicate",
+      "ledger": "unpaced",
+      "paced": false,
+      "originals": 5000000,
+      "unique_documents": 4750000,
+      "duplicate_share": 0.05,
+      "pdf_raster_share": 0.24,
+      "cpu_time_multiplier": 1.0,
+      "escalation_multiplier": 1.0,
+      "s3_reads": 4750000.0,
+      "cpu_instance_hours": 1202.1728220855564,
+      "t4_instance_hours": 12.0,
+      "a100_instance_hours": 0.0,
+      "llm_input_tokens": 10000000.0,
+      "llm_output_tokens": 250000.0,
+      "reviews": 64286,
+      "route_deep": 402116,
+      "route_fast": 2421345,
+      "route_native": 2112253,
+      "route_review": 64286,
+      "basic_inr": 5463.427157457324,
+      "fast_ocr_inr": 27975.605779571782,
+      "deep_ocr_inr": 3139.2473697087,
+      "llm_inr": 0.0,
+      "fixed_inr": 5250.0,
+      "total_rupees": 41828.280306737804,
+      "headroom_vs_100000": 58171.719693262196,
+      "under_hard_cap_99000": true,
+      "cost_per_original": 0.008365656061347562
+    },
+    {
+      "scenario": "slower_throughput_unpaced",
+      "ledger": "unpaced",
+      "paced": false,
+      "originals": 5000000,
+      "unique_documents": 4000000,
+      "duplicate_share": 0.2,
+      "pdf_raster_share": 0.24,
+      "cpu_time_multiplier": 3.090332285780198,
+      "escalation_multiplier": 1.0,
+      "s3_reads": 3999999.999999999,
+      "cpu_instance_hours": 3057.3415478765874,
+      "t4_instance_hours": 12.0,
+      "a100_instance_hours": 0.0,
+      "llm_input_tokens": 10000000.0,
+      "llm_output_tokens": 250000.0,
+      "reviews": 64286,
+      "route_deep": 402116,
+      "route_fast": 2421345,
+      "route_native": 2112253,
+      "route_review": 64286,
+      "basic_inr": 14946.099844024551,
+      "fast_ocr_inr": 72803.29916199562,
+      "deep_ocr_inr": 8169.53052603062,
+      "llm_inr": 0.0,
+      "fixed_inr": 5250.0,
+      "total_rupees": 101168.92953205078,
+      "headroom_vs_100000": -1168.9295320507808,
+      "under_hard_cap_99000": false,
+      "cost_per_original": 0.020233785906410156
+    },
+    {
+      "scenario": "slower_throughput_paced",
+      "ledger": "slow",
+      "paced": true,
+      "originals": 5000000,
+      "unique_documents": 4000000,
+      "duplicate_share": 0.2,
+      "pdf_raster_share": 0.24,
+      "cpu_time_multiplier": 3.090332285780198,
+      "escalation_multiplier": 1.0,
+      "s3_reads": 3999999.999999999,
+      "cpu_instance_hours": 2651.8229712546317,
+      "t4_instance_hours": 12.0,
+      "a100_instance_hours": 0.0,
+      "llm_input_tokens": 10000000.0,
+      "llm_output_tokens": 250000.0,
+      "reviews": 612253,
+      "route_deep": 227731,
+      "route_fast": 2059884,
+      "route_native": 2100132,
+      "route_review": 612253,
+      "basic_inr": 13796.231905162045,
+      "fast_ocr_inr": 63632.481443886776,
+      "deep_ocr_inr": 5513.621731099384,
+      "llm_inr": 0.0,
+      "fixed_inr": 5250.0,
+      "total_rupees": 88192.3350801482,
+      "headroom_vs_100000": 11807.664919851799,
+      "under_hard_cap_99000": true,
+      "cost_per_original": 0.01763846701602964
+    },
+    {
+      "scenario": "higher_escalation",
+      "ledger": "unpaced",
+      "paced": false,
+      "originals": 5000000,
+      "unique_documents": 4000000,
+      "duplicate_share": 0.2,
+      "pdf_raster_share": 0.24,
+      "cpu_time_multiplier": 1.0,
+      "escalation_multiplier": 1.6,
+      "s3_reads": 3999999.999999999,
+      "cpu_instance_hours": 1523.9019417059442,
+      "t4_instance_hours": 12.0,
+      "a100_instance_hours": 0.0,
+      "llm_input_tokens": 10000000.0,
+      "llm_output_tokens": 250000.0,
+      "reviews": 64286,
+      "route_deep": 402116,
+      "route_fast": 2421345,
+      "route_native": 2112253,
+      "route_review": 64286,
+      "basic_inr": 4925.691575559658,
+      "fast_ocr_inr": 37693.44778721251,
+      "deep_ocr_inr": 4229.722771818038,
+      "llm_inr": 0.0,
+      "fixed_inr": 5250.0,
+      "total_rupees": 52098.86213459021,
+      "headroom_vs_100000": 47901.13786540979,
+      "under_hard_cap_99000": true,
+      "cost_per_original": 0.010419772426918042
+    },
+    {
+      "scenario": "worst_unpaced",
+      "ledger": "unpaced",
+      "paced": false,
+      "originals": 5000000,
+      "unique_documents": 4750000,
+      "duplicate_share": 0.05,
+      "pdf_raster_share": 0.38,
+      "cpu_time_multiplier": 1.1896948152477973,
+      "escalation_multiplier": 1.6,
+      "s3_reads": 4750000.000000001,
+      "cpu_instance_hours": 2457.4824450982983,
+      "t4_instance_hours": 12.0,
+      "a100_instance_hours": 0.0,
+      "llm_input_tokens": 10000000.0,
+      "llm_output_tokens": 250000.0,
+      "reviews": 66305,
+      "route_deep": 474807,
+      "route_fast": 2544522,
+      "route_native": 1914366,
+      "route_review": 66305,
+      "basic_inr": 6297.927310913825,
+      "fast_ocr_inr": 62926.922380617725,
+      "deep_ocr_inr": 7523.338551614003,
+      "llm_inr": 0.0,
+      "fixed_inr": 5250.0,
+      "total_rupees": 81998.18824314556,
+      "headroom_vs_100000": 18001.81175685444,
+      "under_hard_cap_99000": true,
+      "cost_per_original": 0.01639963764862911
+    },
+    {
+      "scenario": "worst_paced",
+      "ledger": "paced_worst",
+      "paced": true,
+      "originals": 5000000,
+      "unique_documents": 4750000,
+      "duplicate_share": 0.05,
+      "pdf_raster_share": 0.38,
+      "cpu_time_multiplier": 1.1896948152477973,
+      "escalation_multiplier": 1.6,
+      "s3_reads": 4750000.000000001,
+      "cpu_instance_hours": 2307.902176120163,
+      "t4_instance_hours": 12.0,
+      "a100_instance_hours": 0.0,
+      "llm_input_tokens": 10000000.0,
+      "llm_output_tokens": 250000.0,
+      "reviews": 286341,
+      "route_deep": 254771,
+      "route_fast": 2544522,
+      "route_native": 1914366,
+      "route_review": 286341,
+      "basic_inr": 6060.782261468149,
+      "fast_ocr_inr": 62926.922380617725,
+      "deep_ocr_inr": 2973.914993759335,
+      "llm_inr": 0.0,
+      "fixed_inr": 5250.0,
+      "total_rupees": 77211.61963584521,
+      "headroom_vs_100000": 22788.380364154786,
+      "under_hard_cap_99000": true,
+      "cost_per_original": 0.015442323927169042
+    }
+  ],
+  "family_uncertainty": {
+    "families": 3,
+    "draws": 3000,
+    "draws_with_all_classes": 3000,
+    "conditional_macro_f1_interval": [
+      0.9866666666666667,
+      1.0
+    ],
+    "limitation": "Conditional on all labels being present; sparse family support limits population inference."
+  },
+  "failures": {
+    "missing_identity_address_purpose": 2,
+    "multi_primary_bundle": 1,
+    "encrypted": 1,
+    "critical_conflict": 1
+  },
+  "whole_experiment_cpu_equivalent_inr": 2.670384095111112
+}

@@ -1,0 +1,12 @@
+Generating files and inventory ...
+Development/calibration/validation · {'dev': 480, 'val': 360, 'test': 360, 'cal': 240}
+Measuring production-size throughput (no test objects) ...
+Frozen policy fde04c5e77fadd8b8084d0274e4b003af805a4e7dbbceda1d5945795cc5bde22 · evaluating untouched test objects
+baseline 0.9929078014184397 reviews 5
+under 0.9929078014184397 reviews 5
+scan_heavy 0.9929078014184397 reviews 5
+slow 0.9603034975097882 reviews 27
+paced_worst 0.9753890430671192 reviews 17
+unpaced 0.9929078014184397 reviews 5
+Quality checks failed: none
+Saved H:\claude\Ai agent PFM\apm_part2\outputs\final_run

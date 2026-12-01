@@ -1,0 +1,49 @@
+{
+  "host": {
+    "logical_cpus": 16
+  },
+  "prototype_seconds": {
+    "fast_page_median": 0.0728530999999748,
+    "deep_page_median": 0.21578660000022865,
+    "native_pdf_median": 0.004963000000316242,
+    "fast_pages_sampled": 744,
+    "deep_pages_sampled": 33
+  },
+  "production_size_seconds": {
+    "fast_page_a4_200dpi": 2.0238036000000648,
+    "deep_page_a4_300dpi": 2.407708649999904,
+    "native_pdf_8_pages": 0.32403999999996813,
+    "score_8_page_text": 0.0926273999998557
+  },
+  "prototype_scoring_seconds_median": 0.0036208999997597857,
+  "parallel_pages_per_second": {
+    "1": 0.4845217908921083,
+    "4": 1.497333333557924,
+    "8": 2.0796069646816657
+  },
+  "parallel_speedup": {
+    "1": 1.0,
+    "4": 3.090332285780198,
+    "8": 4.292081396076458
+  },
+  "instance_credit": 3.090332285780198,
+  "size_scaling": {
+    "fast": 27.779237945959263,
+    "deep": 11.157822821237987,
+    "native": 65.29115453945603,
+    "decision": 25.58131956309224
+  },
+  "production_scaling": {
+    "fast": 8.989077994551646,
+    "deep": 3.610557632452472,
+    "native": 21.12755150631718,
+    "decision": 8.277854029096382
+  },
+  "per_instance": {
+    "fast_pages_per_hour": 5497.171874191921,
+    "deep_pages_per_hour": 4620.6571666423,
+    "fast_inr_per_page": 0.005821175093730168,
+    "deep_inr_per_page": 0.006925421827660391
+  },
+  "method": "Measured production-size throughput. Runs before the policy is frozen; reads no test object."
+}

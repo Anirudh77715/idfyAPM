@@ -1,0 +1,5 @@
+split,Audited Financial Statements,Bank Statement,Class 10 Marksheet,Class 12 Marksheet,Company Constitution & Board Resolution,Credit Card Application,Credit Card Statement,GST Registration / GST Return,ITR,Legal Contract,Loan Application Form,Proof of Address,Proof of Identity,Property & Collateral Documents,Salary Slip
+cal,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+dev,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32
+test,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24
+val,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24
