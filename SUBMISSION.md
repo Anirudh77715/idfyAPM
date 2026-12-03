@@ -4,7 +4,7 @@ Three deliverables, as the assignment asks, published as the assets of release [
 
 | # | Deliverable | File | Status |
 |---|---|---|---|
-| 1 | Pipeline design (flowchart, accept-vs-spend rule per stage, threshold reasoning) | [docs/APM_Part1_Pipeline_Design_and_Unit_Economics.pdf](docs/APM_Part1_Pipeline_Design_and_Unit_Economics.pdf) (6 pages, SHA-256 `6d9b6d44…4ca8`) | Illustrated edition of the approved design |
+| 1 | Pipeline design (flowchart, accept-vs-spend rule per stage, threshold reasoning) | [docs/APM_Part1_Pipeline_Design_and_Unit_Economics.pdf](docs/APM_Part1_Pipeline_Design_and_Unit_Economics.pdf) (6 pages, SHA-256 `95430986…f66c`) | Illustrated edition of the approved design |
 | 2 | Working prototype: runnable code, measured accuracy and cost per document | This folder at source digest `549876b7da04…`; submission run [outputs/routing_fix_run/](outputs/routing_fix_run/summary.md); fresh test set scored once [outputs/fresh_test/evaluation/](outputs/fresh_test/evaluation/summary.md); notebook [colab_demo.ipynb](colab_demo.ipynb) | Runs and verified locally; published at tag `v1.0-submission`, which the notebook's hosted mode checks out and verifies |
 | 3 | Two-page approach document | [docs/APM_Part3_Approach_final.pdf](docs/APM_Part3_Approach_final.pdf) (A4, exactly 2 pages) | Final for this run: names `outputs/routing_fix_run` and reports the fresh-set result |
 
