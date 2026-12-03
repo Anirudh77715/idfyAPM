@@ -11,7 +11,7 @@ The task is to sort 5,000,000 uploaded bank documents into 15 types for under â‚
 
 Release [`v1.0-submission`](https://github.com/Anirudh77715/idfyAPM/releases/tag/v1.0-submission):
 
-1. [Pipeline design PDF](https://github.com/Anirudh77715/idfyAPM/releases/download/v1.0-submission/APM_Part1_Pipeline_Design_and_Unit_Economics.pdf) (approved Part 1, unchanged)
+1. [Pipeline design PDF](https://github.com/Anirudh77715/idfyAPM/releases/download/v1.0-submission/APM_Part1_Pipeline_Design_and_Unit_Economics.pdf) (six-page illustrated research note on routing, budget control and unit economics)
 2. [Runnable prototype ZIP](https://github.com/Anirudh77715/idfyAPM/releases/download/v1.0-submission/APM_Part2_Prototype_549876b7da04.zip): source, tests, configs, OCR assets, the notebook and all saved evidence, including the fresh test documents
 3. [Two-page approach PDF](https://github.com/Anirudh77715/idfyAPM/releases/download/v1.0-submission/APM_Part3_Approach.pdf)
 

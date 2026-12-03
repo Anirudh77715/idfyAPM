@@ -4,13 +4,13 @@ Three deliverables, as the assignment asks, published as the assets of release [
 
 | # | Deliverable | File | Status |
 |---|---|---|---|
-| 1 | Pipeline design (flowchart, accept-vs-spend rule per stage, threshold reasoning) | [docs/APM_Part1_Pipeline_Design_and_Unit_Economics.pdf](docs/APM_Part1_Pipeline_Design_and_Unit_Economics.pdf) (8 pages, SHA-256 `9a4de314…dbe5`) | Approved; unchanged since commit `ed2df00` |
+| 1 | Pipeline design (flowchart, accept-vs-spend rule per stage, threshold reasoning) | [docs/APM_Part1_Pipeline_Design_and_Unit_Economics.pdf](docs/APM_Part1_Pipeline_Design_and_Unit_Economics.pdf) (6 pages, SHA-256 `6d9b6d44…4ca8`) | Illustrated edition of the approved design |
 | 2 | Working prototype: runnable code, measured accuracy and cost per document | This folder at source digest `549876b7da04…`; submission run [outputs/routing_fix_run/](outputs/routing_fix_run/summary.md); fresh test set scored once [outputs/fresh_test/evaluation/](outputs/fresh_test/evaluation/summary.md); notebook [colab_demo.ipynb](colab_demo.ipynb) | Runs and verified locally; published at tag `v1.0-submission`, which the notebook's hosted mode checks out and verifies |
 | 3 | Two-page approach document | [docs/APM_Part3_Approach_final.pdf](docs/APM_Part3_Approach_final.pdf) (A4, exactly 2 pages) | Final for this run: names `outputs/routing_fix_run` and reports the fresh-set result |
 
 ## Checklist
 
-- [x] **Part 1 PDF**: approved file, unchanged.
+- [x] **Part 1 PDF**: six-page illustrated edition. The standalone release asset contains the current design note.
 - [x] **Prototype at one revision, with its matching results**:
   - [x] the run records the revision it came from (`summary.json → reproduction.source_digest`, also in
     [commands.txt](outputs/routing_fix_run/commands.txt)); [revision_check.txt](outputs/routing_fix_checks/revision_check.txt): MATCH;
@@ -69,7 +69,7 @@ figures move with machine speed. All commands of this round and their outputs:
 Built by `deliverables/build_deliverables.py --run outputs/routing_fix_run --out <new folder>`, which refuses a checkout
 whose source digest differs from the run's. Release [`v1.0-submission`](https://github.com/Anirudh77715/idfyAPM/releases/tag/v1.0-submission) carries:
 
-- `APM_Part1_Pipeline_Design_and_Unit_Economics.pdf`: the approved Part 1, byte-for-byte.
+- `APM_Part1_Pipeline_Design_and_Unit_Economics.pdf`: the current illustrated design note. The prototype ZIP is a snapshot of the tagged code and includes the earlier edition.
 - `APM_Part2_Prototype_549876b7da04.zip`: source, tests, configs, OCR assets with their licence, notebook, README / SUBMISSION /
   IMPLEMENTATION, the submission run, the fresh test set with its documents, every check of this round and the earlier
   evidence it cites; `PACKAGE_MANIFEST.json` inside lists the SHA-256 of every file.

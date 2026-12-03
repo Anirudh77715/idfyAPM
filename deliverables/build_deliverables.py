@@ -5,7 +5,7 @@
 Refuses unless this checkout's source digest (revision.py) equals the digest the run recorded, so the packaged code
 is the code that produced the packaged results. Writes into --out (which must not exist):
 
-1. APM_Part1_Pipeline_Design_and_Unit_Economics.pdf   the approved Part 1, byte-for-byte
+1. APM_Part1_Pipeline_Design_and_Unit_Economics.pdf   the pipeline design PDF from docs/, byte-for-byte
 2. APM_Part2_Prototype_<digest12>.zip                 source, tests, configs, OCR assets, notebook, docs, the submission
                                                       run, the fresh test set (with its documents, needed to rescore it),
                                                       every check of this round and the earlier evidence it cites;
