@@ -13,8 +13,7 @@ is the code that produced the packaged results. Writes into --out (which must no
 3. APM_Part3_Approach.pdf                             the two-page approach document for this run
    DELIVERABLES_MANIFEST.json                         SHA-256 of the three files above, digest, run
 
-Left out: draft PDFs and HTML authoring sources, superseded console logs, regenerable benchmark datasets (outputs/*/dataset/, except the fresh test set and the study manifests the
-tests read), OCR cache pickles, __pycache__, the company brief (docs/assignment.md), external_data/, and every image
+Left out: draft PDFs and HTML authoring sources, superseded console logs, regenerable benchmark datasets (outputs/*/dataset/, except the fresh test set), OCR cache pickles, __pycache__, the company brief (docs/assignment.md), external_data/, and every image
 under an Aadhaar folder (third-party images are never redistributed). This file is outside revision.py's patterns,
 so building a package does not change the source digest.
 """
@@ -46,7 +45,9 @@ RESULTS = ("outputs/fresh_test", "outputs/routing_fix_checks", "outputs/routing_
 SUMMARY_ONLY = ("outputs/external_aadhaar", "outputs/external_aadhaar_fix", "outputs/external_aadhaar_heldout",
                 "outputs/review_aadhaar")
 KEEP_DATASET = {"outputs/fresh_test"}
-STUDY_MANIFESTS = {"outputs/recovery_study", "outputs/recovery_study_v2"}
+# Study manifests are not packaged: they store Windows paths, so the split-integrity test that reads them only
+# works on Windows. Without them that test skips, as it does in the repository.
+STUDY_MANIFESTS: set[str] = set()
 # Console logs replaced by a later attempt and cited nowhere (the cited ones stay as records).
 SUPERSEDED = {"outputs/credential_checks/unit_tests_first_gate.txt", "outputs/credential_checks/credential_fix_run.log",
               "outputs/credential_checks/verify_projection_credential_fix_run.txt",

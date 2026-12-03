@@ -15,6 +15,9 @@ Three deliverables, as the assignment asks, published as the assets of release [
   - [x] the run records the revision it came from (`summary.json → reproduction.source_digest`, also in
     [commands.txt](outputs/routing_fix_run/commands.txt)); [revision_check.txt](outputs/routing_fix_checks/revision_check.txt): MATCH;
   - [x] tests: 79 of 79, none skipped ([log](outputs/routing_fix_checks/unit_tests.txt));
+    from the published repository or release ZIP, 78 pass and the split-integrity test on the saved study manifests
+    skips, because those manifests (Windows paths) are not published; its result is kept in
+    [split_check_v2.json](outputs/recovery_study_v2/split_check_v2.json);
   - [x] `check_run.py` PASS ([output](outputs/routing_fix_checks/check_run_routing_fix_run.txt)); `verify_projection.py`
     14 of 14 at ₹0.00 ([output](outputs/routing_fix_checks/verify_projection_routing_fix_run.txt)); independent audit PASS
     on the benchmark replay and the fresh set ([audit](outputs/routing_fix_checks/audit_fresh/audit.md));
