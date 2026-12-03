@@ -34,18 +34,18 @@ Three deliverables, as the assignment asks, published as the assets of release [
 
 | Target | Fresh test set (360 uploads, 315 distinct files) | Benchmark replay (`routing_fix_run`) |
 |---|---|---|
-| Macro-F1 ≥ 0.85 | 0.9841 | 0.9914 / 0.9915 projected mix |
-| Recall ≥ 0.90, each critical class | lowest 0.917 (Proof of Identity, Proof of Address 22/24); projected-mix Proof of Identity **0.857**; 95% lower bound 0.730 | lowest 0.917 / 0.903 |
+| Macro-F1 ≥ 0.85 | 0.9841 balanced / 0.9773 projected mix | 0.9914 / 0.9915 projected mix |
+| Recall ≥ 0.90, each critical class | lowest 0.917 (Proof of Identity, Proof of Address 22/24); projected-mix Proof of Identity **0.857**; individual 95% lower bound 0.730, simultaneous lower bound 0.661 | lowest 0.917 / 0.903 |
 | < ₹1,00,000 for 5M | ₹46,887 at baseline; largest authorization ₹98,960 | ₹40,401; largest ₹98,993 |
 | Human review | 11 of 360 (3.1%); 194,777 of 5M | 6 of 360; 74,671 of 5M |
 | Label | diagnosis only (projected-mix Proof of Identity) | meets prototype criteria |
 
 Money, kept apart (fresh test pipeline): local time 35.8 CPU-s; rate-card equivalent ₹0.3289 (₹0.000914 per upload)
-at the assignment rates; actual cash ₹0; simulated API ₹0.0096.
+at the assignment rates. Actual cash was ₹0 and the simulated API charge was ₹0.0096. The fresh 5M projection is ₹0.00938 per original. Completing the projected review queue within ₹1,00,000 allows about ₹0.27 per referral.
 
 **Unresolved.** Projected-mix Proof of Identity recall on fresh data (0.857). Degraded credential scans whose blur
 covers the values stay in review (recovery-study holdout 43/48 and 42/48). Paced stress scenarios hold the cap by
-referring and miss recall. Certified recall needs labelled bank data (≥ 36 per critical class with no misses). The
+referring and miss recall. Certified recall needs labelled bank data (at least 53 independent examples per class with zero misses for the simultaneous six-class recall bound, or 73 per class with one miss each). The
 page check reads at most 2 unread raster pages (4 in extra mode); later pages are logged as unverified but do not
 block acceptance. Hidden text inside DOCX files is not filtered. Aadhaar id-profile-2 stays opt-in; its external
 validation is open. The real LLM, human review price and real scan mix are untested.
@@ -60,7 +60,7 @@ validation is open. The real LLM, human review price and real scan mix are untes
 & '..\.venv\Scripts\python.exe' scripts/verify_projection.py outputs/my_run
 ```
 
-Fresh-set scoring, audit and controller demo: see README → Reproduce. Accuracy reproduces from the seeds; rupee
+The README’s **Run locally** section gives the benchmark rerun and fresh-results audit commands. Accuracy reproduces from the seeds; rupee
 figures move with machine speed. All commands of this round and their outputs:
 [commands_and_results.md](outputs/routing_fix_checks/commands_and_results.md).
 
@@ -69,7 +69,7 @@ figures move with machine speed. All commands of this round and their outputs:
 Built by `deliverables/build_deliverables.py --run outputs/routing_fix_run --out <new folder>`, which refuses a checkout
 whose source digest differs from the run's. Release [`v1.0-submission`](https://github.com/Anirudh77715/idfyAPM/releases/tag/v1.0-submission) carries:
 
-- `APM_Part1_Pipeline_Design_and_Unit_Economics.pdf`: the current illustrated design note. The prototype ZIP is a snapshot of the tagged code and includes the earlier edition.
+- `APM_Part1_Pipeline_Design_and_Unit_Economics.pdf`: the current illustrated design note. The prototype ZIP also includes this edition.
 - `APM_Part2_Prototype_549876b7da04.zip`: source, tests, configs, OCR assets with their licence, notebook, README / SUBMISSION /
   IMPLEMENTATION, the submission run, the fresh test set with its documents, every check of this round and the earlier
   evidence it cites; `PACKAGE_MANIFEST.json` inside lists the SHA-256 of every file.

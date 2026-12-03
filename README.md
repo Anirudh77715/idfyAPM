@@ -19,21 +19,27 @@ SHA-256 checksums are listed on the release page. [SUBMISSION.md](SUBMISSION.md)
 
 ## Results
 
-These results come from a fresh, grouped test set covering all 15 classes, scored once ([summary](outputs/fresh_test/evaluation/summary.md)). Referrals to review count as misses.
+The frozen policy was evaluated on 360 fresh synthetic uploads across 15 classes (315 distinct files, three new layouts). Referrals count as misses. The production-mix column reweights these same predictions by expected file format and scan share. [Saved predictions and evaluation](outputs/fresh_test/evaluation/summary.md)
 
-| Measure | Result |
-|---|---|
-| Test size | 360 uploads (315 distinct files) |
-| Macro-F1 (target ≥ 0.85) | **0.9841** |
-| Lowest critical-class recall (target ≥ 0.90) | **0.917**: Proof of Identity and Proof of Address, each 22/24 |
-| Automatic coverage | 96.9% (0 wrong automatic decisions) |
-| Referred to review | 11 of 360 |
-| Measured cost per upload (rate-card equivalent) | ₹0.000914 |
-| Projected cost for 5M (target < ₹1,00,000) | **₹46,887** |
+| Measure | Balanced fresh test | Estimated production mix |
+|---|---:|---:|
+| Macro-F1 (target ≥ 0.85) | **0.9841** | **0.9773** |
+| Proof of Identity recall (target ≥ 0.90) | 22/24 = 0.917 | **0.857 · below target** |
+| Proof of Address recall (target ≥ 0.90) | 22/24 = 0.917 | 0.936 |
+| Automatic coverage | 349/360 = 96.9% | 96.1% |
+| Sent to review | 11 uploads | 194,777 of 5M |
 
-Reweighted to the projected production mix, Proof of Identity recall is **0.857, below the 0.90 target**. The run is therefore labelled "diagnosis only".
+All 349 automatic labels were correct on this sample. The generator reuses class-specific wording, and 23 of 24 uploads in each identity/address class had the matching submission slot. Real-bank recall remains unmeasured.
 
-The earlier benchmark replay is a separate result ([`outputs/routing_fix_run`](outputs/routing_fix_run/summary.md)): Macro-F1 0.9914, lowest critical recall 0.917, ₹40,401 projected.
+### Cost at five million uploads
+
+| Basis | Projected processing cost | Projected referrals |
+|---|---:|---:|
+| Part 1 design assumptions with T4 OCR | ₹78,797 | 50,000 |
+| Earlier benchmark replay with CPU OCR | ₹40,401 | 74,671 |
+| Fresh test with CPU OCR | **₹46,887** | **194,777** |
+
+The small test cost ₹0.000914 per upload at the supplied rates (₹0 cash). The production estimate is ₹0.00938 per upload after scaling for page size, workload mix and fixed costs. If human completion also falls under the ₹1,00,000 contract, the remaining budget allows about **₹0.27 per referral**. [Fresh cost ledger](outputs/fresh_test/evaluation/final/cost_ledger.csv) · [Production projection](outputs/fresh_test/evaluation/projections.csv)
 
 ## Run locally
 
@@ -49,10 +55,13 @@ python -m venv .venv
 .venv\Scripts\python.exe scripts/verify_projection.py outputs/my_run
 ```
 
-On macOS or Linux, use `.venv/bin/python` instead. The full run took 329 s here. It stopped with out-of-memory errors when only about 1.3 GB of memory was free. Accuracy reproduces from the seeds; rupee figures shift with machine speed.
+On macOS or Linux, use `.venv/bin/python` instead. The experiment command reruns the earlier benchmark (329 s in the recorded run). To verify the fresh headline, recount its saved predictions and reprice the ledger with the command below. It stopped with out-of-memory errors when only about 1.3 GB of memory was free. Accuracy reproduces from the seeds; rupee figures shift with machine speed.
+
+```powershell
+.venv\Scripts\python.exe scripts/independent_audit.py --run outputs/routing_fix_run --evaluation outputs/fresh_test/evaluation --output outputs/my_audit
+```
 
 ## Limitations
 
-- **Synthetic data.** All documents are generated, so recall on real bank uploads is unmeasured.
 - **Simulated LLM.** The LLM stage is simulated: its cost is priced from the rate card and no real API is called.
-- **Recall shortfall.** Under the projected production mix, Proof of Identity recall falls to 0.857, short of the 0.90 target.
+- **Sample size.** At 22/24, the per-class 95% recall interval spans 0.730–0.990. A bank pilot needs independent documents from multiple sources.

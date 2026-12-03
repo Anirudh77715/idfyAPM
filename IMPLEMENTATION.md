@@ -58,7 +58,7 @@ narrowed (below); they are kept but superseded.
 | Independent rate-card and 5M reconciliation | `scripts/verify_projection.py` (does not import `budget.py`) | Implemented, 14/14 pass | `outputs/post_review_checks/post_review_run2/projection_audit.csv` |
 | One explicit freeze record enforced by both Aadhaar evaluators | `scripts/freeze_record.py` (`binding` for the writer, `verify` for `external_aadhaar.py` and `identity_controls.py`): model SHA-256, policy config SHA-256 + gate set + deep switch, code and OCR asset hashes, run manifest (synthetic documents, checksums), image manifest (SHA-256 + split per card image); legacy records refused; summaries record the data evaluated | Implemented, passing | tests `FreezeRecordTests` (6: changed model, config, image, split, code, document, legacy and missing record; both entry points) |
 | Historical outputs protected from regression scripts | `synthetic_regression.py`, `external_aadhaar.py`, `identity_controls.py`, `tune_recovery.py`, `review_regressions.py` refuse an existing summary | Implemented | — |
-| Notebook pinned to a verified revision | `colab_demo.ipynb` step 1 (`REVIEW_REVISION` / `SUBMITTED_REVISION`, fetch by SHA, `rev-parse` check) | Implemented; review revision pending publication (local, uncommitted) | notebook cell 2 |
+| Notebook pinned to a verified revision | `colab_demo.ipynb` step 1 (fetch the release tag and verify the source digest) | Published at tag `v1.0-submission`; the notebook checks the source digest | notebook cell 2 |
 
 ## Credential gate fix (follow-up review), run `outputs/credential_fix_run2/`
 
@@ -103,7 +103,7 @@ run records source digest `8a326708bb59…`; `revision.py --check` matches this 
 | Proof of Address recall ≥ 0.90 | Benchmark test replay 22 / 24 = 0.917 balanced, 0.903 projected mix (was 0.792 / 0.765) | **Passing on the replay**; the fresh holdout (stress mix) gives 0.875 PoA / 0.896 PoI, below 0.90: documents blurred over the values stay referred | `outputs/address_recovery_checks/critical_recall.md`, `outputs/recovery_study/holdout/report.md` |
 | Recovery cost | Test replay 5 attempts, 4 pages, 0.77 OCR s, ₹0.0069; holdout 43 pages, 6.5 s, ₹0.058 for 196 uploads; included in the 5M projection as deep OCR | Measured | `outputs/address_recovery_checks/recovery_cost.md` |
 | Peak memory of the study | First comparison failed (`_ArrayMemoryError`, 1.11 MiB, system commit exhausted) after six policies and saved nothing; now one subprocess per policy, `OPENBLAS_NUM_THREADS=1`, decisions saved per policy, resumable | Fixed | `outputs/recovery_study/compare_attempt1_oom.log`, `compare_sequential.log`, `timing.json` |
-| Revision-specific handoff without a commit | `revision.py` source digest recorded in every run (`summary.json → reproduction.source_digest`, `commands.txt`); notebook local mode verifies it; `scripts/make_handoff.py` packages only a matching checkout | Implemented; hosted link pending publication | `outputs/address_recovery_checks/revision_check.txt`, `SUBMISSION.md` |
+| Revision-specific handoff without a commit | `revision.py` source digest recorded in every run (`summary.json → reproduction.source_digest`, `commands.txt`); notebook local mode verifies it; `scripts/make_handoff.py` packages only a matching checkout | Implemented; the published release is listed in the submission checklist | `outputs/address_recovery_checks/revision_check.txt`, `SUBMISSION.md` |
 
 ## Routing fixes, split repair, controller levers and fresh evaluation, submission run `outputs/routing_fix_run/`
 
