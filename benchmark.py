@@ -55,7 +55,7 @@ def dense_page(dpi, seed, lines=48):
 
 def _ocr_file(path):
     with Image.open(path) as img:
-        return len(extract._recognize(img.convert("L"))[0])
+        return len(extract._recognize(img.convert("L"))[0])  # English, as in the frozen run
 
 
 def _timed_single(images, deep=False):
@@ -70,13 +70,33 @@ def _timed_single(images, deep=False):
     return statistics.median(times)
 
 
-def _parallel(paths, workers):
+class BenchmarkError(RuntimeError):
+    """The fresh hardware benchmark could not produce a timing. Raised with the next steps to take."""
+
+
+def _parallel(paths, workers, timeout):
+    """Pages per second with `workers` spawned OCR processes. Each pool phase is bounded by `timeout`
+    seconds; a stalled or crashed pool is terminated and reported instead of hanging the run."""
     ctx = get_context("spawn")
-    with ctx.Pool(workers) as pool:
-        pool.map(_ocr_file, paths[:workers])  # start-up and engine load excluded
-        start = time.perf_counter()
-        pool.map(_ocr_file, paths, chunksize=1)
-        return len(paths) / (time.perf_counter() - start)
+    pool = ctx.Pool(workers)
+    try:
+        try:
+            pool.map_async(_ocr_file, paths[:workers]).get(timeout)  # start-up and engine load excluded
+            start = time.perf_counter()
+            pool.map_async(_ocr_file, paths, chunksize=1).get(timeout)
+            return len(paths) / (time.perf_counter() - start)
+        except Exception as exc:  # TimeoutError, a worker crash, or a failed spawn
+            raise BenchmarkError(
+                f"Parallel OCR benchmark with {workers} worker(s) did not finish within {timeout:.0f} s "
+                f"({type(exc).__name__}: {exc}). Likely causes: low free memory (each worker loads its own "
+                f"Tesseract engine), security software scanning spawned processes, or a busy machine. "
+                f"Next steps: close other heavy processes and re-run; or use fewer workers "
+                f"(run_experiment.py --bench-workers 1,4) or a longer bound (--bench-timeout 1800); "
+                f"or replay a saved benchmark with --reuse-benchmark <run>/throughput_benchmark.json, "
+                f"in which case every projection is labelled as using that saved throughput.") from exc
+    finally:
+        pool.terminate()
+        pool.join()
 
 
 def _native_pdf(dpi_seed):
@@ -90,16 +110,26 @@ def _native_pdf(dpi_seed):
     return data
 
 
-def measure(prototype_store, model=None, prototype_docs=(), seed=7, pages=16):
+def measure(prototype_store, model=None, prototype_docs=(), seed=7, pages=16,
+            workers=(1, 4, 8), credit_workers=4, timeout=900.):
     """prototype_store: ContentStore (or list of them) filled before the freeze (dev/cal/val objects only).
-    prototype_docs: development records (pages, upload_context, format) for scoring-time comparison."""
+    prototype_docs: development records (pages, upload_context, format) for scoring-time comparison.
+    workers: process counts timed for the parallel speedup; credit_workers (one of them) sets the
+    instance credit. timeout: seconds allowed for each parallel pool phase (BenchmarkError if exceeded)."""
+    from pipeline import DEFAULT_OCR
+    workers = sorted(set(int(w) for w in workers) | {1})
+    if credit_workers not in workers:
+        raise BenchmarkError(f"credit_workers={credit_workers} must be one of the timed worker counts {workers}")
     stores = prototype_store if isinstance(prototype_store, (list, tuple)) else [prototype_store]
     items = [kv for st in stores for kv in st.values.items()]
-    proto_fast = [sec for k, (v, sec) in items if len(k) == 4 and not k[3] and sec > 0]
-    proto_deep = [sec for k, (v, sec) in items if len(k) == 4 and k[3] and sec > 0]
+    # Default-setting OCR only, so the prototype baseline matches the frozen run's English reads.
+    ocr = [(k[4], sec) for k, (v, sec) in items if len(k) == 6 and k[2] == "ocr" and k[5] == DEFAULT_OCR and sec > 0]
+    proto_fast = [sec for stage, sec in ocr if stage == "fast"]
+    proto_deep = [sec for stage, sec in ocr if stage == "deep"]
     # Born-digital PDFs: visual container with native text on at least one page.
     proto_native = [sec for k, (v, sec) in items
-                    if len(k) == 3 and isinstance(v, dict) and v.get("visual") and any(v["pages"]) and sec > 0]
+                    if len(k) == 3 and k[2] == "native" and isinstance(v, dict) and v.get("visual")
+                    and any(v["pages"]) and sec > 0]
     fast_imgs = [dense_page(200, seed+i) for i in range(6)]
     deep_imgs = [dense_page(300, seed+100+i) for i in range(4)]
     fast_single = _timed_single(fast_imgs)
@@ -110,7 +140,7 @@ def measure(prototype_store, model=None, prototype_docs=(), seed=7, pages=16):
             p = Path(tmp)/f"p{i}.png"
             dense_page(200, seed+200+i).save(p)
             paths.append(str(p))
-        rate = {w: _parallel(paths, w) for w in (1, 4, 8)}
+        rate = {w: _parallel(paths, w, timeout) for w in workers}
         pdf = Path(tmp)/"native.pdf"
         pdf.write_bytes(_native_pdf(seed))
         real_pages = extract.native(pdf)["pages"]
@@ -131,7 +161,7 @@ def measure(prototype_store, model=None, prototype_docs=(), seed=7, pages=16):
         score_proto = statistics.median(timed_score(d["pages"], d["upload_context"], d["format"], 3)
                                         for d in list(prototype_docs)[:30])
     speedup = {w: rate[w]/rate[1] for w in rate}
-    credit = speedup[4]
+    credit = speedup[credit_workers]
     pf, pd_, pn = (statistics.median(x) if x else None for x in (proto_fast, proto_deep, proto_native))
     native_real = statistics.median(native_times)
     scaling = dict(
@@ -150,6 +180,7 @@ def measure(prototype_store, model=None, prototype_docs=(), seed=7, pages=16):
         production_scaling={k: v/credit for k, v in scaling.items()},
         per_instance=dict(fast_pages_per_hour=3600*credit/fast_single, deep_pages_per_hour=3600*credit/deep_single,
                           fast_inr_per_page=32/(3600*credit/fast_single), deep_inr_per_page=32/(3600*credit/deep_single)),
+        workers_timed=workers, credit_workers=credit_workers, pool_timeout_seconds=timeout,
         method=__doc__.strip().splitlines()[0])
 
 

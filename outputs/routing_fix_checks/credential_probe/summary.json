@@ -1,0 +1,66 @@
+{
+  "label": "credential_probe",
+  "run": "outputs/routing_fix_run",
+  "model_sha256": "706f03edeed81598e4085a408b443516c4feeff5d94086ea61364ef4b705edd7",
+  "decisions": 138,
+  "negatives": 90,
+  "positives": 48,
+  "wrong_credential_accepts": 0,
+  "wrong_credential_accepts_by_profile": {},
+  "negatives_classified_as_other_class": [
+    {
+      "case": "contract_mentions_aadhaar",
+      "profile": "default",
+      "upload_context": "identity_check",
+      "predicted_class": "Legal Contract"
+    },
+    {
+      "case": "contract_mentions_aadhaar",
+      "profile": "default",
+      "upload_context": "general",
+      "predicted_class": "Legal Contract"
+    },
+    {
+      "case": "contract_mentions_aadhaar",
+      "profile": "id-profile-2",
+      "upload_context": "identity_check",
+      "predicted_class": "Legal Contract"
+    },
+    {
+      "case": "contract_mentions_aadhaar",
+      "profile": "id-profile-2",
+      "upload_context": "general",
+      "predicted_class": "Legal Contract"
+    }
+  ],
+  "positives_correct": 48,
+  "positives_by_verdict": [
+    {
+      "profile": "default",
+      "medium": "native",
+      "verdict": "correct",
+      "n": 18
+    },
+    {
+      "profile": "default",
+      "medium": "scan",
+      "verdict": "correct",
+      "n": 6
+    },
+    {
+      "profile": "id-profile-2",
+      "medium": "native",
+      "verdict": "correct",
+      "n": 18
+    },
+    {
+      "profile": "id-profile-2",
+      "medium": "scan",
+      "verdict": "correct",
+      "n": 6
+    }
+  ],
+  "positives_not_correct": [],
+  "compared_with": "after",
+  "legitimate_newly_not_correct": []
+}

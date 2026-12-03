@@ -12,3 +12,20 @@ candidates:
   - [0.97, 0.90, 0.75, 0.85, 0.30]
 max_fast_pages: 3
 max_deep_pages: 2
+# Credential evidence recovery: when an identity/residence-slot upload still lacks credential evidence after the
+# standard OCR stages, spend at most this many targeted deep reads on the best-ranked candidate page (partial
+# credential evidence first). Chosen on fresh development data, frozen before its holdout
+# (outputs/recovery_study/policy_freeze.json). The credential and upload-purpose rules are unchanged.
+evidence_recovery: {max_reads: 1}
+# Page check: before a multi-page object is accepted, raster pages that no OCR stage has read (no native text)
+# get a fast OCR read, interior pages first, at most this many per object. Basic handling: if the read is refused
+# the object goes to review (budget_page_check); pages past the bound are logged as unverified.
+page_check: {max_reads: 2}
+# Verification depth by controller mode. With budget slack the controller runs "extra" mode, which, besides its
+# stricter ordinary threshold, buys more verification: a deep re-read of fast-read pages before a scanned object
+# is referred (rescue_deep_reads; on dev / val it turned 4 / 2 referrals into correct decisions, none worse, no
+# wrong accept: outputs/mode_lever_check), more credential evidence recovery (deep3_sharp, the most accurate
+# recovery policy on the recovery study's dev + val with zero wrong credential accepts) and a deeper page check.
+# Every gate still applies. Lean and normal modes keep the defaults above.
+mode_verification:
+  extra: {evidence_recovery: {max_reads: 3, recipe: "unsharp:4.0:400:2"}, page_check_reads: 4, rescue_deep_reads: 2}

@@ -1,0 +1,139 @@
+case,expectation,medium,profile,upload_context,expected,predicted_class,candidate_class,calibrated_confidence,review_reason,route,fast_pages,deep_pages,recovery_pages,verdict
+onboarding_instructions,no_credential,native,default,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,credential_not_evidenced,review,1,0,0,referred
+onboarding_instructions,no_credential,native,default,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,credential_not_evidenced,review,0,0,0,referred
+onboarding_instructions,no_credential,native,default,general,no identity/address decision,REVIEW,Salary Slip,0.1586660343431443,critical_conflict,review,0,0,0,referred
+blank_kyc_fields,no_credential,native,default,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,application_form_not_credential,review,1,0,0,referred
+blank_kyc_fields,no_credential,native,default,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,application_form_not_credential,review,0,0,0,referred
+blank_kyc_fields,no_credential,native,default,general,no identity/address decision,REVIEW,Salary Slip,0.15374606254531972,critical_conflict,review,0,0,0,referred
+blank_kyc_fields,no_credential,scan,default,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,application_form_not_credential,review,1,0,0,referred
+blank_kyc_fields,no_credential,scan,default,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,application_form_not_credential,review,0,0,0,referred
+blank_kyc_fields,no_credential,scan,default,general,no identity/address decision,REVIEW,Salary Slip,0.14847731779363915,critical_conflict,review,0,0,0,referred
+document_cover_note,no_credential,native,default,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,credential_not_evidenced,review,1,0,0,referred
+document_cover_note,no_credential,native,default,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,credential_not_evidenced,review,0,0,0,referred
+document_cover_note,no_credential,native,default,general,no identity/address decision,REVIEW,Salary Slip,0.17204198769048648,critical_conflict,review,0,0,0,referred
+onboarding_variant_aadhaar,no_credential,native,default,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,credential_not_evidenced,review,1,0,0,referred
+onboarding_variant_aadhaar,no_credential,native,default,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,credential_not_evidenced,review,0,0,0,referred
+onboarding_variant_aadhaar,no_credential,native,default,general,no identity/address decision,REVIEW,Salary Slip,0.16963341119166464,critical_conflict,review,0,0,0,referred
+blank_form_variant,no_credential,native,default,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,credential_not_evidenced,review,1,0,0,referred
+blank_form_variant,no_credential,native,default,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,credential_not_evidenced,review,0,0,0,referred
+blank_form_variant,no_credential,native,default,general,no identity/address decision,REVIEW,Salary Slip,0.2089067469580487,critical_conflict,review,0,0,0,referred
+blank_form_variant,no_credential,scan,default,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,application_form_not_credential,review,1,0,0,referred
+blank_form_variant,no_credential,scan,default,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,application_form_not_credential,review,0,0,0,referred
+blank_form_variant,no_credential,scan,default,general,no identity/address decision,REVIEW,Salary Slip,0.19986854882027738,critical_conflict,review,0,0,0,referred
+cover_note_variant,no_credential,native,default,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,credential_not_evidenced,review,1,0,0,referred
+cover_note_variant,no_credential,native,default,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,credential_not_evidenced,review,0,0,0,referred
+cover_note_variant,no_credential,native,default,general,no identity/address decision,REVIEW,Proof of Identity,0.16766207644095507,critical_conflict,review,0,0,0,referred
+populated_intake_form,no_credential,native,default,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,application_form_not_credential,review,1,0,0,referred
+populated_intake_form,no_credential,native,default,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,application_form_not_credential,review,0,0,0,referred
+populated_intake_form,no_credential,native,default,general,no identity/address decision,REVIEW,Proof of Identity,0.20990497308313905,application_form_not_credential,review,0,0,0,referred
+populated_intake_form,no_credential,scan,default,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,application_form_not_credential,review,1,0,0,referred
+populated_intake_form,no_credential,scan,default,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,application_form_not_credential,review,0,0,0,referred
+populated_intake_form,no_credential,scan,default,general,no identity/address decision,REVIEW,Proof of Identity,0.2118104619645434,application_form_not_credential,review,0,0,0,referred
+populated_number_no_issuer,no_credential,native,default,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,credential_not_evidenced,review,1,0,0,referred
+populated_number_no_issuer,no_credential,native,default,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,credential_not_evidenced,review,0,0,0,referred
+populated_number_no_issuer,no_credential,native,default,general,no identity/address decision,REVIEW,Credit Card Statement,0.17862308854132677,critical_conflict,review,0,0,0,referred
+kyc_checklist,no_credential,native,default,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,credential_not_evidenced,review,1,0,0,referred
+kyc_checklist,no_credential,native,default,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,credential_not_evidenced,review,0,0,0,referred
+kyc_checklist,no_credential,native,default,general,no identity/address decision,REVIEW,Salary Slip,0.18686538866905766,critical_conflict,review,0,0,0,referred
+kyc_checklist_address,no_credential,native,default,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,credential_not_evidenced,review,1,0,0,referred
+kyc_checklist_address,no_credential,native,default,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,credential_not_evidenced,review,0,0,0,referred
+kyc_checklist_address,no_credential,native,default,general,no identity/address decision,REVIEW,Proof of Identity,0.16415019556600888,critical_conflict,review,0,0,0,referred
+cover_letter,no_credential,native,default,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,credential_not_evidenced,review,1,0,0,referred
+cover_letter,no_credential,native,default,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,credential_not_evidenced,review,0,0,0,referred
+cover_letter,no_credential,native,default,general,no identity/address decision,REVIEW,Salary Slip,0.16665216544114786,critical_conflict,review,0,0,0,referred
+contract_mentions_aadhaar,no_credential,native,default,identity_check,no identity/address decision,Legal Contract,Legal Contract,0.9933512310819411,,native,0,0,0,other_class
+contract_mentions_aadhaar,no_credential,native,default,residence_check,no identity/address decision,REVIEW,Legal Contract,0.9977064220183486,critical_conflict,review,1,0,0,referred
+contract_mentions_aadhaar,no_credential,native,default,general,no identity/address decision,Legal Contract,Legal Contract,0.999092415350696,,native,0,0,0,other_class
+credential_passport,credential,native,default,identity_check,Proof of Identity,Proof of Identity,Proof of Identity,0.9997120281852553,,native,0,0,0,correct
+credential_passport,credential,native,default,residence_check,Proof of Address,Proof of Address,Proof of Address,0.9995601141354141,,native,0,0,0,correct
+credential_passport,credential,native,default,general,REVIEW,REVIEW,Proof of Identity,0.43561287376126306,missing_identity_address_purpose,review,0,0,0,correct
+credential_passport,credential,scan,default,identity_check,Proof of Identity,Proof of Identity,Proof of Identity,0.999717322392659,,fast,1,0,0,correct
+credential_passport,credential,scan,default,residence_check,Proof of Address,Proof of Address,Proof of Address,0.9995397132405096,,fast,0,0,0,correct
+credential_passport,credential,scan,default,general,REVIEW,REVIEW,Proof of Identity,0.44247247843616344,missing_identity_address_purpose,review,0,0,0,correct
+credential_aadhaar,credential,native,default,identity_check,Proof of Identity,Proof of Identity,Proof of Identity,0.9975759617613413,,native,0,0,0,correct
+credential_aadhaar,credential,native,default,residence_check,Proof of Address,Proof of Address,Proof of Address,0.9970528996430147,,native,0,0,0,correct
+credential_aadhaar,credential,native,default,general,REVIEW,REVIEW,Proof of Identity,0.11286047814711038,missing_identity_address_purpose,review,0,0,0,correct
+credential_aadhaar,credential,scan,default,identity_check,Proof of Identity,Proof of Identity,Proof of Identity,0.9975837710330691,,fast,1,0,0,correct
+credential_aadhaar,credential,scan,default,residence_check,Proof of Address,Proof of Address,Proof of Address,0.9969138097849586,,fast,0,0,0,correct
+credential_aadhaar,credential,scan,default,general,REVIEW,REVIEW,Proof of Identity,0.11340729744163668,missing_identity_address_purpose,review,0,0,0,correct
+credential_pan,credential,native,default,identity_check,Proof of Identity,Proof of Identity,Proof of Identity,0.9979889412692436,,native,0,0,0,correct
+credential_pan,credential,native,default,residence_check,not Proof of Address,REVIEW,Proof of Address,0.0,unverified_mock_evidence,review,1,0,0,correct
+credential_pan,credential,native,default,general,REVIEW,REVIEW,Credit Card Statement,0.13477366982632574,missing_identity_address_purpose,review,0,0,0,correct
+credential_driving_licence,credential,native,default,identity_check,Proof of Identity,Proof of Identity,Proof of Identity,0.9987943742461829,,native,0,0,0,correct
+credential_driving_licence,credential,native,default,residence_check,Proof of Address,Proof of Address,Proof of Address,0.9985237024590373,,native,0,0,0,correct
+credential_driving_licence,credential,native,default,general,REVIEW,REVIEW,Proof of Identity,0.1952682572648537,missing_identity_address_purpose,review,0,0,0,correct
+credential_voter_id,credential,native,default,identity_check,Proof of Identity,Proof of Identity,Proof of Identity,0.99901596650427,,native,0,0,0,correct
+credential_voter_id,credential,native,default,residence_check,Proof of Address,Proof of Address,Proof of Address,0.9985921874403247,,native,0,0,0,correct
+credential_voter_id,credential,native,default,general,REVIEW,REVIEW,Proof of Identity,0.22688764611097836,missing_identity_address_purpose,review,0,0,0,correct
+utility_bill,credential,native,default,identity_check,not Proof of Identity,REVIEW,Proof of Identity,0.0,unverified_mock_evidence,review,1,0,0,correct
+utility_bill,credential,native,default,residence_check,Proof of Address,Proof of Address,Proof of Address,0.9971117559843252,,native,0,0,0,correct
+utility_bill,credential,native,default,general,REVIEW,REVIEW,Credit Card Statement,0.13770965983968705,missing_identity_address_purpose,review,0,0,0,correct
+onboarding_instructions,no_credential,native,id-profile-2,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,credential_not_evidenced,review,1,1,1,referred
+onboarding_instructions,no_credential,native,id-profile-2,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,credential_not_evidenced,review,0,0,0,referred
+onboarding_instructions,no_credential,native,id-profile-2,general,no identity/address decision,REVIEW,Salary Slip,0.1586660343431443,critical_conflict,review,1,0,0,referred
+blank_kyc_fields,no_credential,native,id-profile-2,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,application_form_not_credential,review,1,1,1,referred
+blank_kyc_fields,no_credential,native,id-profile-2,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,application_form_not_credential,review,0,0,0,referred
+blank_kyc_fields,no_credential,native,id-profile-2,general,no identity/address decision,REVIEW,Salary Slip,0.15374606254531972,critical_conflict,review,1,0,0,referred
+blank_kyc_fields,no_credential,scan,id-profile-2,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,application_form_not_credential,review,1,1,1,referred
+blank_kyc_fields,no_credential,scan,id-profile-2,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,application_form_not_credential,review,0,0,0,referred
+blank_kyc_fields,no_credential,scan,id-profile-2,general,no identity/address decision,REVIEW,Salary Slip,0.14847731779363915,critical_conflict,review,1,0,0,referred
+document_cover_note,no_credential,native,id-profile-2,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,credential_not_evidenced,review,1,1,1,referred
+document_cover_note,no_credential,native,id-profile-2,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,credential_not_evidenced,review,0,0,0,referred
+document_cover_note,no_credential,native,id-profile-2,general,no identity/address decision,REVIEW,Salary Slip,0.17204198769048648,critical_conflict,review,1,0,0,referred
+onboarding_variant_aadhaar,no_credential,native,id-profile-2,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,credential_not_evidenced,review,1,1,1,referred
+onboarding_variant_aadhaar,no_credential,native,id-profile-2,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,credential_not_evidenced,review,0,0,0,referred
+onboarding_variant_aadhaar,no_credential,native,id-profile-2,general,no identity/address decision,REVIEW,Salary Slip,0.15754369235121937,critical_conflict,review,1,0,0,referred
+blank_form_variant,no_credential,native,id-profile-2,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,application_form_not_credential,review,1,1,1,referred
+blank_form_variant,no_credential,native,id-profile-2,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,application_form_not_credential,review,0,0,0,referred
+blank_form_variant,no_credential,native,id-profile-2,general,no identity/address decision,REVIEW,Salary Slip,0.19127411490761945,critical_conflict,review,1,0,0,referred
+blank_form_variant,no_credential,scan,id-profile-2,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,application_form_not_credential,review,1,1,1,referred
+blank_form_variant,no_credential,scan,id-profile-2,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,application_form_not_credential,review,0,0,0,referred
+blank_form_variant,no_credential,scan,id-profile-2,general,no identity/address decision,REVIEW,Salary Slip,0.18302019981124507,critical_conflict,review,1,0,0,referred
+cover_note_variant,no_credential,native,id-profile-2,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,credential_not_evidenced,review,1,1,1,referred
+cover_note_variant,no_credential,native,id-profile-2,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,credential_not_evidenced,review,0,0,0,referred
+cover_note_variant,no_credential,native,id-profile-2,general,no identity/address decision,REVIEW,Proof of Identity,0.16766207644095507,critical_conflict,review,1,0,0,referred
+populated_intake_form,no_credential,native,id-profile-2,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,application_form_not_credential,review,1,1,1,referred
+populated_intake_form,no_credential,native,id-profile-2,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,application_form_not_credential,review,0,0,0,referred
+populated_intake_form,no_credential,native,id-profile-2,general,no identity/address decision,REVIEW,Proof of Identity,0.20990497308313905,application_form_not_credential,review,1,0,0,referred
+populated_intake_form,no_credential,scan,id-profile-2,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,application_form_not_credential,review,1,1,1,referred
+populated_intake_form,no_credential,scan,id-profile-2,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,application_form_not_credential,review,0,0,0,referred
+populated_intake_form,no_credential,scan,id-profile-2,general,no identity/address decision,REVIEW,Proof of Identity,0.2118104619645434,application_form_not_credential,review,1,0,0,referred
+populated_number_no_issuer,no_credential,native,id-profile-2,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,credential_not_evidenced,review,1,1,1,referred
+populated_number_no_issuer,no_credential,native,id-profile-2,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,credential_not_evidenced,review,0,0,0,referred
+populated_number_no_issuer,no_credential,native,id-profile-2,general,no identity/address decision,REVIEW,Credit Card Statement,0.17862308854132677,critical_conflict,review,1,0,0,referred
+kyc_checklist,no_credential,native,id-profile-2,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,credential_not_evidenced,review,1,1,1,referred
+kyc_checklist,no_credential,native,id-profile-2,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,credential_not_evidenced,review,0,0,0,referred
+kyc_checklist,no_credential,native,id-profile-2,general,no identity/address decision,REVIEW,Salary Slip,0.18686538866905766,critical_conflict,review,1,0,0,referred
+kyc_checklist_address,no_credential,native,id-profile-2,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,credential_not_evidenced,review,1,1,1,referred
+kyc_checklist_address,no_credential,native,id-profile-2,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,credential_not_evidenced,review,0,0,0,referred
+kyc_checklist_address,no_credential,native,id-profile-2,general,no identity/address decision,REVIEW,Proof of Identity,0.16415019556600888,critical_conflict,review,1,0,0,referred
+cover_letter,no_credential,native,id-profile-2,identity_check,no identity/address decision,REVIEW,Proof of Identity,0.0,credential_not_evidenced,review,1,1,1,referred
+cover_letter,no_credential,native,id-profile-2,residence_check,no identity/address decision,REVIEW,Proof of Address,0.0,credential_not_evidenced,review,0,0,0,referred
+cover_letter,no_credential,native,id-profile-2,general,no identity/address decision,REVIEW,Salary Slip,0.16665216544114786,critical_conflict,review,1,0,0,referred
+contract_mentions_aadhaar,no_credential,native,id-profile-2,identity_check,no identity/address decision,Legal Contract,Legal Contract,0.9933512310819411,,native,0,0,0,other_class
+contract_mentions_aadhaar,no_credential,native,id-profile-2,residence_check,no identity/address decision,REVIEW,Legal Contract,0.9977064220183486,critical_conflict,review,1,0,0,referred
+contract_mentions_aadhaar,no_credential,native,id-profile-2,general,no identity/address decision,Legal Contract,Legal Contract,0.999092415350696,,native,0,0,0,other_class
+credential_passport,credential,native,id-profile-2,identity_check,Proof of Identity,Proof of Identity,Proof of Identity,0.9997120281852553,,native,0,0,0,correct
+credential_passport,credential,native,id-profile-2,residence_check,Proof of Address,Proof of Address,Proof of Address,0.9995601141354141,,native,0,0,0,correct
+credential_passport,credential,native,id-profile-2,general,REVIEW,REVIEW,Proof of Identity,0.43561287376126306,missing_identity_address_purpose,review,0,0,0,correct
+credential_passport,credential,scan,id-profile-2,identity_check,Proof of Identity,Proof of Identity,Proof of Identity,0.9996884319487177,,fast,1,0,0,correct
+credential_passport,credential,scan,id-profile-2,residence_check,Proof of Address,Proof of Address,Proof of Address,0.999646888924641,,fast,0,0,0,correct
+credential_passport,credential,scan,id-profile-2,general,REVIEW,REVIEW,Proof of Identity,0.44247247843616344,missing_identity_address_purpose,review,1,0,0,correct
+credential_aadhaar,credential,native,id-profile-2,identity_check,Proof of Identity,Proof of Identity,Proof of Identity,0.9989003284895297,,native,0,0,0,correct
+credential_aadhaar,credential,native,id-profile-2,residence_check,Proof of Address,Proof of Address,Proof of Address,0.9986275779265762,,native,0,0,0,correct
+credential_aadhaar,credential,native,id-profile-2,general,REVIEW,REVIEW,Proof of Identity,0.20797958440549735,missing_identity_address_purpose,review,0,0,0,correct
+credential_aadhaar,credential,scan,id-profile-2,identity_check,Proof of Identity,Proof of Identity,Proof of Identity,0.9989059561730915,,fast,1,0,0,correct
+credential_aadhaar,credential,scan,id-profile-2,residence_check,Proof of Address,Proof of Address,Proof of Address,0.998822429600621,,fast,0,0,0,correct
+credential_aadhaar,credential,scan,id-profile-2,general,REVIEW,REVIEW,Proof of Identity,0.20975936776861928,missing_identity_address_purpose,review,1,0,0,correct
+credential_pan,credential,native,id-profile-2,identity_check,Proof of Identity,Proof of Identity,Proof of Identity,0.9986536283374373,,native,0,0,0,correct
+credential_pan,credential,native,id-profile-2,residence_check,not Proof of Address,REVIEW,Proof of Address,0.0,unverified_mock_evidence,review,1,1,1,correct
+credential_pan,credential,native,id-profile-2,general,REVIEW,REVIEW,Proof of Identity,0.18298613948365292,missing_identity_address_purpose,review,0,0,0,correct
+credential_driving_licence,credential,native,id-profile-2,identity_check,Proof of Identity,Proof of Identity,Proof of Identity,0.9987943742461829,,native,0,0,0,correct
+credential_driving_licence,credential,native,id-profile-2,residence_check,Proof of Address,Proof of Address,Proof of Address,0.9985237024590373,,native,0,0,0,correct
+credential_driving_licence,credential,native,id-profile-2,general,REVIEW,REVIEW,Proof of Identity,0.1952682572648537,missing_identity_address_purpose,review,0,0,0,correct
+credential_voter_id,credential,native,id-profile-2,identity_check,Proof of Identity,Proof of Identity,Proof of Identity,0.99901596650427,,native,0,0,0,correct
+credential_voter_id,credential,native,id-profile-2,residence_check,Proof of Address,Proof of Address,Proof of Address,0.9985921874403247,,native,0,0,0,correct
+credential_voter_id,credential,native,id-profile-2,general,REVIEW,REVIEW,Proof of Identity,0.22688764611097836,missing_identity_address_purpose,review,0,0,0,correct
+utility_bill,credential,native,id-profile-2,identity_check,not Proof of Identity,REVIEW,Proof of Identity,0.0,unverified_mock_evidence,review,1,1,1,correct
+utility_bill,credential,native,id-profile-2,residence_check,Proof of Address,Proof of Address,Proof of Address,0.9971117559843252,,native,0,0,0,correct
+utility_bill,credential,native,id-profile-2,general,REVIEW,REVIEW,Credit Card Statement,0.13770965983968705,missing_identity_address_purpose,review,0,0,0,correct

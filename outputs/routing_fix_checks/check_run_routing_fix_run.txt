@@ -1,0 +1,36 @@
+## Fresh run vs committed frozen run
+
+| | Frozen run (committed) | This run |
+|---|---|---|
+| Macro-F1 | 0.9929 | 0.9914 |
+| Lowest critical recall | 0.9583 | 0.9167 |
+| Automatic coverage | 98.61% | 98.33% |
+| Reviews (of test) | 5 of 360 | 6 of 360 |
+| Selected gate set | [0.88, 0.8, 0.66, 0.7, 0.2] | [0.88, 0.8, 0.66, 0.7, 0.2] |
+| Baseline 5M projection | INR 36,552 | INR 40,401 |
+| Quality checks passed | 15 of 15 | 18 of 18 |
+
+### Policy eligibility (balanced test / projected-mix sensitivity estimate; referrals are misses)
+
+Labels need the point targets on both the balanced test and the projected mix, plus the cap. "Diagnosis only" rows are stress results, not operating modes; "meets prototype criteria" is synthetic evidence, not a production approval. Confidence bounds are reported apart.
+
+| Scenario | Ledger | Label | Macro-F1 | Min critical recall | Coverage | Reviews test / 5M | 5M INR | Max authorized INR | Bounds met | Flags |
+|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | baseline | meets prototype criteria | 0.9914 / 0.9915 | 0.917 / 0.903 | 0.983 / 0.985 | 6 / 74,671 | 40,401 | 87,757 | no | - |
+| under_budget | under | meets prototype criteria | 0.9914 / 0.9921 | 0.917 / 0.911 | 0.983 / 0.986 | 6 / 68,901 | 25,557 | 64,141 | no | - |
+| scan_heavy_unpaced | unpaced | diagnosis only | 0.9914 / 0.9910 | 0.917 / 0.893 | 0.983 / 0.983 | 6 / 82,748 | 56,209 | - | no | fits the budget but, under the projected mix (weighted sensitivity estimate), misses Proof of Address 0.893; unpaced: no authorization ledger; the cap is checked only by this projection |
+| scan_heavy_paced | scan_heavy | diagnosis only | 0.9914 / 0.9910 | 0.917 / 0.893 | 0.983 / 0.983 | 6 / 82,748 | 56,455 | 97,208 | no | fits the budget but, under the projected mix (weighted sensitivity estimate), misses Proof of Address 0.893 |
+| low_duplicate | unpaced | meets prototype criteria | 0.9914 / 0.9915 | 0.917 / 0.903 | 0.983 / 0.985 | 6 / 74,671 | 44,226 | - | no | unpaced: no authorization ledger; the cap is checked only by this projection |
+| slower_throughput_unpaced | unpaced | diagnosis only | 0.9914 / 0.9915 | 0.917 / 0.903 | 0.983 / 0.985 | 6 / 74,671 | 106,686 | - | no | over the INR 99,000 cap (projected 106,686); unpaced: no authorization ledger; the cap is checked only by this projection |
+| slower_throughput_paced | slow | diagnosis only | 0.9650 / 0.9466 | 0.875 / 0.838 | 0.933 / 0.903 | 24 / 485,823 | 95,653 | 98,993 | no | fits the budget but misses Proof of Identity 0.875, Proof of Address 0.875; fits the budget but, under the projected mix (weighted sensitivity estimate), misses Proof of Identity 0.839, Proof of Address 0.838 |
+| higher_escalation | unpaced | meets prototype criteria | 0.9914 / 0.9915 | 0.917 / 0.903 | 0.983 / 0.985 | 6 / 74,671 | 54,287 | - | no | unpaced: no authorization ledger; the cap is checked only by this projection |
+| worst_unpaced | unpaced | diagnosis only | 0.9914 / 0.9910 | 0.917 / 0.893 | 0.983 / 0.983 | 6 / 82,748 | 84,445 | - | no | fits the budget but, under the projected mix (weighted sensitivity estimate), misses Proof of Address 0.893; unpaced: no authorization ledger; the cap is checked only by this projection |
+| worst_paced | paced_worst | diagnosis only | 0.9595 / 0.9518 | 0.792 / 0.749 | 0.925 / 0.914 | 27 / 429,670 | 79,270 | 98,974 | no | fits the budget but misses Proof of Identity 0.833, Proof of Address 0.792, Company Constitution & Board Resolution 0.875; fits the budget but, under the projected mix (weighted sensitivity estimate), misses Proof of Identity 0.854, Proof of Address 0.749, Company Constitution & Board Resolution 0.856 |
+| scan_heavy_slow_unpaced | unpaced | diagnosis only | 0.9914 / 0.9910 | 0.917 / 0.893 | 0.983 / 0.983 | 6 / 82,748 | 158,421 | - | no | under the projected mix (weighted sensitivity estimate) misses Proof of Address 0.893; over the INR 99,000 cap (projected 158,421); unpaced: no authorization ledger; the cap is checked only by this projection |
+| scan_heavy_slow_paced | scan_heavy_slow | diagnosis only | 0.8206 / 0.7121 | 0.667 / 0.494 | 0.697 / 0.556 | 109 / 2,221,679 | 91,749 | 98,983 | no | fits the budget but misses Legal Contract 0.792, Proof of Identity 0.667, Proof of Address 0.667, Property & Collateral Documents 0.708, Company Constitution & Board Resolution 0.708, Audited Financial Statements 0.667, macro-F1 0.821; fits the budget but, under the projected mix (weighted sensitivity estimate), misses Legal Contract 0.608, Proof of Identity 0.494, Proof of Address 0.531, Property & Collateral Documents 0.528, Company Constitution & Board Resolution 0.584, Audited Financial Statements 0.559, macro-F1 0.712 |
+| lean_mode_unpaced | lean | meets prototype criteria | 0.9914 / 0.9915 | 0.917 / 0.903 | 0.983 / 0.985 | 6 / 74,671 | 38,739 | - | no | unpaced: no authorization ledger; the cap is checked only by this projection |
+| extra_mode_unpaced | extra | meets prototype criteria | 0.9914 / 0.9915 | 0.917 / 0.903 | 0.983 / 0.985 | 6 / 74,671 | 38,836 | - | no | unpaced: no authorization ledger; the cap is checked only by this projection |
+
+**Result:** PASS
+
+check_run exit=0

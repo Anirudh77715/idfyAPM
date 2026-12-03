@@ -1,0 +1,7 @@
+failure,true_class,candidate_class,n
+credential_not_evidenced,Proof of Address,Proof of Address,1
+critical_conflict,Credit Card Application,Salary Slip,1
+encrypted,Salary Slip,Salary Slip,1
+missing_identity_address_purpose,Proof of Address,Proof of Identity,1
+missing_identity_address_purpose,Proof of Identity,Proof of Identity,1
+multi_primary_bundle,Credit Card Statement,Credit Card Statement,1

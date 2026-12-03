@@ -1,0 +1,298 @@
+{
+  "config": {
+    "seed": 41729,
+    "objects": 5000000,
+    "cap": 99000,
+    "rates": {
+      "cpu": 32,
+      "t4": 80,
+      "a100": 320,
+      "input_m": 22,
+      "output_m": 88,
+      "get_k": 0.033
+    },
+    "candidates": [
+      [
+        0.62,
+        0.65,
+        0.58,
+        0.55,
+        0.15
+      ],
+      [
+        0.78,
+        0.75,
+        0.6,
+        0.65,
+        0.2
+      ],
+      [
+        0.88,
+        0.8,
+        0.66,
+        0.7,
+        0.2
+      ],
+      [
+        0.93,
+        0.85,
+        0.7,
+        0.78,
+        0.25
+      ],
+      [
+        0.97,
+        0.9,
+        0.75,
+        0.85,
+        0.3
+      ]
+    ],
+    "max_fast_pages": 3,
+    "max_deep_pages": 2,
+    "evidence_recovery": {
+      "max_reads": 1
+    },
+    "page_check": {
+      "max_reads": 2
+    },
+    "mode_verification": {
+      "extra": {
+        "evidence_recovery": {
+          "max_reads": 3,
+          "recipe": "unsharp:4.0:400:2"
+        },
+        "page_check_reads": 4,
+        "rescue_deep_reads": 2
+      }
+    },
+    "production_scaling": {
+      "fast": 8.361689682834946,
+      "deep": 3.337062105178937,
+      "native": 17.42442534712058,
+      "decision": 14.764384725067476
+    },
+    "mode_multipliers": {
+      "extra": [
+        0.9976550160001129,
+        1.0,
+        1.0657519547667926,
+        1.5794392523364484
+      ],
+      "normal": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "lean": [
+        0.9438795264820325,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "throughput_source": "fresh measurement on this machine during this run",
+    "scenario_overrides": {
+      "scan_heavy": [
+        0.1,
+        0.38,
+        1.180023667880044,
+        1.0
+      ],
+      "slow": [
+        0.2,
+        0.24,
+        3.0147889573406057,
+        1.0
+      ],
+      "worst_unpaced": [
+        0.05,
+        0.38,
+        1.180023667880044,
+        1.6
+      ],
+      "paced_worst": [
+        0.05,
+        0.38,
+        1.180023667880044,
+        1.6
+      ],
+      "scan_heavy_slow": [
+        0.1,
+        0.38,
+        3.557522323325315,
+        1.0
+      ]
+    }
+  },
+  "selected": {
+    "index": 2,
+    "candidate": [
+      0.88,
+      0.8,
+      0.66,
+      0.7,
+      0.2
+    ],
+    "deep_enabled": true,
+    "restored": 23,
+    "harmed": 0,
+    "passes": true,
+    "fast_pages": 323,
+    "deep_pages": 31,
+    "mock_tokens": 172,
+    "min_critical_recall": 0.9583333333333334,
+    "macro_f1": 0.9900092506938021,
+    "coverage": 0.9805555555555555,
+    "cost": 0.30683806844462536,
+    "mock_api_what_if": 0.004708
+  },
+  "modes": [
+    {
+      "mode": "lean",
+      "ordinary": 0.8200000000000001,
+      "critical": 0.8,
+      "final": 0.66,
+      "quality": 0.7,
+      "escalate": 0.2,
+      "coverage": 0.9805555555555555,
+      "macro_f1": 0.9900092506938021,
+      "min_critical_recall": 0.9583333333333334,
+      "reviews": 7,
+      "fast_admissions": 144,
+      "deep_admissions": 21,
+      "llm_admissions": 1,
+      "forecast_multipliers_basic_fast_deep_llm": [
+        0.9438795264820325,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "mode": "normal",
+      "ordinary": 0.88,
+      "critical": 0.8,
+      "final": 0.66,
+      "quality": 0.7,
+      "escalate": 0.2,
+      "coverage": 0.9805555555555555,
+      "macro_f1": 0.9900092506938021,
+      "min_critical_recall": 0.9583333333333334,
+      "reviews": 7,
+      "fast_admissions": 144,
+      "deep_admissions": 21,
+      "llm_admissions": 1,
+      "forecast_multipliers_basic_fast_deep_llm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "mode": "extra",
+      "ordinary": 0.925,
+      "critical": 0.8,
+      "final": 0.66,
+      "quality": 0.7,
+      "escalate": 0.2,
+      "coverage": 0.9861111111111112,
+      "macro_f1": 0.9929078014184397,
+      "min_critical_recall": 0.9583333333333334,
+      "reviews": 5,
+      "fast_admissions": 144,
+      "deep_admissions": 22,
+      "llm_admissions": 1,
+      "forecast_multipliers_basic_fast_deep_llm": [
+        0.9976550160001129,
+        1.0,
+        1.0657519547667926,
+        1.5794392523364484
+      ]
+    }
+  ],
+  "calibration": {
+    "ece": 0.013461021920500249,
+    "multiclass_brier": 0.06578766570654743,
+    "n": 360,
+    "population": "validation records, local classifier before policy gates"
+  },
+  "model_sha256": "706f03edeed81598e4085a408b443516c4feeff5d94086ea61364ef4b705edd7",
+  "throughput_benchmark": {
+    "host": {
+      "logical_cpus": 16
+    },
+    "prototype_seconds": {
+      "fast_page_median": 0.0718258999986574,
+      "deep_page_median": 0.2123740999995789,
+      "native_pdf_median": 0.004672999999456806,
+      "fast_pages_sampled": 781,
+      "deep_pages_sampled": 35
+    },
+    "production_size_seconds": {
+      "fast_page_a4_200dpi": 1.8106396999992285,
+      "deep_page_a4_300dpi": 2.136597700002312,
+      "native_pdf_8_pages": 0.24547719999827677,
+      "score_8_page_text": 0.1295218000013847
+    },
+    "prototype_scoring_seconds_median": 0.0029098499999236083,
+    "parallel_pages_per_second": {
+      "1": 0.5323548402936453,
+      "4": 1.6049374939041037
+    },
+    "parallel_speedup": {
+      "1": 1.0,
+      "4": 3.0147889573406057
+    },
+    "instance_credit": 3.0147889573406057,
+    "size_scaling": {
+      "fast": 25.208729720519667,
+      "deep": 10.060537984653255,
+      "native": 52.530965124504874,
+      "decision": 44.51150403106174
+    },
+    "production_scaling": {
+      "fast": 8.361689682834946,
+      "deep": 3.337062105178937,
+      "native": 17.42442534712058,
+      "decision": 14.764384725067476
+    },
+    "per_instance": {
+      "fast_pages_per_hour": 5994.1468456870825,
+      "deep_pages_per_hour": 5079.683576564009,
+      "fast_inr_per_page": 0.005338541217592072,
+      "deep_inr_per_page": 0.006299604988711794
+    },
+    "workers_timed": [
+      1,
+      4
+    ],
+    "credit_workers": 4,
+    "pool_timeout_seconds": 125.0,
+    "method": "Measured production-size throughput. Runs before the policy is frozen; reads no test object.",
+    "source": {
+      "kind": "fresh",
+      "label": "fresh measurement on this machine during this run",
+      "host": "Windows-11-10.0.26300-SP0",
+      "workers": [
+        1,
+        4
+      ],
+      "credit_workers": 4,
+      "timeout_seconds": 125.0
+    }
+  },
+  "frozen_utc": "2026-12-03T01:26:21.629125+00:00",
+  "fit_split": "dev",
+  "calibration_split": "cal",
+  "selection_split": "val",
+  "allowed_features": [
+    "visible page text",
+    "upload_context",
+    "format",
+    "page structure"
+  ],
+  "selection": "point-target feasibility, critical recall up to target, macro F1, coverage, then fewest OCR pages (deep x2), fewest simulated LLM tokens, stricter candidate"
+}

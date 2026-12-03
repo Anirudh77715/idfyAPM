@@ -1,0 +1,8 @@
+{
+  "seeded_from": "outputs\\recovery_study\\compare_sequential\\ocr_cache.pkl",
+  "entries_in_source": 1803,
+  "ocr_entries_in_source": 1327,
+  "entries_kept": 1301,
+  "rule": "OCR reads only (key[2]=='ocr') of files whose SHA-256 is in the v2 dev/val manifest; native-parse records are not carried over (they now include raster_index / hidden_parts). extract.ocr is unchanged since v1, so identical bytes and settings give identical text; reused reads keep the seconds measured in v1.",
+  "holdout_entries_kept": 0
+}

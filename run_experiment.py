@@ -9,6 +9,8 @@ import argparse
 import hashlib
 import json
 import platform
+import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter
@@ -19,14 +21,63 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from budget import Controller, project
-from benchmark import measure
+import eligibility
+from budget import PROJECTIONS, Controller, project
+from benchmark import BenchmarkError, measure
 from build_manifest import dedup_stats, inventory
 from corpus import build_dataset
 from evaluate import calibration, charts, evaluate, metrics
 from model import Model
 from pipeline import ContentStore, boundaries, interior, policy, run, text_quality
+from revision import source_manifest
 from settings import CLASSES, CRITICAL
+
+ROOT = Path(__file__).resolve().parent
+# (ledger, controller scenario or None for no controller, verification mode)
+SCENARIO_RUNS = (("baseline", "baseline", "normal"), ("under", "under", "normal"),
+                 ("scan_heavy", "scan_heavy", "normal"), ("slow", "slow", "normal"),
+                 ("paced_worst", "paced_worst", "normal"), ("scan_heavy_slow", "scan_heavy_slow", "normal"),
+                 ("unpaced", None, "normal"), ("lean", None, "lean"), ("extra", None, "extra"))
+# Paced scenarios replayed with the submitted run's pre-parse scan labels, for comparison only.
+ORACLE_RUNS = ("baseline", "scan_heavy", "slow", "paced_worst", "scan_heavy_slow")
+SHORT_LABELS = {"legal_contract": "Legal Contract", "proof_of_identity": "Proof of Identity",
+                "proof_of_address": "Proof of Address", "property_collateral": "Property & Collateral",
+                "constitution_board": "Constitution & Board", "audited_financials": "Audited Financials"}
+LEDGER_COLUMNS = ["original_object_id","route","s3_reads","cpu_seconds","t4_seconds","a100_seconds","llm_input_tokens",
+                  "llm_output_tokens","native_seconds","fast_seconds","deep_seconds","decision_seconds","mock_calls",
+                  "mock_input_tokens","mock_output_tokens","incremental_cost","cumulative_cost","simulated_api_cost"]
+LEASE_COLUMNS = ["lease_reads","lease_basic_sec","lease_fast_sec","lease_deep_sec","lease_in_tokens","lease_out_tokens",
+                 "lease_timeout","lease_scenario","lease_strata","lease_scenario_weight","lease_variable_settled",
+                 "lease_total_with_fixed","lease_max_authorized"]
+
+
+def load_benchmark(path):
+    """A saved throughput benchmark (throughput_benchmark.json, or a frozen_config.json carrying one)."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    bench = data.get("throughput_benchmark", data)
+    missing = [k for k in ("production_scaling", "instance_credit", "per_instance", "production_size_seconds") if k not in bench]
+    if missing:
+        raise SystemExit(f"{path} is not a saved throughput benchmark (missing {missing}).")
+    bench = {k: v for k, v in bench.items() if k != "source"}
+    return bench, dict(kind="replayed", label=f"saved throughput replayed from {Path(path).as_posix()}; not measured in this run",
+                       path=Path(path).as_posix(), sha256=digest(Path(path)),
+                       original_source=data.get("throughput_benchmark", data).get("source", "fresh run that saved it"))
+
+
+def reproduction(argv, config_path, started_utc):
+    def git(*args):
+        try:
+            return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=20).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            return ""
+    changed = [l for l in git("status", "--porcelain").splitlines() if l.strip()]
+    # The git commit names the code only when nothing is uncommitted; the source digest names it either way.
+    source = source_manifest()
+    return dict(command=" ".join([Path(sys.executable).name, *argv]), argv=argv, python=sys.version.split()[0],
+                executable=sys.executable, platform=platform.platform(), started_utc=started_utc,
+                git_commit=git("rev-parse", "HEAD") or None, uncommitted_paths=len(changed),
+                source_digest=source["source_digest"], source_files=source["files"],
+                config=Path(config_path).as_posix(), config_sha256=digest(Path(config_path)))
 
 
 def _finite(v):
@@ -74,11 +125,11 @@ def examples(rows,store):
             indices=boundaries(len(pages))
             for idx in indices:
                 if text_quality(pages[idx])<.45:
-                    pages[idx]=store.pixels(r,idx,False)[0] or pages[idx]
+                    pages[idx]=store.pixels(r,idx,False,record=native)[0] or pages[idx]
             if any(text_quality(pages[i])<.45 for i in indices):
                 for i in interior(len(pages))[:1]:
                     if not pages[i]:
-                        pages[i]=store.pixels(r,i,False)[0]
+                        pages[i]=store.pixels(r,i,False,record=native)[0]
         records.append(dict(pages=pages,upload_context=r.upload_context,format=r.format,true_class=r.true_class))
     return records
 
@@ -118,11 +169,13 @@ def family_bootstrap(rows,seed):
                 limitation="Conditional on all labels being present; sparse family support limits population inference.")
 
 
-def experiment(config_path,out,until_freeze=False,rehearse=False):
+def experiment(config_path,out,until_freeze=False,rehearse=False,bench_opts=None,argv=()):
     if out.exists() and any(out.iterdir()):
         raise SystemExit("Choose an empty --output directory to preserve the frozen run.")
     out.mkdir(parents=True,exist_ok=True)
     start=perf_counter()
+    repro=reproduction(list(argv),config_path,datetime.now(timezone.utc).isoformat())
+    (out/"commands.txt").write_text(repro["command"]+"\n",encoding="utf-8")
     cfg=yaml.safe_load(config_path.read_text(encoding="utf-8"))
     print("Generating files and inventory ...",flush=True)
     m=build_dataset(out/"dataset",cfg["seed"]).fillna({"upload_context":"general"})
@@ -191,12 +244,31 @@ def experiment(config_path,out,until_freeze=False,rehearse=False):
     for k in mv: mv[k]["forecast_multipliers_basic_fast_deep_llm"]=mode_mult[k]
     mv=[mv[k] for k in ("lean","normal","extra")]
     pd.DataFrame(mv).to_csv(out/"validation_modes.csv",index=False)
-    print("Measuring production-size throughput (no test objects) ...",flush=True)
-    bench=measure([training_store,vs],model,dev,seed=cfg["seed"])
+    opts=dict(bench_opts or {})
+    bcfg=dict(workers=[1,4,8],credit_workers=4,timeout_seconds=900.)
+    bcfg.update(cfg.get("benchmark",{}))
+    bcfg.update({k:v for k,v in opts.items() if k in bcfg and v is not None})
+    if opts.get("reuse"):
+        bench,source=load_benchmark(opts["reuse"])
+        print("Replaying saved throughput:",source["label"],flush=True)
+    else:
+        print(f"Measuring production-size throughput (no test objects; workers {bcfg['workers']}, "
+              f"{bcfg['timeout_seconds']:.0f} s bound per pool phase) ...",flush=True)
+        try:
+            bench=measure([training_store,vs],model,dev,seed=cfg["seed"],workers=bcfg["workers"],
+                          credit_workers=bcfg["credit_workers"],timeout=float(bcfg["timeout_seconds"]))
+        except BenchmarkError as exc:
+            (out/"benchmark_failure.txt").write_text(f"{exc}\n",encoding="utf-8")
+            raise SystemExit("Fresh hardware benchmark failed before the policy freeze; validation outputs are "
+                             f"saved in {out}, nothing was frozen and no test object was read.\n{exc}")
+        source=dict(kind="fresh",label="fresh measurement on this machine during this run",host=platform.platform(),
+                    workers=bcfg["workers"],credit_workers=bcfg["credit_workers"],timeout_seconds=bcfg["timeout_seconds"])
+    bench=dict(bench,source=source)
     save(out/"throughput_benchmark.json",bench)
     credit=bench["instance_credit"]
     res=bench["production_size_seconds"]["deep_page_a4_300dpi"]/bench["production_size_seconds"]["fast_page_a4_200dpi"]
     cfg=dict(cfg,production_scaling=bench["production_scaling"],mode_multipliers=mode_mult,
+             throughput_source=source["label"],
              scenario_overrides={
                  # Scan-heavy spike: Part 1 mix (10% duplicates, 38% raster PDFs) arriving at 300 dpi.
                  "scan_heavy":[.10,.38,res,1.],
@@ -204,7 +276,9 @@ def experiment(config_path,out,until_freeze=False,rehearse=False):
                  "slow":[.20,.24,credit,1.],
                  # Worst credible workload: scan-heavy spike + 5% duplicates + 1.6x OCR/LLM visit demand,
                  # at measured throughput. (Losing parallelism is a separate gate: see break_even.)
-                 "worst_unpaced":[.05,.38,res,1.6],"paced_worst":[.05,.38,res,1.6]})
+                 "worst_unpaced":[.05,.38,res,1.6],"paced_worst":[.05,.38,res,1.6],
+                 # Combined stress: the scan-heavy spike on instances that also lose the multi-worker credit.
+                 "scan_heavy_slow":[.10,.38,res*credit,1.]})
     artifact=out/"frozen_model.joblib";joblib.dump(model,artifact,compress=3)
     frozen=dict(config=cfg,selected=winner,modes=mv,calibration=calib,model_sha256=digest(artifact),
                 throughput_benchmark=bench,
@@ -227,15 +301,24 @@ def experiment(config_path,out,until_freeze=False,rehearse=False):
     ledgers={}
     counter=[]
     test_store=ContentStore()
-    for name in ("baseline","under","scan_heavy","slow","paced_worst","unpaced"):
-        ctl=None if name=="unpaced" else Controller(pilot,test,name,cfg)
-        rows=run(test,model,candidate,cfg,store=test_store,controller=ctl,deep_enabled=deep)
+    for name,scenario,mode in SCENARIO_RUNS:
+        # Paced controllers see only the free inventory before parsing (strata="observable").
+        ctl=None if scenario is None else Controller(pilot,test,scenario,cfg)
+        rows=run(test,model,candidate,cfg,store=test_store,controller=ctl,mode=mode,deep_enabled=deep)
         ledgers[name]=rows
         if ctl:
             counter.extend([dict(k,experiment=name) for k in ctl.checkpoints])
         label="final" if name=="baseline" else name
         scores[label]=evaluate(label,rows,out)
+        rows[LEDGER_COLUMNS+[c for c in LEASE_COLUMNS if c in rows]].to_csv(out/label/"cost_ledger.csv",index=False)
         print(name,scores[label]["originals"]["macro_f1"],"reviews",scores[label]["originals"]["reviews"],flush=True)
+    oracle={}
+    (out/"oracle_strata").mkdir(exist_ok=True)
+    for name in ORACLE_RUNS:
+        ctl=Controller(pilot,test,name,cfg,strata="oracle")
+        oracle[name]=run(test,model,candidate,cfg,store=test_store,controller=ctl,deep_enabled=deep)
+        oracle[name].to_csv(out/"oracle_strata"/f"{name}_predictions.csv",index=False)
+        counter.extend([dict(k,experiment=name+"_oracle_strata") for k in ctl.checkpoints])
     pd.DataFrame(counter).to_csv(out/"checkpoints.csv",index=False)
     final=ledgers["baseline"]
     assert len(final)==len(test) and final.original_object_id.is_unique
@@ -245,11 +328,9 @@ def experiment(config_path,out,until_freeze=False,rehearse=False):
     group=final.groupby("checksum")
     cross=group.filter(lambda g:g.predicted_class[g.predicted_class!="REVIEW"].nunique()>1)
     cross.to_csv(out/"duplicate_role_decisions.csv",index=False)
-    final[["original_object_id","route","last_stage","page_trace","stages","alerts","evidence","mode","review_reason"]].to_csv(out/"routing_decisions.csv",index=False)
-    columns=["original_object_id","route","s3_reads","cpu_seconds","t4_seconds","a100_seconds","llm_input_tokens",
-             "llm_output_tokens","native_seconds","fast_seconds","deep_seconds","decision_seconds","mock_calls",
-             "mock_input_tokens","mock_output_tokens","incremental_cost","cumulative_cost","simulated_api_cost"]
-    final[columns].to_csv(out/"cost_ledger.csv",index=False)
+    final[["original_object_id","route","last_stage","page_trace","stages","alerts","evidence","mode","review_reason",
+           "policy_review_reason","lease_timeout_applied"]].to_csv(out/"routing_decisions.csv",index=False)
+    final[LEDGER_COLUMNS+[c for c in LEASE_COLUMNS if c in final]].to_csv(out/"cost_ledger.csv",index=False)
     sel=[]
     for cutoff in (0,.6,.75,.85,.9,.95,.98,.995):
         r=final.copy()
@@ -258,7 +339,13 @@ def experiment(config_path,out,until_freeze=False,rehearse=False):
         sel.append(dict(cutoff=cutoff,coverage=ss["coverage"],accepted_accuracy=ss["accepted_accuracy"],macro_f1=ss["macro_f1"]))
     pd.DataFrame(sel).to_csv(out/"selective_metrics.csv",index=False)
     projection,detail=project(ledgers,cfg)
+    assert list(projection.scenario)==[p[0] for p in PROJECTIONS],"a projected scenario has no measured ledger"
+    projection["throughput_source"]=source["kind"]
     projection.to_csv(out/"projections.csv",index=False);detail.to_csv(out/"projection_detail.csv",index=False)
+    elig=eligibility.table(projection,ledgers,cfg["cap"],cfg=cfg,seed=cfg["seed"])
+    elig.to_csv(out/"scenario_eligibility.csv",index=False)
+    info=controller_information(ledgers,oracle,pd.DataFrame(counter))
+    info.to_csv(out/"controller_information.csv",index=False)
     gates=break_even(projection,bench,cfg)
     charts(out,projection)
     fig,ax=plt.subplots(figsize=(7,3.5))
@@ -287,9 +374,15 @@ def experiment(config_path,out,until_freeze=False,rehearse=False):
     leaks=dict(training=leakage_audit(pd.concat([partitions["dev"],partitions["cal"]]),training_store),
                validation=leakage_audit(val,vs),test=leakage_audit(test,test_store))
     tput=throughput(final)
-    checks=quality_checks(m,final,scores,projection,effects,leaks,frozen,cfg,audit_split)
+    checks=quality_checks(m,final,scores,projection,effects,leaks,frozen,cfg,audit_split,ledgers,elig)
     summary=dict(audited_split=audit_split,dataset=ds,test=scores,calibration=calib,frozen_sha256=freeze_hash,critical=CRITICAL,
                  selected_policy=winner,throughput=tput,production_benchmark=bench,break_even=gates,
+                 throughput_source=source,
+                 scenario_eligibility=elig.replace({np.nan:None}).to_dict("records"),
+                 controller_information=info.replace({np.nan:None}).to_dict("records"),
+                 lease_timeouts_reported_separately="predicted_class includes simulated production lease timeouts; "
+                     "policy_predicted_class is the routing policy's own decision. Timeouts come from measured local "
+                     "seconds, so they can differ between runs of identical code.",
                  controller_effects=effects.to_dict("records"),
                  leakage_audit={k:dict(v,violations=len(v["violations"])) for k,v in leaks.items()},
                  quality_checks=checks,cash=CASH,assumptions=ASSUMPTIONS,
@@ -299,6 +392,19 @@ def experiment(config_path,out,until_freeze=False,rehearse=False):
                  projections=projection.replace({np.nan:None}).to_dict("records"),family_uncertainty=family_bootstrap(final,cfg["seed"]),
                  failures=failures.failure.value_counts().to_dict())
     summary["whole_experiment_cpu_equivalent_inr"]=cfg["rates"]["cpu"]*summary["execution_seconds"]/3600
+    repro.update(finished_utc=datetime.now(timezone.utc).isoformat(),execution_seconds=summary["execution_seconds"])
+    summary["reproduction"]=repro
+    (out/"commands.txt").write_text("\n".join([
+        "# Exact command for this run (from the apm_part2 folder)",repro["command"],"",
+        f"# python {repro['python']} · {repro['platform']}",
+        f"# git commit {repro['git_commit']} with {repro['uncommitted_paths']} uncommitted path(s) at start",
+        f"# source digest {repro['source_digest']} ({len(repro['source_files'])} files; check with: python revision.py --check {Path(out).as_posix()})",
+        f"# config {repro['config']} sha256 {repro['config_sha256']}",
+        f"# throughput: {source['label']}",
+        f"# started {repro['started_utc']} · finished {repro['finished_utc']} · {repro['execution_seconds']:.0f} s",
+        "","# Unit tests","python -m unittest discover -s tests -v",
+        "","# Compare with the submitted run","python scripts/check_run.py outputs/final_run "+Path(out).as_posix(),""]),
+        encoding="utf-8")
     save(out/"summary.json",summary)
     (out/"summary.md").write_text(report_md(summary,projection,out),encoding="utf-8")
     failed=[k for k,v in checks.items() if not v["pass"]]
@@ -348,16 +454,48 @@ def controller_effects(ledgers,scores):
     for name,r in ledgers.items():
         label="final" if name=="baseline" else name
         s=scores[label]["originals"]
+        effect=eligibility.routing_effect(r,ledgers["unpaced"])
         rows.append(dict(run=name,modes=json.dumps(r["mode"].value_counts().to_dict()),
                          mean_ordinary_threshold=float(r.ordinary_threshold.mean()),
                          fast_ocr_admissions=int((r.fast_visits>0).sum()),deep_admissions=int((r.deep_visits>0).sum()),
-                         llm_admissions=int(r.mock_calls.sum()),
+                         llm_admissions=int(r.mock_calls.sum()),fast_pages=effect["fast_pages"],deep_pages=effect["deep_pages"],
                          budget_refusals=int(r.review_reason.str.startswith("budget").sum()),
                          lease_timeouts=int((r.review_reason=="production_lease_timeout").sum()),
                          reviews=s["reviews"],coverage=s["coverage"],macro_f1=s["macro_f1"],
                          min_critical_recall=s["min_critical_recall"],
+                         decisions_changed_vs_unpaced=effect["decisions_changed"],routing_effect=effect["routing_effect"],
                          settled_plus_fixed=float(r["lease_total_with_fixed"].iloc[-1]) if "lease_total_with_fixed" in r else None,
                          max_authorized=float(r["lease_max_authorized"].max()) if "lease_max_authorized" in r else None))
+    return pd.DataFrame(rows)
+
+
+def controller_information(ledgers,oracle,checkpoints,first=10):
+    """Inventory-only controller (strata="observable") vs the submitted run's pre-parse scan labels."""
+    rows=[]
+    critical_referrals=lambda d:int((d.true_class.isin(CRITICAL)&(d.predicted_class=="REVIEW")).sum())
+    for name,orows in oracle.items():
+        for strata,r,exp in (("observable",ledgers[name],name),("oracle",orows,name+"_oracle_strata")):
+            c=checkpoints[checkpoints.experiment==exp].reset_index(drop=True)
+            final=float(r["lease_total_with_fixed"].iloc[-1])
+            head=c.iloc[:first]
+            err=head.forecast-final
+            boundary=int(c.original_index.iloc[first]) if len(c)>first else len(r)
+            rows.append(dict(scenario=name,strata=strata,final_settled_plus_fixed=final,
+                             forecast_error_at_start=float(err.iloc[0]),
+                             mean_abs_forecast_error_first_10_checkpoints=float(err.abs().mean()),
+                             max_abs_forecast_error_first_10_checkpoints=float(err.abs().max()),
+                             objects_before_checkpoint_11=boundary,
+                             critical_referrals_before_checkpoint_11=critical_referrals(r.iloc[:boundary]),
+                             critical_referrals_total=critical_referrals(r),
+                             reviews=int((r.predicted_class=="REVIEW").sum()),
+                             budget_refusals=int(r.review_reason.str.startswith("budget").sum()),
+                             lease_timeouts=int(r.lease_timeout_applied.sum()),
+                             fast_ocr_objects=int((r.fast_visits>0).sum()),deep_objects=int((r.deep_visits>0).sum()),
+                             raster_share_prior=float(c.raster_share_estimate.iloc[0]) if strata=="observable" else None,
+                             raster_share_after_10_checkpoints=float(head.raster_share_estimate.iloc[-1]) if strata=="observable" else None,
+                             raster_share_final_estimate=float(c.raster_share_estimate.iloc[-1]) if strata=="observable" else None,
+                             raster_share_scenario=float(c.raster_share_scenario.iloc[0]),
+                             max_authorized=float(r.lease_max_authorized.max())))
     return pd.DataFrame(rows)
 
 
@@ -379,7 +517,7 @@ def throughput(final):
                            t4_fast_pages_per_s=1.62,t4_deep_docs_per_s=.45,break_even_fast_docs_per_s=1.30))
 
 
-def quality_checks(m,final,scores,projection,effects,leaks,frozen,cfg,audit_split="test"):
+def quality_checks(m,final,scores,projection,effects,leaks,frozen,cfg,audit_split="test",ledgers=None,elig=None):
     c={}
     def check(name,ok,detail):
         c[name]=dict(**{"pass":bool(ok)},detail=detail)
@@ -419,12 +557,27 @@ def quality_checks(m,final,scores,projection,effects,leaks,frozen,cfg,audit_spli
     check("cost_arithmetic_uses_rates",np.allclose(recomputed,final.incremental_cost) and np.allclose(api,final.simulated_api_cost),
           "incremental = cpu_s*32/3600 + GET*0.033/1000; simulated API = in*22/1e6 + out*88/1e6")
     e=effects.set_index("run")
-    changed=(e.loc["scan_heavy","modes"]!=e.loc["unpaced","modes"] or e.loc["paced_worst","modes"]!=e.loc["unpaced","modes"]
-             or e.loc["paced_worst","budget_refusals"]>0 or e.loc["under","modes"]!=e.loc["unpaced","modes"])
-    check("controller_changes_behaviour",changed,e[["modes","mean_ordinary_threshold","fast_ocr_admissions","deep_admissions",
-          "llm_admissions","reviews"]].to_json())
+    # A logged mode change is not evidence: count runs whose OCR, deep, mock work, referrals or decisions moved.
+    routed=[k for k in e.index if k!="unpaced" and e.loc[k,"routing_effect"]=="routing or decisions changed"]
+    relabelled=[k for k in e.index if str(e.loc[k,"routing_effect"]).startswith("mode/threshold")]
+    check("controller_changes_routing",len(routed)>0,
+          f"routing or decisions changed vs unpaced: {routed}; mode/threshold label only: {relabelled}")
     check("hard_cap_respected",bool((effects.max_authorized.dropna()<=cfg["cap"]+1e-6).all()),
           f"max pledged {effects.max_authorized.max():,.2f}")
+    if ledgers is not None:
+        paced=[k for k,r in ledgers.items() if "lease_strata" in r]
+        observable=all((ledgers[k].lease_strata=="observable").all() for k in paced)
+        check("controller_uses_inventory_only_before_parsing",observable,
+              f"{len(paced)} paced runs; PDF raster status forecast from the pilot and learnt on parsing")
+        timeouts={k:int(r.lease_timeout_applied.sum()) for k,r in ledgers.items() if "lease_timeout_applied" in r}
+        check("lease_timeouts_reported_apart",all("policy_predicted_class" in r for r in ledgers.values()),
+              f"simulated lease timeouts per run {json.dumps(timeouts)}; policy decisions kept in policy_predicted_class")
+    if elig is not None:
+        same=bool((elig.weighted_referrals_5m.round().astype(int)==elig.reviews_5m).all())
+        check("quality_weighted_like_cost",same and len(elig)==len(projection),
+              "each scenario's weighted quality uses the row weights behind its referral projection "
+              f"(weighted referrals equal projected referrals in {int((elig.weighted_referrals_5m.round().astype(int)==elig.reviews_5m).sum())}"
+              f" of {len(elig)} scenarios)")
     return c
 
 
@@ -454,10 +607,12 @@ def support_needed(misses,target=.90,alpha=.05):
 def throughput_md(summary):
     b=summary["production_benchmark"]; t=summary["throughput"]; ps=b["production_size_seconds"]
     sp={str(k):v for k,v in b["parallel_speedup"].items()}
-    return ["| Quantity | Measured | Part 1 assumption |","|---|---:|---:|",
+    speed=" / ".join(f"{k}: {v:.2f}x" for k,v in sorted(sp.items(),key=lambda kv:int(kv[0])) if k!="1")
+    return [f"Source: {summary['throughput_source']['label']}.","",
+            "| Quantity | Measured | Part 1 assumption |","|---|---:|---:|",
             f"| Prototype fast OCR, single thread | {t['fast_ocr_pages_per_second']:.2f} pages/s (synthetic 770x920 px) | — |",
             f"| Dense A4 200 dpi OCR, single thread | {1/ps['fast_page_a4_200dpi']:.3f} pages/s | — |",
-            f"| Parallel speedup 4 / 8 workers | {sp['4']:.2f}x / {sp['8']:.2f}x | — |",
+            f"| Parallel speedup by worker count | {speed} (credit at {b.get('credit_workers',4)} workers) | — |",
             f"| Fast OCR per 8-vCPU instance (4-worker credit) | {b['per_instance']['fast_pages_per_hour']/3600:.2f} pages/s, INR {b['per_instance']['fast_inr_per_page']:.4f}/page | T4 1.62 pages/s, INR {80/3600/1.62:.4f}/page |",
             f"| Deep OCR per instance (A4 300 dpi) | {b['per_instance']['deep_pages_per_hour']/3600:.2f} pages/s, INR {b['per_instance']['deep_inr_per_page']:.4f}/page | T4 0.45 docs/s x 2.0 pages |",
             f"| Native 8-page PDF parse, single thread | {ps['native_pdf_8_pages']:.3f} s | 3.50 docs/s per instance |"]
@@ -482,13 +637,53 @@ def report_md(summary,projection,out):
         r=per[per.label==c].iloc[0]
         L.append(f"| {c} | {r.recall:.3f} | {int(r.hits)} / {int(r.support)} | {r.recall_lo95:.3f} – {r.recall_hi95:.3f} | "
                  f"{r.simultaneous_lo95:.3f} | {support_needed(int(r.support-r.hits))} |")
-    L+=["","## Five-million projections","","| Scenario | Paced | Total INR | Headroom vs 1L | Reviews | INR / object |","|---|---|---:|---:|---:|---:|",
+    L+=["","## Five-million projections","",f"Throughput: {summary['throughput_source']['label']}.","",
+        "| Scenario | Paced | Total INR | Headroom vs 1L | Reviews | INR / object |","|---|---|---:|---:|---:|---:|",
         *[f"| {r.scenario} | {'yes' if r.paced else 'no'} | {r.total_rupees:,.0f} | {r.headroom_vs_100000:,.0f} | {r.reviews:,} | {r.cost_per_original:.5f} |"
-          for r in projection.itertuples()],"",
+          for r in projection.itertuples()],""]
+    L+=["## Policy eligibility (referrals are misses)","",
+        "Point targets: macro-F1 ≥ 0.85 and each critical recall ≥ 0.90. Confidence bounds (reported apart, never "
+        "used to upgrade a label): one-sided 95% bootstrap lower bound on macro-F1 and Bonferroni (6 classes) "
+        "Clopper-Pearson lower bound on each critical recall. Mock adjudicator decisions count; its charges are hypothetical.","",
+        "| Scenario | Paced | Label | Macro-F1 balanced / weighted | Min critical recall balanced / weighted | Point targets balanced / weighted | Lower bounds (F1 / min recall) | Total INR | Max authorized INR | Reviews test / 5M | Routing effect | Flags |",
+        "|---|---|---|---|---|---|---|---:|---:|---|---|---|"]
+    for e in summary["scenario_eligibility"]:
+        auth=f"{e['max_authorized_inr']:,.0f}" if e.get("max_authorized_inr") is not None else "— (unpaced)"
+        L.append(f"| {e['scenario']} | {'yes' if e['paced'] else 'no'} | {e['label']} | {e['macro_f1']:.4f} / {e['weighted_macro_f1']:.4f} | "
+                 f"{e['min_critical_recall']:.3f} / {e['weighted_min_critical_recall']:.3f} | "
+                 f"{'met' if e['point_targets_met'] else 'missed'} / {'met' if e['weighted_point_targets_met'] else 'missed'} | "
+                 f"{e['macro_f1_lower95']:.3f} / {e['min_critical_simultaneous_lower95']:.3f} "
+                 f"({'met' if e['confidence_bounds_met'] else 'not met'}) | {e['projected_total_inr']:,.0f} | {auth} | {e['reviews_test']} / {e['reviews_5m']:,} | "
+                 f"{e['routing_effect']} | {e['flags'] or '—'} |")
+    L+=["","### Critical recall: balanced test vs the scenario's projected mix (referrals are misses)","",
+        "Weighted values count each test row with the originals it stands for in that scenario's five-million "
+        "projection (the same integer weights as its referral count). They are sensitivity estimates on synthetic "
+        "documents, not bank-mix measurements.","",
+        "| Scenario | "+" | ".join(SHORT_LABELS.values())+" | Coverage balanced / weighted | Referrals in 5M (share) | INR left per referral under the cap |",
+        "|---|"+"---|"*len(SHORT_LABELS)+"---|---|---|"]
+    for e in summary["scenario_eligibility"]:
+        cells=[f"{e['recall_'+k]:.3f} / {e['weighted_recall_'+k]:.3f}" for k in SHORT_LABELS]
+        left=e.get("inr_per_referral_left_under_cap")
+        L.append(f"| {e['scenario']} | "+" | ".join(cells)+f" | {e['coverage']:.3f} / {e['weighted_coverage']:.3f} | "
+                 f"{e['reviews_5m']:,} ({e['review_share_5m']:.2%}) | {('%.4f' % left) if left is not None else '—'} |")
+    L+=["","## Policy decisions vs simulated lease timeouts","",
+        "| Ledger | Simulated lease timeouts | Macro-F1 (policy / with timeouts) | Reviews (policy / with timeouts) |","|---|---:|---|---|"]
+    for e in {x["ledger"]:x for x in summary["scenario_eligibility"]}.values():
+        L.append(f"| {e['ledger']} | {e['simulated_lease_timeouts']} | {e['policy_macro_f1']:.4f} / {e['macro_f1']:.4f} | "
+                 f"{e['policy_reviews']} / {e['reviews_test']} |")
+    L+=["","## Controller information before parsing: inventory only vs scan labels","",
+        "| Scenario | Strata | Final INR | Mean abs forecast error, first 10 checkpoints | Critical referrals before checkpoint 11 / total | Raster share prior → after 10 → final (scenario) |",
+        "|---|---|---:|---:|---|---|"]
+    for c in summary["controller_information"]:
+        raster=(f"{c['raster_share_prior']:.3f} → {c['raster_share_after_10_checkpoints']:.3f} → {c['raster_share_final_estimate']:.3f} "
+                f"({c['raster_share_scenario']:.2f})" if c["strata"]=="observable" else f"labels read ({c['raster_share_scenario']:.2f})")
+        L.append(f"| {c['scenario']} | {c['strata']} | {c['final_settled_plus_fixed']:,.0f} | {c['mean_abs_forecast_error_first_10_checkpoints']:,.0f} | "
+                 f"{c['critical_referrals_before_checkpoint_11']} / {c['critical_referrals_total']} | {raster} |")
+    L+=["",
         f"Actual external cash: INR {summary['cash']['actual_external_cash_inr']:.2f}. "
         f"Rate-card equivalent of the final test pipeline: INR {s['cost']:.4f} ({s['cost_per_document']:.6f} per object); "
         f"simulated LLM what-if INR {s['mock_api_what_if']:.4f}.","",
-        "## Throughput (measured on this machine)","",
+        "## Throughput","",
         *throughput_md(summary),"",
         "## Break-even fast-OCR throughput (per 8-vCPU instance, unpaced)","",
         "| Scenario | for INR 80k | for INR 99k | measured |","|---|---:|---:|---:|",
@@ -505,5 +700,12 @@ if __name__=="__main__":
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--until-freeze",action="store_true",help="development aid: stop before reading test objects")
     p.add_argument("--rehearse-on-validation",action="store_true",help="development aid: run post-freeze steps on validation, never read test")
+    p.add_argument("--bench-workers",type=lambda s:[int(x) for x in s.split(",") if x.strip()],
+                   help="OCR worker counts for the parallel benchmark, e.g. 1,4 (default from config: 1,4,8)")
+    p.add_argument("--bench-timeout",type=float,help="seconds allowed per parallel benchmark pool phase (default 900)")
+    p.add_argument("--reuse-benchmark",type=Path,
+                   help="replay a saved throughput_benchmark.json (or frozen_config.json); results are labelled with its source")
     args=p.parse_args()
-    experiment(args.config,args.output,args.until_freeze,args.rehearse_on_validation)
+    experiment(args.config,args.output,args.until_freeze,args.rehearse_on_validation,
+               bench_opts=dict(workers=args.bench_workers,timeout_seconds=args.bench_timeout,reuse=args.reuse_benchmark),
+               argv=sys.argv)

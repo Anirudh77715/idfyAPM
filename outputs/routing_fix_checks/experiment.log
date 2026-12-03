@@ -1,0 +1,19 @@
+started 2026-12-03T01:22:09Z
+source digest 549876b7da042885eea08ab5d19fe90c0cdf8afed221b3b891f6b80420a233be (39 files)
+Generating files and inventory ...
+Development/calibration/validation · {'dev': 480, 'val': 360, 'test': 360, 'cal': 240}
+Measuring production-size throughput (no test objects; workers [1, 4], 125 s bound per pool phase) ...
+Frozen policy 3385de0e0c825a8c88c3fc01b1e90706d48db637528c703c5e59e3704c62be54 · evaluating untouched test objects
+baseline 0.9914276904101141 reviews 6
+under 0.9914276904101141 reviews 6
+scan_heavy 0.9914276904101141 reviews 6
+slow 0.9650159317504369 reviews 24
+paced_worst 0.9594942084833014 reviews 27
+scan_heavy_slow 0.82062584796561 reviews 109
+unpaced 0.9914276904101141 reviews 6
+lean 0.9914276904101141 reviews 6
+extra 0.9914276904101141 reviews 6
+Quality checks failed: none
+Saved H:\claude\Ai agent PFM\apm_part2\outputs\routing_fix_run
+exit=0
+ended 2026-12-03T01:27:44Z

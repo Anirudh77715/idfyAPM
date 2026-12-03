@@ -1,0 +1,20 @@
+{
+  "none": {
+    "fresh_reads": 516,
+    "reused_cached_reads": 1301,
+    "processing_errors": 0,
+    "note": "fresh_reads were timed in this policy's process; reused reads keep the seconds measured when first read by an earlier policy in this folder"
+  },
+  "deep1": {
+    "fresh_reads": 4,
+    "reused_cached_reads": 1817,
+    "processing_errors": 0,
+    "note": "fresh_reads were timed in this policy's process; reused reads keep the seconds measured when first read by an earlier policy in this folder"
+  },
+  "deep3_sharp": {
+    "fresh_reads": 6,
+    "reused_cached_reads": 1821,
+    "processing_errors": 0,
+    "note": "fresh_reads were timed in this policy's process; reused reads keep the seconds measured when first read by an earlier policy in this folder"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "study": "v2",
+  "uploads": 752,
+  "holdout_unsafe_uploads": 64,
+  "holdout_unsafe_uploads_reusing_a_dev_or_val_source_text": 0,
+  "exposed_holdout_groups": [],
+  "overlapping_groups": []
+}

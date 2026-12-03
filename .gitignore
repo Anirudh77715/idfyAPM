@@ -7,3 +7,5 @@ docs/assignment.md
 # Third-party images (Mendeley synthetic Aadhaar set): fetched by scripts/external_aadhaar.py --download,
 # never committed because the face photos appear to be of real people.
 external_data/
+# Built deliverable packages are published as GitHub Release assets, not committed.
+deliverables/*/

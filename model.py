@@ -6,6 +6,8 @@ Page numbers in evidence and adjudication requests are one-based.
 """
 from __future__ import annotations
 
+import difflib
+import functools
 import json
 import math
 import re
@@ -71,6 +73,84 @@ PATTERNS = (
      r"true and fair|fairly present|fair presentation", r"statutory audit|financial statements?"),
 )
 REGEX = [[re.compile(s, re.I) for s in phrases] for phrases in PATTERNS]
+CREDENTIAL = re.compile(r"aadhaa?r|adhar|passport|licen[cs]e|pan card|identity card|voter id|residence certificate|utility bill", re.I)
+# Naming a credential is not being one. A page qualifies as a credential only on its own evidence
+# (_page_status), before and independently of the upload slot: populated holder values of the credential
+# family it names, plus issuer or document-structure evidence on the same page. Labels followed by blanks,
+# underscores or placeholders, labels mentioned in prose, application or intake forms (blank or filled
+# in) and request or instruction language never qualify a page, whatever the classifier's confidence.
+# Credential families by name position (concepts 0-4 of PATTERNS[2] and PATTERNS[3]).
+FAMILIES = {2: ("aadhaar", "passport", "driving_licence", "pan", "identity_card"),
+            3: ("aadhaar", "passport", "driving_licence", "identity_card", "address_document")}
+_SEP = r"(?:\s*[:|=]+\s*|\s+[-–—]\s+|\s+)"
+# A label, a blank marker or a function word in the value position is not a value.
+_NOT_VALUE = (r"(?!(?i:date|name|address|signature|applicant|customer|holder|place|issu\w*|valid\w*|expiry"
+              r"|gender|sex|dob|birth|passport|aadhaa?r|licen[cs]e|number|no|not|nil|none|n/?a|na|tbd|pending"
+              r"|to|be|the|of|will|shall|must|may|required|enter|fill|write|your|our|my|see|as|per|attached)\b)")
+_DATE = (r"(?:\d{1,2}\s?[/.-]\s?\d{1,2}\s?[/.-]\s?(?:19|20)?\d{2}"
+         r"|\d{2}\s?[/.-]?\s?\d{2}\s?[/.-]\s?(?:19|20)\d{2}"   # OCR dropped one separator: 0101/1990
+         r"|\d{1,2}\s+(?i:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+(?:19|20)\d{2}"
+         r"|(?:19|20)\d{2})(?![\d/])")
+_WORD = r"(?:[A-Z][A-Za-z.'’-]+|[\u0900-\u097F]{2,})"
+_NAME = _NOT_VALUE + _WORD + r"(?:\s+" + _WORD + r")*"
+_PLACE = (r"(?i:[sdwc]\s?/\s?o\.?:?\s+)?" + _NOT_VALUE
+          + r"(?:(?:\d+[A-Za-z]?|[A-Z]-?\d+)[,/]?\s+)?" + _WORD)
+# Populated holder values (case-sensitive values, case-insensitive labels).
+BIRTH_VALUE = re.compile(r"(?i:date\s+of\s+birth|\bd\.?o\.?b\b\.?|year\s+of\s+birth|birth\s+date"
+                         r"|जन्म\s*(?:तिथि|तारीख|वर्ष))" + _SEP + _DATE)
+HOLDER_VALUE = re.compile(r"(?i:document\s+holder|holder.?s\s+name|name\s+of\s+(?:the\s+)?holder|given\s+names?"
+                          r"(?:\s*\(s\))?|\bsurname\b|\bname\b|नाम)" + _SEP + _NAME)
+ADDRESS_VALUE = re.compile(r"(?i:\baddress\b|पता)" + _SEP + _PLACE)
+ID_NUMBER = {
+    "aadhaar": re.compile(r"(?<![\d/])(?:\d{4}|[Xx*]{4})\s?(?:\d{4}|[Xx*]{4})\s?\d{4}(?![\d/])"),
+    "passport": re.compile(r"\b[A-Z]\d{7}\b"),
+    "driving_licence": re.compile(r"\b[A-Z]{2}[- ]?\d{2}[- ]?(?:19|20)\d{2}\s?\d{7}\b|\b[A-Z]{2}\d{13}\b"),
+    "pan": re.compile(r"\b[A-Z]{5}\d{4}[A-Z]\b"),
+    "identity_card": re.compile(r"\b[A-Z]{3}\d{7}\b"),   # elector's photo identity card (EPIC) number
+    "address_document": None,
+}
+# Issuer or document-structure evidence.
+ISSUER_BODY = re.compile(
+    r"government\s+of\s+ind\w*|union\s+of\s+india|republic\s+of\s+india|भारत\s+सरकार|भारत\s+गणराज्य"
+    r"|unique\s+identification\s+authority|\buidai\b|income\s+tax\s+department|election\s+commission"
+    r"|transport\s+department|ministry\s+of\s+external\s+affairs|regional\s+passport\s+office", re.I)
+ISSUER_VALUE = re.compile(r"(?i:issuing\s+(?:authority|office|state)|issued\s+by|place\s+of\s+issue"
+                          r"|licensing\s+authority)" + _SEP + _NAME)
+VALIDITY_VALUE = re.compile(r"(?i:validity|valid\s+(?:till|until|upto|up\s+to|thru|through|from)"
+                            r"|date\s+of\s+(?:issue|expiry)|expiry(?:\s+date)?|issue\s+date|bill\s+date|date\s+of\s+bill)"
+                            r"(?:\s*\((?i:n?t)\))?" + _SEP + _DATE)
+MRZ = re.compile(r"\b[PIV][A-Z<][A-Z]{3}[A-Z<]{5,}<<|[A-Z0-9<]{30,}")
+# Application or intake forms, blank or filled in: a form title with an applicant-side field, or blanks.
+FORM_TITLE = re.compile(r"\b(?:application|form|questionnaire)\b", re.I)
+FORM_FIELD = re.compile(
+    r"\bapplicant\b|\bi\s*(?:/\s*we\s+)?hereby\b|\bi\s*/\s*we\b|\boccupation\b|annual\s+income|\bnominee\b"
+    r"|customer\s+signature|signature\s+of\s+(?:the\s+)?(?:applicant|customer)"
+    r"|tick\s+(?:one|as\s+applicable|the\s+appropriate)", re.I)
+PLACEHOLDER = re.compile(r"_{3,}|\.{5,}|…{2,}|\b(?:dd|mm)\s?[/-]\s?(?:mm|yy)|\[\s?\]|☐|□", re.I)
+# Credential label words as printed; OCR near-misses of them ("bith", "addres", "halder", "authonty") are
+# respelled before value detection only. Names, forms and request language are matched as read.
+LABEL_WORDS = ("birth", "address", "holder", "document", "authority", "issuing", "issued", "validity",
+               "residential", "expiry")
+
+
+@functools.lru_cache(maxsize=4096)
+def _label_word(word):
+    if word.lower() in LABEL_WORDS:
+        return word
+    near = difflib.get_close_matches(word.lower(), LABEL_WORDS, n=1, cutoff=.8)
+    return near[0] if near else word
+
+
+def _ocr_labels(line):
+    return re.sub(r"[A-Za-z]{4,}", lambda m: _label_word(m.group()), line)
+REQUEST = re.compile(
+    r"please (?:attach|submit|upload|provide|enclose|furnish|bring|carry)"
+    r"|(?:attach|submit|upload|provide|enclose|furnish)\w*\s+(?:a |an |the |your |any |one )?(?:self[- ]attested\s+)?"
+    r"(?:cop(?:y|ies)|scans?|photocop\w*)"
+    r"|self[- ]attested|check\s?list|documents?\s+(?:required|to be (?:submitted|attached|provided))"
+    r"|list of (?:required |acceptable |kyc )?documents|acceptable documents|any one of the following"
+    r"|enclosed (?:please find|herewith)|please find (?:enclosed|attached)|dear (?:sir|madam|customer|applicant)"
+    r"|cover(?:ing)? letter|kindly (?:attach|submit|provide|find|upload)", re.I)
 CRIT_IDX = [CLASSES.index(c) for c in CRITICAL]
 FORMATS = ("pdf", "jpg", "tiff", "docx", "png", "eml", "xlsx", "txt", "pptx", "csv")
 SLOTS = {"identity_check": 2, "residence_check": 3}
@@ -81,11 +161,14 @@ def _pages(items):
             for x in list(items or [])[:30]] or [""]
 
 
-def _signature(pages, context, fmt):
+def _signature(pages, context, fmt, regex=None):
     pages = _pages(pages)
+    patterns_used = regex or REGEX
+    # Credential qualification per page, before and independently of the slot.
+    statuses = {ci: [_page_status(line, patterns_used[ci], ci) for line in pages] for ci in (2, 3)}
     # Domain regexes inspect text a page at a time, preserving verified spans.
     hit_lists, grounded, magnitudes = [], [], []
-    for ci, patterns in enumerate(REGEX):
+    for ci, patterns in enumerate(patterns_used):
         hits = {}
         for j, pattern in enumerate(patterns):
             for pg, line in enumerate(pages):
@@ -95,7 +178,8 @@ def _signature(pages, context, fmt):
                     break
         meaningful = len(hits) >= 2
         if ci in (2, 3):
-            meaningful = bool(set(hits) & set(range(5))) and context in SLOTS and SLOTS[context] == ci
+            # Grounded only on a page that qualifies as a credential, and only then in the matching slot.
+            meaningful = "credential" in statuses[ci] and context in SLOTS and SLOTS[context] == ci
         elif ci in (10, 11):
             meaningful = 0 in hits or 1 in hits
         elif ci == 14:
@@ -122,6 +206,13 @@ def _signature(pages, context, fmt):
     if 0 in hit_lists[11] or 1 in hit_lists[11]:
         if 0 not in hit_lists[10]:
             grounded[10] = False
+    # A document grounded as another primary document (a contract, an application, a statement) that
+    # mentions or quotes a credential is that document, not the credential.
+    if any(g for j, g in enumerate(grounded) if j not in (2, 3)):
+        grounded[2] = grounded[3] = False
+    seen = statuses[2] + statuses[3]
+    credential = dict(mentioned=any(seen), evidenced="credential" in seen and not any(
+        g for j, g in enumerate(grounded) if j not in (2, 3)), form="form" in seen, requested="requested" in seen)
     text = " ".join(pages)[:14000]
     n = len(text)
     quality = min(1., sum(c.isalnum() for c in text) / 125) * min(
@@ -133,7 +224,61 @@ def _signature(pages, context, fmt):
                     + [float(str(fmt).lower() == k) * .12 for k in FORMATS]
                     + [min(len(pages), 8) / 8, min(n, 1800) / 1800,
                        min(1., len(re.findall(r"\d{2,}", text)) / 9), quality])
-    return text or " ", hits_to_spans(hit_lists), grounded, key_features, quality
+    return text or " ", hits_to_spans(hit_lists), grounded, key_features, quality, credential
+
+
+def _page_status(line, patterns, ci):
+    """What one page is for concept ci (2 identity, 3 address), from its own text and before any slot:
+
+    * None: names no credential of this concept (profile terms included, concepts 0-4);
+    * "requested": request or instruction language (a checklist, a cover letter, "please attach");
+    * "form": an application or intake form, blank or filled in (a form title with an applicant-side
+      field, or two or more blanks/placeholders), even if its fields hold credential values;
+    * "credential": at least two populated values of different kinds, at least one of them a holder value
+      (an identity number in the format of a family the page names, a birth date, a holder name, an
+      address) and the others holder or issuance values (a populated issuer or validity field), plus
+      issuer or document-structure evidence (a populated issuance value, an issuing body, a
+      machine-readable zone). An address document (utility bill, address certificate) needs a populated
+      address. A name with labels, an issuing body named in prose, or a lone value never qualifies;
+    * "unpopulated": names a credential, but its credential terms are labels, blanks or prose.
+    """
+    named = [FAMILIES[ci][j] for j, p in enumerate(patterns[:5]) if p.search(line)]
+    if not named:
+        return None
+    if REQUEST.search(line):
+        return "requested"
+    if (FORM_TITLE.search(line) and FORM_FIELD.search(line)) or len(PLACEHOLDER.findall(line)) >= 2:
+        return "form"
+    holder = {"number"} if any(ID_NUMBER[f] is not None and ID_NUMBER[f].search(line) for f in named) else set()
+    fields = _ocr_labels(line)   # label words as printed, so an OCR-misspelled label still finds its value
+    holder |= {k for k, rx in (("birth", BIRTH_VALUE), ("name", HOLDER_VALUE), ("address", ADDRESS_VALUE))
+               if rx.search(fields)}
+    issued = {k for k, rx in (("issuer", ISSUER_VALUE), ("validity", VALIDITY_VALUE)) if rx.search(fields)}
+    structure = bool(issued) or bool(ISSUER_BODY.search(line) or MRZ.search(line))
+    if named == ["address_document"] and "address" not in holder:
+        return "unpopulated"
+    return "credential" if holder and structure and len(holder) + len(issued) >= 2 else "unpopulated"
+
+
+def credential_signals(line, patterns, ci):
+    """Runtime signals for choosing where one more OCR read could find missing credential evidence on a
+    page: whether it names a credential, how many credential label words it shows (OCR near-misses
+    respelled), how many populated value kinds it already carries, and its _page_status. They only steer
+    OCR; whether the page is a credential is still decided by _page_status on the final text."""
+    fields = _ocr_labels(line)
+    labels = sum(bool(re.search(rf"\b{w}\b", fields, re.I)) for w in LABEL_WORDS + ("name",))
+    values = sum(bool(rx.search(fields)) for rx in (BIRTH_VALUE, HOLDER_VALUE, ADDRESS_VALUE, ISSUER_VALUE,
+                                                     VALIDITY_VALUE))
+    return dict(named=any(p.search(line) for p in patterns[:5]), labels=labels, values=values,
+                status=_page_status(line, patterns, ci))
+
+
+def _credential_pages(pages, patterns, ci):
+    """Zero-based pages that qualify as a credential for concept ci on their own text (_page_status).
+    The slot, not this rule, then decides the purpose: an identity card in the residence slot is not
+    checked for a printed address; a PAN card is not an address-proof name and a utility bill is not an
+    identity-proof name, so neither can ground in the other slot."""
+    return [pg for pg, line in enumerate(pages) if _page_status(line, patterns, ci) == "credential"]
 
 
 def hits_to_spans(hit_lists):
@@ -242,7 +387,8 @@ class Model:
                        csr_matrix([s[3] for s in signature])), format="csr")
 
     def _score_vec(self, sig, x, context):
-        _, evidence, grounded, _, quality = sig
+        _, evidence, grounded, _, quality = sig[:5]
+        status = sig[5] if len(sig) > 5 else None
         logits = self.local.decision_function(x)[0]
         raw = softmax(logits)
         probs = softmax(logits/self.temperature)
@@ -253,21 +399,39 @@ class Model:
                  for j,c in enumerate(CRIT_IDX)}
         alerts = [CLASSES[c] for j,c in enumerate(CRIT_IDX) if risks[CLASSES[c]] >= self.cutoffs[j]]
         # The slot can only determine the role of an observable credential.
-        credential = any(re.search(r"aadhaa?r|adhar|passport|licen[cs]e|pan card|identity card|voter id|residence certificate|utility bill",
-                                   z["text"], re.I) for z in evidence[2]+evidence[3])
-        primary_credential = credential and (idx in (2, 3) or not any(v for j,v in enumerate(grounded) if j not in (2, 3)))
+        # Whether the document names a credential comes from the same per-page qualification
+        # (_page_status, profile terms included); the span regex is kept for older signatures.
+        credential_re = getattr(self, "credential", CREDENTIAL)
+        credential = (bool(status["mentioned"]) if status is not None
+                      else any(credential_re.search(z["text"]) for z in evidence[2]+evidence[3]))
+        # Purpose comes from the slot; being a credential needs evidence on the document itself.
+        evidenced = credential and (status is None or status["evidenced"])
+        primary_credential = evidenced and (idx in (2, 3) or not any(v for j,v in enumerate(grounded) if j not in (2, 3)))
         reason = "missing_identity_address_purpose" if primary_credential and context not in SLOTS else ""
+        credential_status = ("evidenced" if evidenced else
+                             "form" if credential and status is not None and status.get("form") else
+                             "mentioned_only" if credential else "none")
         return dict(pred=CLASSES[idx], raw=float(raw[idx]), conf=float(probs[idx]),
                     margin=float(probs[idx]-probs[ranked[1]]), probs=probs.tolist(), alerts=alerts,
                     critical_scores=risks, evidence=evidence[idx] if grounded[idx] else [], reason=reason,
                     quality=float(quality), field_strength=len(evidence[idx]), credential_family=primary_credential,
+                    credential_status=credential_status,
+                    credential_requested=bool(status is not None and status.get("requested")),
                     # This inventory is made solely from observable spans. It also
                     # lets the mock compare distinct candidates without parsing labels.
                     candidate_evidence={CLASSES[j]:evidence[j] for j,g in enumerate(grounded) if g})
 
     def score(self, pages, context, fmt):
-        signature = _signature(pages, context, fmt)
+        signature = _signature(pages, context, fmt, getattr(self, "regex", None))
         return self._score_vec(signature, self._vectors([signature]), context)
+
+    def page_signals(self, text, context):
+        """credential_signals for one page under this model's patterns (profile terms included), for the
+        concept of a known-purpose slot; None in any other slot."""
+        ci = SLOTS.get(context)
+        if ci is None:
+            return None
+        return credential_signals(_pages([text])[0], (getattr(self, "regex", None) or REGEX)[ci], ci)
 
     def _mock(self, pages, context, score, mode):
         pages = _pages(pages)

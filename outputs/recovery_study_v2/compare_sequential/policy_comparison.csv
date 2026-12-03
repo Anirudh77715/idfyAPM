@@ -1,0 +1,7 @@
+policy,split,policy_config,credentials,credentials_correct,credentials_referred,credentials_wrong,unsafe_uploads,unsafe_wrong_credential_accepts,other_uploads,other_wrong_credential_accepts,other_correct,recovery_attempted,recovery_recovered,recovery_attempted_unsafe,recovery_attempted_other,recovery_pages,recovery_ocr_seconds,ocr_seconds,cost_inr,helped,harmed,recovery_cost_inr,processing_errors
+none,dev,null,192.0,168.0,24.0,0.0,96.0,0.0,72.0,0.0,58.0,0.0,0.0,0.0,0.0,0.0,0.0,87.24031549997017,0.826721462222753,0.0,0.0,0.0,0.0
+none,val,null,96.0,90.0,6.0,0.0,64.0,0.0,36.0,0.0,29.0,0.0,0.0,0.0,0.0,0.0,0.0,42.15122979998341,0.40052202844412155,0.0,0.0,0.0,0.0
+deep1,dev,"{""max_reads"": 1}",192.0,184.0,8.0,0.0,96.0,0.0,72.0,0.0,67.0,100.0,16.0,64.0,12.0,53.0,8.6108076000055,95.85112309997567,0.9026393084452387,16.0,0.0,0.0765405120000489,0.0
+deep1,val,"{""max_reads"": 1}",96.0,93.0,3.0,0.0,64.0,0.0,36.0,0.0,33.0,53.0,3.0,40.0,7.0,22.0,3.0315267000005406,45.18275649998395,0.4273995884437925,3.0,0.0,0.026946904000004806,0.0
+deep3_sharp,dev,"{""max_reads"": 3, ""recipe"": ""unsharp:4.0:400:2""}",192.0,184.0,8.0,0.0,96.0,0.0,72.0,0.0,67.0,100.0,16.0,64.0,12.0,99.0,20.56804949999423,107.8083649999644,1.0142638115566327,16.0,0.0,0.1828271066666154,0.0
+deep3_sharp,val,"{""max_reads"": 3, ""recipe"": ""unsharp:4.0:400:2""}",96.0,94.0,2.0,0.0,64.0,0.0,36.0,0.0,33.0,53.0,4.0,40.0,7.0,48.0,10.158791700010624,52.310021499994036,0.5022710871109729,4.0,0.0,0.09030037066676111,0.0

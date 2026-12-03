@@ -1,0 +1,36 @@
+{
+  "policy_name": "deep1",
+  "policy": {
+    "max_reads": 1
+  },
+  "run": "outputs/pre_freeze_model",
+  "model_sha256": "706f03edeed81598e4085a408b443516c4feeff5d94086ea61364ef4b705edd7",
+  "code_sha256": {
+    "pipeline.py": "475d831c686ea19bf3418d44a54b43eb97d07f156d5825f5cff3b56ce05a8bc3",
+    "model.py": "45d59398b7a48af20ae57c402fb71d52fd0a27a62610d80a8842a11eb67b0679",
+    "extract.py": "42ef2d0b7e1b9244ce2fb8c562d908af3695dcbc831873d930681eeaeceaf2f2"
+  },
+  "dataset_manifest_sha256": "4744c654df58cabe1d70ae0c6ab6957e6f1980d76cf881cb35bf71f831bfb9da",
+  "chosen_on": "dev, confirmed on val; holdout not scored before this record",
+  "extra_policy_name": "deep3_sharp",
+  "extra_policy": {
+    "max_reads": 3,
+    "recipe": "unsharp:4.0:400:2"
+  },
+  "extra_chosen_on": "dev + val: most correct credentials with zero wrong credential accepts",
+  "study": "v2",
+  "source_digest": "3b4a7b57767a0a2521afc5064cc3a2b1ae2238f5aa926633a857e61a40ec4081",
+  "split_check": {
+    "study": "v2",
+    "uploads": 752,
+    "files": 640,
+    "overlapping_groups": [],
+    "keys": [
+      "checksum",
+      "normalized source text",
+      "near-duplicate skeleton",
+      "template family",
+      "derivative group"
+    ]
+  }
+}

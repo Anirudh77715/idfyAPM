@@ -1,0 +1,92 @@
+{
+  "seed": 20261205,
+  "families": [
+    12,
+    13,
+    14
+  ],
+  "split": "fresh_test",
+  "uploads": 360,
+  "distinct_files": 315,
+  "built_utc": "2026-12-03T01:07:15.414256+00:00",
+  "manifest_sha256": "bf033991a53b7fb338de6febaa8bd470a10799665a4c0b5b925ff2b8f6e3b7e1",
+  "source_digest": "3bfaeb3c2319a6d3ffdd555d8cc2d1e6cc12dd76e7d431989edaac7e006f70bd",
+  "per_class": [
+    {
+      "true_class": "Audited Financial Statements",
+      "uploads": 24,
+      "files": 21
+    },
+    {
+      "true_class": "Bank Statement",
+      "uploads": 24,
+      "files": 21
+    },
+    {
+      "true_class": "Class 10 Marksheet",
+      "uploads": 24,
+      "files": 21
+    },
+    {
+      "true_class": "Class 12 Marksheet",
+      "uploads": 24,
+      "files": 21
+    },
+    {
+      "true_class": "Company Constitution & Board Resolution",
+      "uploads": 24,
+      "files": 21
+    },
+    {
+      "true_class": "Credit Card Application",
+      "uploads": 24,
+      "files": 21
+    },
+    {
+      "true_class": "Credit Card Statement",
+      "uploads": 24,
+      "files": 21
+    },
+    {
+      "true_class": "GST Registration / GST Return",
+      "uploads": 24,
+      "files": 21
+    },
+    {
+      "true_class": "ITR",
+      "uploads": 24,
+      "files": 21
+    },
+    {
+      "true_class": "Legal Contract",
+      "uploads": 24,
+      "files": 21
+    },
+    {
+      "true_class": "Loan Application Form",
+      "uploads": 24,
+      "files": 21
+    },
+    {
+      "true_class": "Proof of Address",
+      "uploads": 24,
+      "files": 24
+    },
+    {
+      "true_class": "Proof of Identity",
+      "uploads": 24,
+      "files": 24
+    },
+    {
+      "true_class": "Property & Collateral Documents",
+      "uploads": 24,
+      "files": 21
+    },
+    {
+      "true_class": "Salary Slip",
+      "uploads": 24,
+      "files": 21
+    }
+  ],
+  "note": "Built before the policy freeze; not scored until `score`."
+}

@@ -1,0 +1,104 @@
+{
+  "policy": {
+    "policy_name": "deep1",
+    "policy": {
+      "max_reads": 1
+    },
+    "run": "outputs/pre_freeze_model",
+    "model_sha256": "706f03edeed81598e4085a408b443516c4feeff5d94086ea61364ef4b705edd7",
+    "code_sha256": {
+      "pipeline.py": "475d831c686ea19bf3418d44a54b43eb97d07f156d5825f5cff3b56ce05a8bc3",
+      "model.py": "45d59398b7a48af20ae57c402fb71d52fd0a27a62610d80a8842a11eb67b0679",
+      "extract.py": "42ef2d0b7e1b9244ce2fb8c562d908af3695dcbc831873d930681eeaeceaf2f2"
+    },
+    "dataset_manifest_sha256": "4744c654df58cabe1d70ae0c6ab6957e6f1980d76cf881cb35bf71f831bfb9da",
+    "chosen_on": "dev, confirmed on val; holdout not scored before this record",
+    "extra_policy_name": "deep3_sharp",
+    "extra_policy": {
+      "max_reads": 3,
+      "recipe": "unsharp:4.0:400:2"
+    },
+    "extra_chosen_on": "dev + val: most correct credentials with zero wrong credential accepts",
+    "study": "v2",
+    "source_digest": "3b4a7b57767a0a2521afc5064cc3a2b1ae2238f5aa926633a857e61a40ec4081",
+    "split_check": {
+      "study": "v2",
+      "uploads": 752,
+      "files": 640,
+      "overlapping_groups": [],
+      "keys": [
+        "checksum",
+        "normalized source text",
+        "near-duplicate skeleton",
+        "template family",
+        "derivative group"
+      ]
+    }
+  },
+  "without_recovery": {
+    "credentials": 96.0,
+    "credentials_correct": 72.0,
+    "credentials_referred": 24.0,
+    "credentials_wrong": 0.0,
+    "unsafe_uploads": 64.0,
+    "unsafe_wrong_credential_accepts": 0.0,
+    "other_uploads": 36.0,
+    "other_wrong_credential_accepts": 0.0,
+    "other_correct": 27.0,
+    "recovery_attempted": 0.0,
+    "recovery_recovered": 0.0,
+    "recovery_attempted_unsafe": 0.0,
+    "recovery_attempted_other": 0.0,
+    "recovery_pages": 0.0,
+    "recovery_ocr_seconds": 0.0,
+    "ocr_seconds": 42.64414549999128,
+    "cost_inr": 0.409360468443834
+  },
+  "with_recovery": {
+    "credentials": 96.0,
+    "credentials_correct": 85.0,
+    "credentials_referred": 11.0,
+    "credentials_wrong": 0.0,
+    "unsafe_uploads": 64.0,
+    "unsafe_wrong_credential_accepts": 0.0,
+    "other_uploads": 36.0,
+    "other_wrong_credential_accepts": 0.0,
+    "other_correct": 34.0,
+    "recovery_attempted": 73.0,
+    "recovery_recovered": 13.0,
+    "recovery_attempted_unsafe": 42.0,
+    "recovery_attempted_other": 7.0,
+    "recovery_pages": 43.0,
+    "recovery_ocr_seconds": 6.143358999997872,
+    "ocr_seconds": 48.787504499989154,
+    "cost_inr": 0.4624990444443426
+  },
+  "helped": 13,
+  "harmed": 0,
+  "extra_mode_recovery": {
+    "credentials": 96.0,
+    "credentials_correct": 85.0,
+    "credentials_referred": 11.0,
+    "credentials_wrong": 0.0,
+    "unsafe_uploads": 64.0,
+    "unsafe_wrong_credential_accepts": 0.0,
+    "other_uploads": 36.0,
+    "other_wrong_credential_accepts": 0.0,
+    "other_correct": 34.0,
+    "recovery_attempted": 73.0,
+    "recovery_recovered": 13.0,
+    "recovery_attempted_unsafe": 42.0,
+    "recovery_attempted_other": 7.0,
+    "recovery_pages": 83.0,
+    "recovery_ocr_seconds": 17.569851899988862,
+    "ocr_seconds": 60.213997399980144,
+    "cost_inr": 0.5769237333329787
+  },
+  "extra_helped_vs_without": 13,
+  "extra_harmed_vs_without": 0,
+  "extra_helped_vs_frozen": 0,
+  "extra_harmed_vs_frozen": 0,
+  "extra_ocr_seconds": 6.143358999997872,
+  "extra_cost_inr": 0.053138576000508586,
+  "recovery_cost_inr": 0.05460763555553664
+}

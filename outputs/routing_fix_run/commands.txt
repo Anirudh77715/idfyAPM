@@ -1,0 +1,15 @@
+# Exact command for this run (from the apm_part2 folder)
+python.exe run_experiment.py --config configs/final.yaml --bench-workers 1,4 --bench-timeout 125 --output outputs/routing_fix_run
+
+# python 3.12.10 · Windows-11-10.0.26300-SP0
+# git commit bd65c9d578952056f98bacc0aee0b000b4507c42 with 61 uncommitted path(s) at start
+# source digest 549876b7da042885eea08ab5d19fe90c0cdf8afed221b3b891f6b80420a233be (39 files; check with: python revision.py --check outputs/routing_fix_run)
+# config configs/final.yaml sha256 63410288dafb3b48a21009a8a1541f62b70118ec6eda5d2f110fe4b3191183eb
+# throughput: fresh measurement on this machine during this run
+# started 2026-12-03T01:22:14.293870+00:00 · finished 2026-12-03T01:27:43.392923+00:00 · 329 s
+
+# Unit tests
+python -m unittest discover -s tests -v
+
+# Compare with the submitted run
+python scripts/check_run.py outputs/final_run outputs/routing_fix_run

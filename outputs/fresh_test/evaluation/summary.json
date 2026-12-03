@@ -1,0 +1,239 @@
+{
+  "run": "outputs/routing_fix_run",
+  "source_digest": "549876b7da042885eea08ab5d19fe90c0cdf8afed221b3b891f6b80420a233be",
+  "frozen_sha256": "3385de0e0c825a8c88c3fc01b1e90706d48db637528c703c5e59e3704c62be54",
+  "model_sha256": "706f03edeed81598e4085a408b443516c4feeff5d94086ea61364ef4b705edd7",
+  "fresh_manifest_sha256": "bf033991a53b7fb338de6febaa8bd470a10799665a4c0b5b925ff2b8f6e3b7e1",
+  "fresh_seed": 20261205,
+  "fresh_families": [
+    12,
+    13,
+    14
+  ],
+  "scored_utc": "2026-12-03T01:28:08.834222+00:00",
+  "uploads": 360,
+  "distinct_files": 315,
+  "macro_f1": 0.9840846952410319,
+  "coverage": 0.9694444444444444,
+  "reviews": 11,
+  "accuracy": 0.9694444444444444,
+  "accepted_accuracy": 1.0,
+  "critical": [
+    {
+      "cls": "Legal Contract",
+      "hits": 23,
+      "uploads": 24,
+      "recall": 0.9583333333333334,
+      "lower95": 0.7887983165430269,
+      "simultaneous_lower95": 0.7223648947813068
+    },
+    {
+      "cls": "Proof of Identity",
+      "hits": 22,
+      "uploads": 24,
+      "recall": 0.9166666666666666,
+      "lower95": 0.7300271984423964,
+      "simultaneous_lower95": 0.6610772236675587
+    },
+    {
+      "cls": "Proof of Address",
+      "hits": 22,
+      "uploads": 24,
+      "recall": 0.9166666666666666,
+      "lower95": 0.7300271984423964,
+      "simultaneous_lower95": 0.6610772236675587
+    },
+    {
+      "cls": "Property & Collateral Documents",
+      "hits": 23,
+      "uploads": 24,
+      "recall": 0.9583333333333334,
+      "lower95": 0.7887983165430269,
+      "simultaneous_lower95": 0.7223648947813068
+    },
+    {
+      "cls": "Company Constitution & Board Resolution",
+      "hits": 24,
+      "uploads": 24,
+      "recall": 1.0,
+      "lower95": 0.8575264022774743,
+      "simultaneous_lower95": 0.7958377423864524
+    },
+    {
+      "cls": "Audited Financial Statements",
+      "hits": 24,
+      "uploads": 24,
+      "recall": 1.0,
+      "lower95": 0.8575264022774743,
+      "simultaneous_lower95": 0.7958377423864524
+    }
+  ],
+  "targets": {
+    "macro_f1": true,
+    "critical_recall": true,
+    "baseline_cost_below_100000": true
+  },
+  "baseline_projection_inr": 46887.31430107265,
+  "baseline_reviews_5m": 194777,
+  "max_authorized_inr": 98960.08195555634,
+  "measured_local_cpu_seconds": 35.830208500028675,
+  "rate_card_equivalent_inr": 0.32888574222247713,
+  "simulated_api_inr": 0.009614000000000001,
+  "actual_cash_inr": 0.0,
+  "scenarios": [
+    {
+      "scenario": "baseline",
+      "label": "diagnosis only",
+      "macro_f1": 0.9840846952410319,
+      "min_critical_recall": 0.9166666666666666,
+      "coverage": 0.9694444444444444,
+      "projected_total_inr": 46887.31430107265,
+      "max_authorized_inr": 87722.74552565088,
+      "within_cap": true,
+      "flags": "fits the budget but, under the projected mix (weighted sensitivity estimate), misses Proof of Identity 0.857"
+    },
+    {
+      "scenario": "under_budget",
+      "label": "diagnosis only",
+      "macro_f1": 0.9840846952410319,
+      "min_critical_recall": 0.9166666666666666,
+      "coverage": 0.9694444444444444,
+      "projected_total_inr": 32288.97741352129,
+      "max_authorized_inr": 63810.22476678732,
+      "within_cap": true,
+      "flags": "fits the budget but, under the projected mix (weighted sensitivity estimate), misses Proof of Identity 0.840"
+    },
+    {
+      "scenario": "scan_heavy_unpaced",
+      "label": "diagnosis only",
+      "macro_f1": 0.984084695241032,
+      "min_critical_recall": 0.9166666666666666,
+      "coverage": 0.9694444444444444,
+      "projected_total_inr": 63226.73117822707,
+      "max_authorized_inr": null,
+      "within_cap": true,
+      "flags": "fits the budget but, under the projected mix (weighted sensitivity estimate), misses Proof of Identity 0.876, Audited Financial Statements 0.897; unpaced: no authorization ledger; the cap is checked only by this projection"
+    },
+    {
+      "scenario": "scan_heavy_paced",
+      "label": "diagnosis only",
+      "macro_f1": 0.9795042001887515,
+      "min_critical_recall": 0.8333333333333334,
+      "coverage": 0.9611111111111111,
+      "projected_total_inr": 65537.27468166896,
+      "max_authorized_inr": 93774.44021812102,
+      "within_cap": true,
+      "flags": "fits the budget but misses Proof of Identity 0.833; fits the budget but, under the projected mix (weighted sensitivity estimate), misses Proof of Identity 0.772"
+    },
+    {
+      "scenario": "low_duplicate",
+      "label": "diagnosis only",
+      "macro_f1": 0.984084695241032,
+      "min_critical_recall": 0.9166666666666666,
+      "coverage": 0.9694444444444444,
+      "projected_total_inr": 50978.526696116875,
+      "max_authorized_inr": null,
+      "within_cap": true,
+      "flags": "fits the budget but, under the projected mix (weighted sensitivity estimate), misses Proof of Identity 0.857; unpaced: no authorization ledger; the cap is checked only by this projection"
+    },
+    {
+      "scenario": "slower_throughput_unpaced",
+      "label": "diagnosis only",
+      "macro_f1": 0.984084695241032,
+      "min_critical_recall": 0.9166666666666666,
+      "coverage": 0.9694444444444444,
+      "projected_total_inr": 123495.37419265628,
+      "max_authorized_inr": null,
+      "within_cap": false,
+      "flags": "under the projected mix (weighted sensitivity estimate) misses Proof of Identity 0.857; over the INR 99,000 cap (projected 123,495); unpaced: no authorization ledger; the cap is checked only by this projection"
+    },
+    {
+      "scenario": "slower_throughput_paced",
+      "label": "diagnosis only",
+      "macro_f1": 0.8092918218433938,
+      "min_critical_recall": 0.5,
+      "coverage": 0.6833333333333333,
+      "projected_total_inr": 95247.93461184396,
+      "max_authorized_inr": 98960.08195555634,
+      "within_cap": true,
+      "flags": "fits the budget but misses Legal Contract 0.792, Proof of Identity 0.583, Proof of Address 0.500, Property & Collateral Documents 0.625, Company Constitution & Board Resolution 0.708, Audited Financial Statements 0.667, macro-F1 0.809; fits the budget but, under the projected mix (weighted sensitivity estimate), misses Legal Contract 0.637, Proof of Identity 0.420, Proof of Address 0.428, Property & Collateral Documents 0.482, Company Constitution & Board Resolution 0.536, Audited Financial Statements 0.574, macro-F1 0.731"
+    },
+    {
+      "scenario": "higher_escalation",
+      "label": "diagnosis only",
+      "macro_f1": 0.984084695241032,
+      "min_critical_recall": 0.9166666666666666,
+      "coverage": 0.9694444444444444,
+      "projected_total_inr": 62587.747546030114,
+      "max_authorized_inr": null,
+      "within_cap": true,
+      "flags": "fits the budget but, under the projected mix (weighted sensitivity estimate), misses Proof of Identity 0.857; unpaced: no authorization ledger; the cap is checked only by this projection"
+    },
+    {
+      "scenario": "worst_unpaced",
+      "label": "diagnosis only",
+      "macro_f1": 0.984084695241032,
+      "min_critical_recall": 0.9166666666666666,
+      "coverage": 0.9694444444444444,
+      "projected_total_inr": 94935.06677012274,
+      "max_authorized_inr": null,
+      "within_cap": true,
+      "flags": "fits the budget but, under the projected mix (weighted sensitivity estimate), misses Proof of Identity 0.876, Audited Financial Statements 0.897; unpaced: no authorization ledger; the cap is checked only by this projection"
+    },
+    {
+      "scenario": "worst_paced",
+      "label": "diagnosis only",
+      "macro_f1": 0.9489000217584862,
+      "min_critical_recall": 0.8333333333333334,
+      "coverage": 0.9055555555555556,
+      "projected_total_inr": 88493.11964895851,
+      "max_authorized_inr": 98801.90289172299,
+      "within_cap": true,
+      "flags": "fits the budget but misses Legal Contract 0.833, Proof of Identity 0.833, Proof of Address 0.833, Property & Collateral Documents 0.875, Company Constitution & Board Resolution 0.833; fits the budget but, under the projected mix (weighted sensitivity estimate), misses Legal Contract 0.703, Proof of Identity 0.787, Proof of Address 0.800, Property & Collateral Documents 0.806, Company Constitution & Board Resolution 0.745, Audited Financial Statements 0.897"
+    },
+    {
+      "scenario": "scan_heavy_slow_unpaced",
+      "label": "diagnosis only",
+      "macro_f1": 0.984084695241032,
+      "min_critical_recall": 0.9166666666666666,
+      "coverage": 0.9694444444444444,
+      "projected_total_inr": 179059.79440341625,
+      "max_authorized_inr": null,
+      "within_cap": false,
+      "flags": "under the projected mix (weighted sensitivity estimate) misses Proof of Identity 0.876, Audited Financial Statements 0.897; over the INR 99,000 cap (projected 179,060); unpaced: no authorization ledger; the cap is checked only by this projection"
+    },
+    {
+      "scenario": "scan_heavy_slow_paced",
+      "label": "diagnosis only",
+      "macro_f1": 0.7426510185160039,
+      "min_critical_recall": 0.4166666666666667,
+      "coverage": 0.5944444444444444,
+      "projected_total_inr": 94562.3432598308,
+      "max_authorized_inr": 98925.13382010993,
+      "within_cap": true,
+      "flags": "fits the budget but misses Legal Contract 0.625, Proof of Identity 0.542, Proof of Address 0.417, Property & Collateral Documents 0.542, Company Constitution & Board Resolution 0.667, Audited Financial Statements 0.583, macro-F1 0.743; fits the budget but, under the projected mix (weighted sensitivity estimate), misses Legal Contract 0.369, Proof of Identity 0.400, Proof of Address 0.346, Property & Collateral Documents 0.425, Company Constitution & Board Resolution 0.523, Audited Financial Statements 0.398, macro-F1 0.609"
+    },
+    {
+      "scenario": "lean_mode_unpaced",
+      "label": "diagnosis only",
+      "macro_f1": 0.984084695241032,
+      "min_critical_recall": 0.9166666666666666,
+      "coverage": 0.9694444444444444,
+      "projected_total_inr": 44622.187067413935,
+      "max_authorized_inr": null,
+      "within_cap": true,
+      "flags": "fits the budget but, under the projected mix (weighted sensitivity estimate), misses Proof of Identity 0.857; unpaced: no authorization ledger; the cap is checked only by this projection"
+    },
+    {
+      "scenario": "extra_mode_unpaced",
+      "label": "diagnosis only",
+      "macro_f1": 0.9855031349573441,
+      "min_critical_recall": 0.9166666666666666,
+      "coverage": 0.9722222222222222,
+      "projected_total_inr": 45292.56352878846,
+      "max_authorized_inr": null,
+      "within_cap": true,
+      "flags": "fits the budget but, under the projected mix (weighted sensitivity estimate), misses Proof of Identity 0.857; unpaced: no authorization ledger; the cap is checked only by this projection"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "fresh_uploads": 360,
+  "fresh_files": 315,
+  "fresh_source_pages": 630,
+  "earlier_manifests": [
+    "outputs\\address_recovery_run\\dataset\\manifest.csv",
+    "outputs\\address_recovery_run\\manifest.csv",
+    "outputs\\credential_fix_run\\dataset\\manifest.csv",
+    "outputs\\credential_fix_run\\manifest.csv",
+    "outputs\\credential_fix_run2\\dataset\\manifest.csv",
+    "outputs\\credential_fix_run2\\manifest.csv",
+    "outputs\\final_run\\dataset\\manifest.csv",
+    "outputs\\final_run\\manifest.csv",
+    "outputs\\post_review_run\\dataset\\manifest.csv",
+    "outputs\\post_review_run\\manifest.csv",
+    "outputs\\post_review_run2\\dataset\\manifest.csv",
+    "outputs\\post_review_run2\\manifest.csv",
+    "outputs\\recovery_study\\dataset\\manifest.csv",
+    "outputs\\recovery_study_v2\\dataset\\manifest.csv",
+    "outputs\\review_run\\dataset\\manifest.csv",
+    "outputs\\review_run\\manifest.csv"
+  ],
+  "earlier_checksums": 1974,
+  "earlier_source_pages": 4984,
+  "shared_checksums": [],
+  "shared_normalized_page_texts": [],
+  "shared_near_duplicate_skeletons": [],
+  "passed": true
+}

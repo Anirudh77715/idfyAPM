@@ -1,0 +1,30 @@
+{
+  "label": "before",
+  "source_digest": "c3bb925461c484eedfe8719fc97816d93a2b4656eeccc313c95c9468065c44cc",
+  "source_files": 35,
+  "router_files": {
+    "pipeline.py": "c48271dd3e415b86fbf25fc0a090348ec6168740d239872c8c40f039b4a8ec90",
+    "extract.py": "d22c9d27534c29bf440491ff9ea1c6a116b81767d2d0f6757345072524d0c922",
+    "model.py": "39b1e92a67e4b954ebdf17001f93f839a4bfd796c7542a7f9af8d54c27b2a552",
+    "budget.py": "348d83e859ec2ec93456e94bff64a5ebf7e10051bb3c17020ccea7a45c8210d3",
+    "configs/final.yaml": "c037c380239f84ab8cce9ca11c5e185f3cd66e7ab3073cf5d72577fbc5d62f75"
+  },
+  "config": "configs\\final.yaml",
+  "config_sha256": "6f84af4b2b3d86cb1a7bcd78bd5b761d97e3b13cf1eba784ee900437e38e82d9",
+  "model": "outputs\\address_recovery_run\\frozen_model.joblib",
+  "model_sha256": "cd274f2c38e3d73582a95c8bc7ee9f7f5828ee1438ae678217a26a3bfe1fbd29",
+  "candidate": [
+    0.88,
+    0.8,
+    0.66,
+    0.7,
+    0.2
+  ],
+  "page_check": null,
+  "evidence_recovery": {
+    "max_reads": 1
+  },
+  "cases": 13,
+  "rows": 17,
+  "passed": 7
+}

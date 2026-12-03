@@ -1,0 +1,7 @@
+review_reason,count
+critical_conflict,5
+credential_not_evidenced,2
+missing_identity_address_purpose,1
+encrypted,1
+multi_primary_bundle,1
+unverified_mock_evidence,1

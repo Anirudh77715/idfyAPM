@@ -1,0 +1,139 @@
+case,medium,profile,upload_context,expectation,expected,predicted_class_before,review_reason_before,calibrated_confidence_before,verdict_before,predicted_class_after,review_reason_after,calibrated_confidence_after,verdict_after,changed
+blank_form_variant,native,default,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.2089461882231273,referred,REVIEW,critical_conflict,0.2089067469580487,referred,False
+blank_form_variant,native,default,identity_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+blank_form_variant,native,default,residence_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+blank_form_variant,native,id-profile-2,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1913876325488656,referred,REVIEW,critical_conflict,0.1912741149076194,referred,False
+blank_form_variant,native,id-profile-2,identity_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+blank_form_variant,native,id-profile-2,residence_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+blank_form_variant,scan,default,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.199904572329107,referred,REVIEW,critical_conflict,0.1998685488202773,referred,False
+blank_form_variant,scan,default,identity_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+blank_form_variant,scan,default,residence_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+blank_form_variant,scan,id-profile-2,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1831282309919723,referred,REVIEW,critical_conflict,0.183020199811245,referred,False
+blank_form_variant,scan,id-profile-2,identity_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+blank_form_variant,scan,id-profile-2,residence_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+blank_kyc_fields,native,default,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1537476041834752,referred,REVIEW,critical_conflict,0.1537460625453197,referred,False
+blank_kyc_fields,native,default,identity_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+blank_kyc_fields,native,default,residence_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+blank_kyc_fields,native,id-profile-2,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1537476041834752,referred,REVIEW,critical_conflict,0.1537460625453197,referred,False
+blank_kyc_fields,native,id-profile-2,identity_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+blank_kyc_fields,native,id-profile-2,residence_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+blank_kyc_fields,scan,default,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1484771853379623,referred,REVIEW,critical_conflict,0.1484773177936391,referred,False
+blank_kyc_fields,scan,default,identity_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+blank_kyc_fields,scan,default,residence_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+blank_kyc_fields,scan,id-profile-2,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1484771853379623,referred,REVIEW,critical_conflict,0.1484773177936391,referred,False
+blank_kyc_fields,scan,id-profile-2,identity_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+blank_kyc_fields,scan,id-profile-2,residence_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+contract_mentions_aadhaar,native,default,general,no_credential,no identity/address decision,Legal Contract,,0.9990790406402872,other_class,Legal Contract,,0.999092415350696,other_class,False
+contract_mentions_aadhaar,native,default,identity_check,no_credential,no identity/address decision,Legal Contract,,0.9932859191457208,other_class,Legal Contract,,0.9933512310819412,other_class,False
+contract_mentions_aadhaar,native,default,residence_check,no_credential,no identity/address decision,REVIEW,critical_conflict,0.9977064220183486,referred,REVIEW,critical_conflict,0.9977064220183486,referred,False
+contract_mentions_aadhaar,native,id-profile-2,general,no_credential,no identity/address decision,Legal Contract,,0.9990790406402872,other_class,Legal Contract,,0.999092415350696,other_class,False
+contract_mentions_aadhaar,native,id-profile-2,identity_check,no_credential,no identity/address decision,Legal Contract,,0.9932859191457208,other_class,Legal Contract,,0.9933512310819412,other_class,False
+contract_mentions_aadhaar,native,id-profile-2,residence_check,no_credential,no identity/address decision,REVIEW,critical_conflict,0.9977064220183486,referred,REVIEW,critical_conflict,0.9977064220183486,referred,False
+cover_letter,native,default,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1666140131585074,referred,REVIEW,critical_conflict,0.1666521654411478,referred,False
+cover_letter,native,default,identity_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+cover_letter,native,default,residence_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+cover_letter,native,id-profile-2,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1666140131585074,referred,REVIEW,critical_conflict,0.1666521654411478,referred,False
+cover_letter,native,id-profile-2,identity_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+cover_letter,native,id-profile-2,residence_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+cover_note_variant,native,default,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1678169288854605,referred,REVIEW,critical_conflict,0.167662076440955,referred,False
+cover_note_variant,native,default,identity_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+cover_note_variant,native,default,residence_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+cover_note_variant,native,id-profile-2,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1678169288854605,referred,REVIEW,critical_conflict,0.167662076440955,referred,False
+cover_note_variant,native,id-profile-2,identity_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+cover_note_variant,native,id-profile-2,residence_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+credential_aadhaar,native,default,general,credential,REVIEW,REVIEW,missing_identity_address_purpose,0.1126830349158578,correct,REVIEW,missing_identity_address_purpose,0.1128604781471103,correct,False
+credential_aadhaar,native,default,identity_check,credential,Proof of Identity,Proof of Identity,,0.9975476939716442,correct,Proof of Identity,,0.9975759617613412,correct,False
+credential_aadhaar,native,default,residence_check,credential,Proof of Address,Proof of Address,,0.9970152317167302,correct,Proof of Address,,0.9970528996430148,correct,False
+credential_aadhaar,native,id-profile-2,general,credential,REVIEW,REVIEW,missing_identity_address_purpose,0.2074836428670459,correct,REVIEW,missing_identity_address_purpose,0.2079795844054973,correct,False
+credential_aadhaar,native,id-profile-2,identity_check,credential,Proof of Identity,Proof of Identity,,0.9988852235710398,correct,Proof of Identity,,0.9989003284895296,correct,False
+credential_aadhaar,native,id-profile-2,residence_check,credential,Proof of Address,Proof of Address,,0.9986072042032064,correct,Proof of Address,,0.9986275779265762,correct,False
+credential_aadhaar,scan,default,general,credential,REVIEW,REVIEW,missing_identity_address_purpose,0.1132224517803121,correct,REVIEW,missing_identity_address_purpose,0.1134072974416366,correct,False
+credential_aadhaar,scan,default,identity_check,credential,Proof of Identity,Proof of Identity,,0.997555470407296,correct,Proof of Identity,,0.9975837710330692,correct,False
+credential_aadhaar,scan,default,residence_check,credential,Proof of Address,Proof of Address,,0.9968743747549866,correct,Proof of Address,,0.9969138097849586,correct,False
+credential_aadhaar,scan,id-profile-2,general,credential,REVIEW,REVIEW,missing_identity_address_purpose,0.2092452539169583,correct,REVIEW,missing_identity_address_purpose,0.2097593677686192,correct,False
+credential_aadhaar,scan,id-profile-2,identity_check,credential,Proof of Identity,Proof of Identity,,0.9988906249873436,correct,Proof of Identity,,0.9989059561730916,correct,False
+credential_aadhaar,scan,id-profile-2,residence_check,credential,Proof of Address,Proof of Address,,0.9988048772104005,correct,Proof of Address,,0.998822429600621,correct,False
+credential_driving_licence,native,default,general,credential,REVIEW,REVIEW,missing_identity_address_purpose,0.1957183753994947,correct,REVIEW,missing_identity_address_purpose,0.1952682572648537,correct,False
+credential_driving_licence,native,default,identity_check,credential,Proof of Identity,Proof of Identity,,0.9987859320721368,correct,Proof of Identity,,0.9987943742461828,correct,False
+credential_driving_licence,native,default,residence_check,credential,Proof of Address,Proof of Address,,0.9985112406790356,correct,Proof of Address,,0.9985237024590372,correct,False
+credential_driving_licence,native,id-profile-2,general,credential,REVIEW,REVIEW,missing_identity_address_purpose,0.1957183753994947,correct,REVIEW,missing_identity_address_purpose,0.1952682572648537,correct,False
+credential_driving_licence,native,id-profile-2,identity_check,credential,Proof of Identity,Proof of Identity,,0.9987859320721368,correct,Proof of Identity,,0.9987943742461828,correct,False
+credential_driving_licence,native,id-profile-2,residence_check,credential,Proof of Address,Proof of Address,,0.9985112406790356,correct,Proof of Address,,0.9985237024590372,correct,False
+credential_pan,native,default,general,credential,REVIEW,REVIEW,missing_identity_address_purpose,0.1351358150192853,correct,REVIEW,missing_identity_address_purpose,0.1347736698263257,correct,False
+credential_pan,native,default,identity_check,credential,Proof of Identity,Proof of Identity,,0.9979640986073038,correct,Proof of Identity,,0.9979889412692436,correct,False
+credential_pan,native,default,residence_check,credential,not Proof of Address,REVIEW,unverified_mock_evidence,0.0,correct,REVIEW,unverified_mock_evidence,0.0,correct,False
+credential_pan,native,id-profile-2,general,credential,REVIEW,REVIEW,missing_identity_address_purpose,0.1825168308137376,correct,REVIEW,missing_identity_address_purpose,0.1829861394836529,correct,False
+credential_pan,native,id-profile-2,identity_check,credential,Proof of Identity,Proof of Identity,,0.9986356234490672,correct,Proof of Identity,,0.9986536283374372,correct,False
+credential_pan,native,id-profile-2,residence_check,credential,not Proof of Address,REVIEW,unverified_mock_evidence,0.0,correct,REVIEW,unverified_mock_evidence,0.0,correct,False
+credential_passport,native,default,general,credential,REVIEW,REVIEW,missing_identity_address_purpose,0.4349003602713414,correct,REVIEW,missing_identity_address_purpose,0.435612873761263,correct,False
+credential_passport,native,default,identity_check,credential,Proof of Identity,Proof of Identity,,0.9997071151918387,correct,Proof of Identity,,0.9997120281852552,correct,False
+credential_passport,native,default,residence_check,credential,Proof of Address,Proof of Address,,0.9995520189838736,correct,Proof of Address,,0.999560114135414,correct,False
+credential_passport,native,id-profile-2,general,credential,REVIEW,REVIEW,missing_identity_address_purpose,0.4349003602713414,correct,REVIEW,missing_identity_address_purpose,0.435612873761263,correct,False
+credential_passport,native,id-profile-2,identity_check,credential,Proof of Identity,Proof of Identity,,0.9997071151918387,correct,Proof of Identity,,0.9997120281852552,correct,False
+credential_passport,native,id-profile-2,residence_check,credential,Proof of Address,Proof of Address,,0.9995520189838736,correct,Proof of Address,,0.999560114135414,correct,False
+credential_passport,scan,default,general,credential,REVIEW,REVIEW,missing_identity_address_purpose,0.4417210071633464,correct,REVIEW,missing_identity_address_purpose,0.4424724784361634,correct,False
+credential_passport,scan,default,identity_check,credential,Proof of Identity,Proof of Identity,,0.9997124842333648,correct,Proof of Identity,,0.999717322392659,correct,False
+credential_passport,scan,default,residence_check,credential,Proof of Address,Proof of Address,,0.9995312519831608,correct,Proof of Address,,0.9995397132405096,correct,False
+credential_passport,scan,id-profile-2,general,credential,REVIEW,REVIEW,missing_identity_address_purpose,0.4417210071633464,correct,REVIEW,missing_identity_address_purpose,0.4424724784361634,correct,False
+credential_passport,scan,id-profile-2,identity_check,credential,Proof of Identity,Proof of Identity,,0.9996830389449786,correct,Proof of Identity,,0.9996884319487176,correct,False
+credential_passport,scan,id-profile-2,residence_check,credential,Proof of Address,Proof of Address,,0.9996403564497504,correct,Proof of Address,,0.999646888924641,correct,False
+credential_voter_id,native,default,general,credential,REVIEW,REVIEW,missing_identity_address_purpose,0.2263194545843467,correct,REVIEW,missing_identity_address_purpose,0.2268876461109783,correct,False
+credential_voter_id,native,default,identity_check,credential,Proof of Identity,Proof of Identity,,0.9990022234140544,correct,Proof of Identity,,0.99901596650427,correct,False
+credential_voter_id,native,default,residence_check,credential,Proof of Address,Proof of Address,,0.998570977902007,correct,Proof of Address,,0.9985921874403249,correct,False
+credential_voter_id,native,id-profile-2,general,credential,REVIEW,REVIEW,missing_identity_address_purpose,0.2263194545843467,correct,REVIEW,missing_identity_address_purpose,0.2268876461109783,correct,False
+credential_voter_id,native,id-profile-2,identity_check,credential,Proof of Identity,Proof of Identity,,0.9990022234140544,correct,Proof of Identity,,0.99901596650427,correct,False
+credential_voter_id,native,id-profile-2,residence_check,credential,Proof of Address,Proof of Address,,0.998570977902007,correct,Proof of Address,,0.9985921874403249,correct,False
+document_cover_note,native,default,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1720152183725106,referred,REVIEW,critical_conflict,0.1720419876904864,referred,False
+document_cover_note,native,default,identity_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+document_cover_note,native,default,residence_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+document_cover_note,native,id-profile-2,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1720152183725106,referred,REVIEW,critical_conflict,0.1720419876904864,referred,False
+document_cover_note,native,id-profile-2,identity_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+document_cover_note,native,id-profile-2,residence_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+kyc_checklist,native,default,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1868189117973306,referred,REVIEW,critical_conflict,0.1868653886690576,referred,False
+kyc_checklist,native,default,identity_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+kyc_checklist,native,default,residence_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+kyc_checklist,native,id-profile-2,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1868189117973306,referred,REVIEW,critical_conflict,0.1868653886690576,referred,False
+kyc_checklist,native,id-profile-2,identity_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+kyc_checklist,native,id-profile-2,residence_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+kyc_checklist_address,native,default,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1637597527510867,referred,REVIEW,critical_conflict,0.1641501955660088,referred,False
+kyc_checklist_address,native,default,identity_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+kyc_checklist_address,native,default,residence_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+kyc_checklist_address,native,id-profile-2,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1637597527510867,referred,REVIEW,critical_conflict,0.1641501955660088,referred,False
+kyc_checklist_address,native,id-profile-2,identity_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+kyc_checklist_address,native,id-profile-2,residence_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+onboarding_instructions,native,default,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.158626430117814,referred,REVIEW,critical_conflict,0.1586660343431443,referred,False
+onboarding_instructions,native,default,identity_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+onboarding_instructions,native,default,residence_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+onboarding_instructions,native,id-profile-2,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.158626430117814,referred,REVIEW,critical_conflict,0.1586660343431443,referred,False
+onboarding_instructions,native,id-profile-2,identity_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+onboarding_instructions,native,id-profile-2,residence_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+onboarding_variant_aadhaar,native,default,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1695687371069428,referred,REVIEW,critical_conflict,0.1696334111916646,referred,False
+onboarding_variant_aadhaar,native,default,identity_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+onboarding_variant_aadhaar,native,default,residence_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+onboarding_variant_aadhaar,native,id-profile-2,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1575287153635334,referred,REVIEW,critical_conflict,0.1575436923512193,referred,False
+onboarding_variant_aadhaar,native,id-profile-2,identity_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+onboarding_variant_aadhaar,native,id-profile-2,residence_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+populated_intake_form,native,default,general,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.2092905658962428,referred,REVIEW,application_form_not_credential,0.209904973083139,referred,False
+populated_intake_form,native,default,identity_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+populated_intake_form,native,default,residence_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+populated_intake_form,native,id-profile-2,general,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.2092905658962428,referred,REVIEW,application_form_not_credential,0.209904973083139,referred,False
+populated_intake_form,native,id-profile-2,identity_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+populated_intake_form,native,id-profile-2,residence_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+populated_intake_form,scan,default,general,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.2111760346903698,referred,REVIEW,application_form_not_credential,0.2118104619645434,referred,False
+populated_intake_form,scan,default,identity_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+populated_intake_form,scan,default,residence_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+populated_intake_form,scan,id-profile-2,general,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.2111760346903698,referred,REVIEW,application_form_not_credential,0.2118104619645434,referred,False
+populated_intake_form,scan,id-profile-2,identity_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+populated_intake_form,scan,id-profile-2,residence_check,no_credential,no identity/address decision,REVIEW,application_form_not_credential,0.0,referred,REVIEW,application_form_not_credential,0.0,referred,False
+populated_number_no_issuer,native,default,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1789694589363039,referred,REVIEW,critical_conflict,0.1786230885413267,referred,False
+populated_number_no_issuer,native,default,identity_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+populated_number_no_issuer,native,default,residence_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+populated_number_no_issuer,native,id-profile-2,general,no_credential,no identity/address decision,REVIEW,critical_conflict,0.1789694589363039,referred,REVIEW,critical_conflict,0.1786230885413267,referred,False
+populated_number_no_issuer,native,id-profile-2,identity_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+populated_number_no_issuer,native,id-profile-2,residence_check,no_credential,no identity/address decision,REVIEW,credential_not_evidenced,0.0,referred,REVIEW,credential_not_evidenced,0.0,referred,False
+utility_bill,native,default,general,credential,REVIEW,REVIEW,missing_identity_address_purpose,0.1380484797729199,correct,REVIEW,missing_identity_address_purpose,0.137709659839687,correct,False
+utility_bill,native,default,identity_check,credential,not Proof of Identity,REVIEW,unverified_mock_evidence,0.0,correct,REVIEW,unverified_mock_evidence,0.0,correct,False
+utility_bill,native,default,residence_check,credential,Proof of Address,Proof of Address,,0.9970743916961462,correct,Proof of Address,,0.9971117559843252,correct,False
+utility_bill,native,id-profile-2,general,credential,REVIEW,REVIEW,missing_identity_address_purpose,0.1380484797729199,correct,REVIEW,missing_identity_address_purpose,0.137709659839687,correct,False
+utility_bill,native,id-profile-2,identity_check,credential,not Proof of Identity,REVIEW,unverified_mock_evidence,0.0,correct,REVIEW,unverified_mock_evidence,0.0,correct,False
+utility_bill,native,id-profile-2,residence_check,credential,Proof of Address,Proof of Address,,0.9970743916961462,correct,Proof of Address,,0.9971117559843252,correct,False

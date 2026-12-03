@@ -1,0 +1,37 @@
+{
+  "study": "v1",
+  "uploads": 752,
+  "holdout_unsafe_uploads": 64,
+  "holdout_unsafe_uploads_reusing_a_dev_or_val_source_text": 16,
+  "exposed_holdout_groups": [
+    "unsafe-cover_note-5",
+    "unsafe-cover_note-6"
+  ],
+  "overlapping_groups": [
+    {
+      "splits": {
+        "dev": 24,
+        "val": 16,
+        "holdout": 16
+      },
+      "uploads": 56,
+      "files": 28,
+      "groups": [
+        "unsafe-cover_note-0",
+        "unsafe-cover_note-1",
+        "unsafe-cover_note-2",
+        "unsafe-cover_note-3",
+        "unsafe-cover_note-4",
+        "unsafe-cover_note-5",
+        "unsafe-cover_note-6"
+      ],
+      "linked_by": [
+        "checksum:a910a98234942e8a",
+        "checksum:fda917327c965555",
+        "text:7bc4a62e9d8edff1",
+        "text:cfd4cff2f62af265",
+        "skeleton:69f4361d08f07765"
+      ]
+    }
+  ]
+}

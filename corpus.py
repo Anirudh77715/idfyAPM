@@ -95,7 +95,13 @@ LAYOUTS = [
     ("Intake enclosure", "Filed particulars", "Verified for filing"),
     ("Submission summary", "Certified entries", "Retain with original submission"),
     ("Official extract", "Numbered entries", "Signed for the issuing office"),
+    # Families 12-14: written after the benchmark was frozen, for the fresh test set only
+    # (scripts/fresh_test.py). The benchmark (families 0-11) never uses them.
+    ("Customer file copy", "Recorded particulars", "Generated for verification purposes"),
+    ("Document register entry", "Listed details", "Valid with the issuing office seal"),
+    ("Scanned record", "Captured fields", "Copy retained by the receiving branch"),
 ]
+FRESH_FAMILIES = (12, 13, 14)
 
 def _uid():
     raise AssertionError("Use deterministic IDs")
@@ -147,6 +153,11 @@ def _parts(c, family, n, rng):
         lambda: [title, f"Submission {ref}", variant[1], *[s.replace(": "," - ") for s in items], variant[2]],
         lambda: [variant[0], f"Matter: {title}", clause, *items, f"Filed {date} / {ref}"],
         lambda: [f"{title} / {variant[0]}", f"Serial {ref}", *[f"Item {i}   {s}" for i,s in enumerate(items,1)], clause],
+        # Fresh-test families 12-14.
+        lambda: [f"{variant[0]} - {title}", f"Ref. {ref} dated {date}", *[s.replace(": ", " : ") for s in items],
+                 clause, variant[2]],
+        lambda: [title, variant[1], *[f"({chr(97+i)}) {s}" for i,s in enumerate(items)], f"Record {ref}", clause],
+        lambda: [f"{title} ({ref})", clause, *[s.replace(": ", " = ") for s in items], f"{variant[0]} / {date}"],
     )
     body = detail_formats[family]()
     if c in PAIRS and n in {2,5}:
@@ -292,14 +303,17 @@ def _plan(c,f,n):
     return fmt,scan,degradation
 
 
-def build_dataset(root,seed):
-    """Generate files, build the free inventory from their bytes, then attach benchmark-only truth."""
+def build_dataset(root,seed,families=None,split=None):
+    """Generate files, build the free inventory from their bytes, then attach benchmark-only truth.
+    Default: the benchmark (families 0-11, split by SPLITS). families/split: a separate set built the same
+    way from other layout families (the fresh test set uses FRESH_FAMILIES with split "fresh_test")."""
     root=Path(root).resolve()
     objects=root/"objects"
     objects.mkdir(parents=True,exist_ok=True)
     rows=[]
     seq=random.Random(seed)
-    for family,split in enumerate(SPLITS):
+    plan=[(f,SPLITS[f]) for f in range(len(SPLITS))] if families is None else [(f,split) for f in families]
+    for family,split in plan:
         for c,label in enumerate(CLASSES):
             for n in range(7):
                 rngseed=seq.getrandbits(32)
@@ -307,7 +321,7 @@ def build_dataset(root,seed):
                 content,closing=_parts(c,family,n,rng)
                 fmt,scan,deg=_plan(c,family,n)
                 special=""
-                if (family in {1,4,6,9}) and n==6:
+                if (family in {1,4,6,9,12}) and n==6:
                     if c==5:
                         fmt,scan,deg,special="pdf","native","clean","encrypted"
                     if c==9:
@@ -323,7 +337,7 @@ def build_dataset(root,seed):
                 if special=="blank":
                     pages=[[]]
                 context=("identity_check" if c==2 else "residence_check" if c==3 else "general")
-                if c in {2,3} and family in {1,4,7,10} and n==4:
+                if c in {2,3} and family in {1,4,7,10,13} and n==4:
                     context="general"
                 near_id=uuid.UUID(int=rng.getrandbits(128)).hex
                 obj_id=uuid.UUID(int=rng.getrandbits(128)).hex
